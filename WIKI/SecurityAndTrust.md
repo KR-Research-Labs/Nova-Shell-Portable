@@ -17,7 +17,7 @@ Sie ist die Bruecke zwischen dem abstrakteren [SecurityModel](./SecurityModel.md
 
 ### Sicherheitsfaehigkeiten lokal pruefen
 
-```powershell
+```text
 doctor
 ns.auth
 ```

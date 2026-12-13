@@ -189,7 +189,7 @@
 </ul>
 <h2 id="testbare-einstiege">Testbare Einstiege</h2>
 <h3 id="ein-einfacher-agent-graph">Ein einfacher Agent-Graph</h3>
-<pre><code class="language-powershell">agent create analyst &quot;Analyze {{input}}&quot; --provider lmstudio --model analyst-model
+<pre><code class="language-text">agent create analyst &quot;Analyze {{input}}&quot; --provider lmstudio --model analyst-model
 agent create reviewer &quot;Review {{input}}&quot; --provider lmstudio --model reviewer-model
 agent graph create review_chain --nodes analyst,reviewer
 agent graph run review_chain --input &quot;quarterly report&quot;</code></pre>

@@ -9,7 +9,7 @@ Nova-shell fuehrt nicht nur Python aus. Die Daten- und Execution-Schicht fasst m
 - `py` deckt schnellen Ausdrucks- und Skriptbetrieb ab.
 - `cpp` und `cpp.sandbox` adressieren nativen bzw. sandboxed C++-Code.
 - `gpu` adressiert OpenCL-basierte GPU-Ausfuehrung, wenn `pyopencl` und `numpy` verfuegbar sind.
-- `wasm` und `jit_wasm` adressieren portable bzw. Emscripten-basierte Ausfuehrungspfade.
+- `wasm` und `jit_wasm` adressieren WebAssembly-Pfade. R2 kompiliert `cpp.sandbox` mit Zig und WASI und führt das Modul über Wasmtime aus.
 - `data` und `data.load` liefern strukturierte Datenverarbeitung und Dateieinbindung.
 
 ## Praktische Nutzung
@@ -23,7 +23,7 @@ Nova-shell fuehrt nicht nur Python aus. Die Daten- und Execution-Schicht fasst m
 
 ### Ein einfacher Compute-Check
 
-```powershell
+```text
 py 1 + 1
 cpp.sandbox int main(){ return 0; }
 doctor

@@ -75,7 +75,7 @@ ns.run .\blob_runtime.ns
 
 ## Schritt 6: Seed ueber Mesh laufen lassen
 
-```powershell
+```text
 mesh start-worker --caps cpu,py
 blob mesh-run cpu .\hello_blob.nsblob.json
 ```

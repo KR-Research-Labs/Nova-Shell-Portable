@@ -92,7 +92,7 @@ Details stehen in [APIReference](./APIReference.md).
 
 ### Worker lokal starten
 
-```powershell
+```text
 mesh start-worker --caps py,gpu
 mesh beat
 ```
@@ -124,7 +124,7 @@ Relevante Metadaten in `.ns`-Programmen:
 
 ### Federated Invariant Broadcast
 
-```powershell
+```text
 mesh federated publish --statement "Edge anomaly detector learned a new invariant" --namespace swarm --project lab --broadcast
 mesh federated history 5
 ```

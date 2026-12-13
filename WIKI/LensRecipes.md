@@ -1,5 +1,7 @@
 # Lens Recipes
 
+Für R2 gelten die Lens-Pfade relativ zum entpackten Ordner mit `START.cmd`. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und `userdata` sichern.
+
 ## Zweck
 
 Diese Seite sammelt direkte Copy-Paste-Rezepte fuer typische Arbeiten mit
@@ -19,7 +21,7 @@ Die Grundlagen stehen in:
 
 ## Rezept 1: letzten Snapshot sofort ansehen
 
-```powershell
+```text
 lens last
 ```
 
@@ -30,7 +32,7 @@ Nutzen:
 
 ## Rezept 2: die letzten 10 Snapshots anzeigen
 
-```powershell
+```text
 lens list 10
 ```
 
@@ -41,13 +43,13 @@ Nutzen:
 
 ## Rezept 3: einen Snapshot komplett lesen
 
-```powershell
+```text
 lens show <snapshot_id>
 ```
 
 Beispiel:
 
-```powershell
+```text
 lens show 8ba80d6cac4f
 ```
 
@@ -62,13 +64,13 @@ Nutzen:
 
 ## Rezept 4: gespeicherten Output erneut ausgeben
 
-```powershell
+```text
 lens replay <snapshot_id>
 ```
 
 Beispiel:
 
-```powershell
+```text
 lens replay 8ba80d6cac4f
 ```
 
@@ -81,7 +83,7 @@ Nutzen:
 
 Schritt 1:
 
-```powershell
+```text
 lens show <snapshot_id>
 ```
 
@@ -91,8 +93,8 @@ Schritt 2:
 Schritt 3:
 
 ```powershell
-Get-Content .\.nova_lens\cas\<output_hash>
-Get-Content .\.nova_lens\cas\<data_hash>
+Get-Content .\userdata\.nova_lens\cas\<output_hash>
+Get-Content .\userdata\.nova_lens\cas\<data_hash>
 ```
 
 Nutzen:
@@ -103,7 +105,7 @@ Nutzen:
 ## Rezept 6: CAS-Groessen schnell messen
 
 ```powershell
-Get-ChildItem .\.nova_lens\cas | Measure-Object -Property Length -Sum -Average
+Get-ChildItem .\userdata\.nova_lens\cas | Measure-Object -Property Length -Sum -Average
 ```
 
 Nutzen:
@@ -114,7 +116,7 @@ Nutzen:
 ## Rezept 7: alle CAS-Dateien auflisten
 
 ```powershell
-Get-ChildItem .\.nova_lens\cas | Select-Object Name,Length,LastWriteTime
+Get-ChildItem .\userdata\.nova_lens\cas | Select-Object Name,Length,LastWriteTime
 ```
 
 Nutzen:
@@ -125,16 +127,16 @@ Nutzen:
 ## Rezept 8: Snapshot-Zahlen direkt aus SQLite holen
 
 ```powershell
-python - <<'PY'
+@'
 import sqlite3
 from pathlib import Path
 
-db = Path(".nova_lens/lineage.db")
+db = Path("userdata/.nova_lens/lineage.db")
 conn = sqlite3.connect(db)
 print("snapshots", conn.execute("select count(*) from snapshots").fetchone()[0])
 print("forks", conn.execute("select count(*) from forks").fetchone()[0])
 conn.close()
-PY
+'@ | .\runtime\python.exe -
 ```
 
 Nutzen:
@@ -145,11 +147,11 @@ Nutzen:
 ## Rezept 9: alle referenzierten Hashes gegen den CAS pruefen
 
 ```powershell
-python - <<'PY'
+@'
 import sqlite3
 from pathlib import Path
 
-base = Path(".nova_lens")
+base = Path("userdata/.nova_lens")
 conn = sqlite3.connect(base / "lineage.db")
 hashes = set()
 for row in conn.execute("select output_hash, data_hash from snapshots"):
@@ -162,7 +164,7 @@ print("cas_files", len(cas_files))
 print("missing", sorted(hashes - cas_files)[:10])
 print("unreferenced", sorted(cas_files - hashes)[:10])
 conn.close()
-PY
+'@ | .\runtime\python.exe -
 ```
 
 Nutzen:
@@ -173,7 +175,7 @@ Nutzen:
 ## Rezept 10: nur lesend prüfen, ob ein leerer Hash normal ist
 
 ```powershell
-Get-Content .\.nova_lens\cas\e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Get-Content .\userdata\.nova_lens\cas\e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
 
 Erwartung:
@@ -186,7 +188,7 @@ Dieser Hash steht fuer einen leeren Inhalt.
 ## Rezept 11: den gesamten Lens-Store bewusst zuruecksetzen
 
 ```powershell
-Remove-Item .\.nova_lens -Recurse -Force
+Remove-Item .\userdata\.nova_lens -Recurse -Force
 ```
 
 Wirkung:
@@ -201,19 +203,19 @@ Nur verwenden, wenn du die Historie wirklich verwerfen willst.
 
 Wenn du mit einem Watcher arbeitest:
 
-```powershell
+```text
 ns.run nova_project_monitor.ns
 ```
 
 oder:
 
-```powershell
+```text
 ns.run nova_system_guard.ns
 ```
 
 Dann prüfst du parallel:
 
-```powershell
+```text
 lens last
 lens list 5
 ```
@@ -221,7 +223,7 @@ lens list 5
 Nutzen:
 
 - Fachreport in `.nova_project_monitor/` oder `.nova_system_guard/`
-- Shell-Lineage in `.nova_lens/`
+- Shell-Lineage in `userdata/.nova_lens/`
 
 So kannst du HTML-Report und interne Shell-Stufen zusammen nachvollziehen.
 
@@ -231,12 +233,12 @@ Wenn du denselben Typ Zustand wie im aktuellen `C:\NovaShell\monitors`-Lauf
 prüfen willst:
 
 ```powershell
-Get-ChildItem C:\NovaShell\monitors\.nova_lens\cas | Measure-Object
-python - <<'PY'
+Get-ChildItem userdata\.nova_lens\cas | Measure-Object
+@'
 import sqlite3
 from pathlib import Path
 
-base = Path(r"C:\NovaShell\monitors\.nova_lens")
+base = Path(r"userdata/.nova_lens")
 conn = sqlite3.connect(base / "lineage.db")
 hashes = set()
 for row in conn.execute("select output_hash, data_hash from snapshots"):
@@ -248,7 +250,7 @@ print("cas_files", len(cas_files))
 print("referenced", len(hashes))
 print("unreferenced", len(cas_files - hashes))
 conn.close()
-PY
+'@ | .\runtime\python.exe -
 ```
 
 Nutzen:
@@ -260,8 +262,8 @@ Nutzen:
 Nicht selektiv loeschen:
 
 ```text
-.nova_lens\cas\<einzelne_hash_datei>
-.nova_lens\lineage.db
+userdata\.nova_lens\cas\<einzelne_hash_datei>
+userdata\.nova_lens\lineage.db
 ```
 
 wenn der restliche Store erhalten bleiben soll.
@@ -269,7 +271,7 @@ wenn der restliche Store erhalten bleiben soll.
 Sichere Regel:
 
 - entweder nur lesen
-- oder den gesamten `.nova_lens`-Ordner bewusst zuruecksetzen
+- oder den gesamten `userdata/.nova_lens`-Ordner bewusst zuruecksetzen
 
 ## Verwandte Seiten
 

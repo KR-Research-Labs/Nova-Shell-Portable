@@ -1,5 +1,7 @@
 # Lens For Developers
 
+Für R2 gelten die Lens-Pfade relativ zum entpackten Ordner mit `START.cmd`. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und `userdata` sichern.
+
 ## Zweck
 
 Diese Seite ist der Low-Level-Guide fuer Entwickler, die `Nova Lens` nicht nur
@@ -32,7 +34,7 @@ Fuer die philosophische und systemische Einordnung von Lens siehe in
 ## Speicherlayout
 
 ```text
-.nova_lens/
+userdata/.nova_lens/
   lineage.db
   cas/
     <sha256>
@@ -152,8 +154,8 @@ Die Hash-Dateien sind nur das Payload-Backend.
 
 Im aktuellen lokalen Zustand war:
 
-- `.nova_lens/lineage.db` vorhanden
-- `.nova_lens/cas/` vorhanden
+- `userdata/.nova_lens/lineage.db` vorhanden
+- `userdata/.nova_lens/cas/` vorhanden
 - `33` CAS-Dateien vorhanden
 - alle `33` CAS-Dateien referenziert
 - `0` unreferenzierte CAS-Dateien
@@ -188,7 +190,7 @@ Das zeigt:
 
 ### 1. Letzte Snapshots ansehen
 
-```powershell
+```text
 lens list 10
 lens last
 ```
@@ -200,7 +202,7 @@ Nutzen:
 
 ### 2. Einen Snapshot vollstaendig lesen
 
-```powershell
+```text
 lens show <snapshot_id>
 ```
 
@@ -212,7 +214,7 @@ Nutzen:
 
 ### 3. Snapshot-Output erneut ausgeben
 
-```powershell
+```text
 lens replay <snapshot_id>
 ```
 
@@ -226,16 +228,16 @@ Nutzen:
 PowerShell:
 
 ```powershell
-python - <<'PY'
+@'
 import sqlite3
 from pathlib import Path
 
-db = Path(r"C:\NovaShell\monitors\.nova_lens\lineage.db")
+db = Path(r"userdata\.nova_lens\lineage.db")
 conn = sqlite3.connect(db)
 for row in conn.execute("select id, stage, output_hash, data_hash from snapshots order by ts desc limit 5"):
     print(row)
 conn.close()
-PY
+'@ | .\runtime\python.exe -
 ```
 
 Nutzen:
@@ -248,7 +250,7 @@ Nutzen:
 Wenn du `output_hash` oder `data_hash` kennst:
 
 ```powershell
-Get-Content C:\NovaShell\monitors\.nova_lens\cas\<hash>
+Get-Content userdata\.nova_lens\cas\<hash>
 ```
 
 Nutzen:
@@ -288,7 +290,7 @@ Fuer die Gesamtarchitektur ist es trotzdem ein relevanter Persistenzbaustein.
 - bei Shell- und Pipeline-Regressionen
 - wenn Outputs spaeter reproduzierbar sein muessen
 - fuer hypothetische Forks und Diff-Simulationen
-- um zu verstehen, warum `.nova_lens/cas` viele Hash-Dateien enthaelt
+- um zu verstehen, warum `userdata/.nova_lens/cas` viele Hash-Dateien enthaelt
 
 ## Verwandte Seiten
 

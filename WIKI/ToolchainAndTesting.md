@@ -1,5 +1,7 @@
 # Toolchain and Testing
 
+Diese Seite beschreibt die Entwicklungsumgebung. Für die portable Funktionsprüfung reicht `SELBSTTEST.cmd`. [Portable Edition einrichten](./Installation.md)
+
 ## Zweck
 
 Diese Seite verbindet Sprachtooling und Testpfade.
@@ -26,7 +28,7 @@ Sie beschreibt die Werkzeuge, die fuer `.ns`-Quelltext, Toolchain-Konsistenz und
 
 ### Relevante Kommandos
 
-```powershell
+```text
 ns.graph
 ns.run
 python -m unittest tests.test_nova_language

@@ -1,5 +1,7 @@
 # Nova Lens
 
+Für R2 gelten die Lens-Pfade relativ zum entpackten Ordner mit `START.cmd`. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und `userdata` sichern.
+
 ## Zweck
 
 `Nova Lens` ist die persistente Verlaufs- und Snapshot-Schicht der klassischen
@@ -22,8 +24,8 @@ werden.
 | Objekt | Rolle |
 | --- | --- |
 | `NovaLensStore` | persistenter Lens-Store |
-| `.nova_lens/lineage.db` | SQLite-Index fuer Snapshots und Forks |
-| `.nova_lens/cas/` | Content-Addressable Store fuer die eigentlichen Inhalte |
+| `userdata/.nova_lens/lineage.db` | SQLite-Index fuer Snapshots und Forks |
+| `userdata/.nova_lens/cas/` | Content-Addressable Store fuer die eigentlichen Inhalte |
 | `lens list`, `lens show`, `lens replay` | CLI zum Lesen der gespeicherten Snapshots |
 | `lens fork`, `lens diff` | hypothetische Abzweigungen und Diffs ueber Snapshots |
 
@@ -32,7 +34,7 @@ werden.
 Das Speichermodell ist zweistufig:
 
 1. Metadaten landen in `lineage.db`
-2. eigentliche Inhalte landen in `.nova_lens/cas`
+2. eigentliche Inhalte landen in `userdata/.nova_lens/cas`
 
 `cas` steht fuer `content-addressable store`.
 Das bedeutet:
@@ -49,7 +51,7 @@ duplizieren.
 Ein typischer Lens-Ordner sieht so aus:
 
 ```text
-.nova_lens/
+userdata/.nova_lens/
   lineage.db
   cas/
     e3b0c44298fc...
@@ -103,7 +105,7 @@ Praktisch bedeutet das:
 Am aktuellen lokalen Lauf in:
 
 ```text
-C:\NovaShell\monitors\.nova_lens
+userdata/.nova_lens
 ```
 
 zeigt sich das sehr gut.
@@ -153,7 +155,7 @@ Das bedeutet:
 Beim `System Guard` musst du zwei getrennte Persistenzpfade unterscheiden:
 
 - `.nova_system_guard/`
-- `.nova_lens/`
+- `userdata/.nova_lens/`
 
 ### `.nova_system_guard/`
 
@@ -165,7 +167,7 @@ Das ist der Guard-spezifische Betriebszustand:
 - Quarantaene
 - Detailseiten
 
-### `.nova_lens/`
+### `userdata/.nova_lens/`
 
 Das ist die allgemeine Shell-Lineage:
 
@@ -181,14 +183,14 @@ Lens speichert parallel die allgemeine Shell-Verlaufsspur.
 
 ### Letzte Snapshots ansehen
 
-```powershell
+```text
 lens list 8
 lens last
 ```
 
 ### Einen Snapshot im Detail laden
 
-```powershell
+```text
 lens show <snapshot_id>
 ```
 
@@ -204,7 +206,7 @@ Erwartung:
 
 ### Snapshot erneut ausgeben
 
-```powershell
+```text
 lens replay <snapshot_id>
 ```
 
@@ -213,7 +215,7 @@ Snapshot-Outputs.
 
 ### Forks und Diff
 
-```powershell
+```text
 lens fork <snapshot_id> --inject "{\"severity\": \"high\"}"
 lens forks 10
 lens diff <fork_id>
@@ -273,7 +275,7 @@ fremde Plattformen oder unsichtbare Telemetriesysteme auslagern muss.
 
 Lens schafft dieses Eigentum an der Kausalspur durch:
 
-- lokale Persistenz in `.nova_lens`
+- lokale Persistenz in `userdata/.nova_lens`
 - nachvollziehbare Snapshot-IDs
 - inhaltsadressierte Payloads in `cas/`
 - direkte Rekonstruktion ueber `lineage.db`
@@ -355,7 +357,7 @@ Lens verbindet diese Punkte zu einem Modell, in dem:
 - Systemverhalten unter eigener Kontrolle lesbar bleibt
 
 Das ist der eigentliche Mehrwert hinter dem unscheinbaren Ordner
-`.nova_lens/cas`.
+`userdata/.nova_lens/cas`.
 
 ## Typische Missverstaendnisse
 

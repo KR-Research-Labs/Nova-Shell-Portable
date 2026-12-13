@@ -21,7 +21,7 @@ Nova-shell wird als AI Operating System beschrieben, weil es Sprache, Runtime, S
 
 ### Vom Shellkommando zur Plattform
 
-```powershell
+```text
 doctor
 ns.run .\control.ns
 ns.control status

@@ -222,16 +222,16 @@ remote apply
 verified swarm memory</code></pre>
 <h2 id="cli">CLI</h2>
 <h3 id="status-der-federated-schicht">Status der Federated-Schicht</h3>
-<pre><code class="language-powershell">mesh federated status</code></pre>
+<pre><code class="language-text">mesh federated status</code></pre>
 <h3 id="letzte-updates-anzeigen">Letzte Updates anzeigen</h3>
-<pre><code class="language-powershell">mesh federated history 10</code></pre>
+<pre><code class="language-text">mesh federated history 10</code></pre>
 <h3 id="manuelles-invariant-publizieren">Manuelles Invariant publizieren</h3>
-<pre><code class="language-powershell">mesh federated publish --statement &quot;Inter-core resonance raised&quot; --namespace swarm --project lab --broadcast</code></pre>
+<pre><code class="language-text">mesh federated publish --statement &quot;Inter-core resonance raised&quot; --namespace swarm --project lab --broadcast</code></pre>
 <h3 id="neueste-aion-chronik-invariante-veroeffentlichen">Neueste Aion-Chronik-Invariante veroeffentlichen</h3>
-<pre><code class="language-powershell">mesh federated chronik-latest --broadcast</code></pre>
+<pre><code class="language-text">mesh federated chronik-latest --broadcast</code></pre>
 <h2 id="testbare-beispiele">Testbare Beispiele</h2>
 <h3 id="1-einfaches-publish-ohne-zero-copy">1. Einfaches Publish ohne Zero-Copy</h3>
-<pre><code class="language-powershell">mesh federated publish --statement &quot;Edge anomaly detector learned new invariant&quot; --namespace security --project guards</code></pre>
+<pre><code class="language-text">mesh federated publish --statement &quot;Edge anomaly detector learned new invariant&quot; --namespace security --project guards</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li>JSON mit <code>verified</code>, <code>update_id</code> und Broadcast-/Apply-Informationen</li>
@@ -239,10 +239,10 @@ verified swarm memory</code></pre>
 <h3 id="2-same-host-zero-copy-ueber-zero">2. Same-host Zero-Copy ueber <code>zero</code></h3>
 <pre><code class="language-powershell">zero put federated-invariant-payload</code></pre>
 <p>Danach den Rueckgabewert <code>handle</code> und <code>size</code> verwenden:</p>
-<pre><code class="language-powershell">mesh federated publish --statement &quot;Shared invariant&quot; --handle &lt;HANDLE&gt; --size &lt;SIZE&gt; --type text --same-host</code></pre>
+<pre><code class="language-text">mesh federated publish --statement &quot;Shared invariant&quot; --handle &lt;HANDLE&gt; --size &lt;SIZE&gt; --type text --same-host</code></pre>
 <p>Damit wird der Payload ueber Shared Memory referenziert, nicht erneut im Klartext kopiert.</p>
 <h3 id="3-chronik-gebundenes-schwarmgedaechtnis">3. Chronik-gebundenes Schwarmgedaechtnis</h3>
-<pre><code class="language-powershell">mesh federated chronik-latest --namespace atheria --project swarm --broadcast</code></pre>
+<pre><code class="language-text">mesh federated chronik-latest --namespace atheria --project swarm --broadcast</code></pre>
 <p>Damit wird der neueste Aion-Chronik-Resonanzzustand als Federated-Update in den Mesh-Layer eingespeist.</p>
 <h2 id="integritaet-und-vertrauen">Integritaet und Vertrauen</h2>
 <p>Federated Updates werden nicht blind angenommen. Die Federated-Schicht prueft:</p>

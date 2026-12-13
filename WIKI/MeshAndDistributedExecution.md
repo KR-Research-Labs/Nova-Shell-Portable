@@ -21,7 +21,7 @@ Diese Seite ordnet die verteilte Ausfuehrung von Nova-shell auf Systemebene ein.
 
 ### Lokalen Worker starten und nutzen
 
-```powershell
+```text
 mesh start-worker --caps cpu,py
 mesh list
 mesh run py py 1 + 1

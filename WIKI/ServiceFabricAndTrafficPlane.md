@@ -18,7 +18,7 @@ Sie erklaert, wie laufende Dienste, Revisionen, Ingress, Probes und Traffic-Shif
 
 ### Relevante CLI-Pfade
 
-```powershell
+```text
 ns.deploy
 ns.status
 ns.control

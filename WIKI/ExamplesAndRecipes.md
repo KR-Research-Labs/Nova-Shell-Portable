@@ -1,5 +1,7 @@
 # Examples and Recipes
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Zweck
 
 Diese Seite sammelt kurze, konkrete Beispiele.
@@ -72,7 +74,7 @@ flow radar {
 
 CLI:
 
-```powershell
+```text
 ns.run radar.ns
 ```
 
@@ -203,7 +205,7 @@ import "flows/radar.ns"
 
 Einzelnen Agenten interaktiv nutzen:
 
-```powershell
+```text
 ai use lmstudio <modellname>
 ns.run .\examples\CEO_ns\RiskAgent.ns
 agent run RiskAgent "Die Nachfrage steigt, aber die GPU-Kapazitaet ist fast ausgeschoepft."
@@ -211,7 +213,7 @@ agent run RiskAgent "Die Nachfrage steigt, aber die GPU-Kapazitaet ist fast ausg
 
 Den kompletten CEO-Lifecycle ausfuehren:
 
-```powershell
+```text
 ns.run .\examples\CEO_ns\CEO_Lifecycle.ns
 ```
 
@@ -223,7 +225,7 @@ Wenn du die Rollen, Unterschiede und den Tutorialpfad dazu brauchst:
 
 Wenn du das CEO-Muster ohne CEO-Sprache als neutrale Blaupause willst:
 
-```powershell
+```text
 ns.graph .\examples\decision_lifecycle_template.ns
 ns.run .\examples\decision_lifecycle_template.ns
 ```
@@ -252,7 +254,7 @@ loader.write_lockfile("nova.lock")
 
 ### 10. Formatieren, linten und testen
 
-```powershell
+```text
 ns.format examples\market_radar.ns
 ns.lint examples\market_radar.ns
 ns.test examples\market_radar.ns
@@ -260,7 +262,7 @@ ns.test examples\market_radar.ns
 
 ### 11. Standalone Agenten aus `agent-skills-main` erzeugen
 
-```powershell
+```text
 ns.skills build agent-skills-main .\examples
 ns.run .\examples\react_best_practices_agents.ns
 agent list
@@ -331,21 +333,21 @@ blob exec .\calc.nsblob.json
 
 ### 16. Blob-Seed in deklarativer Runtime nutzen
 
-```powershell
+```text
 ns.graph examples\blob_runtime.ns
 ns.run examples\blob_runtime.ns
 ```
 
 ### 17. Blob-Seed ueber Mesh verschieben
 
-```powershell
+```text
 mesh start-worker --caps cpu,py
 blob mesh-run cpu .\calc.nsblob.json
 ```
 
 ### 18. Predictive Engine Shift testen
 
-```powershell
+```text
 py 1 + 1
 py 2 + 1
 py 3 + 1
@@ -357,7 +359,7 @@ Wenn genug Telemetrie vorhanden ist, liefert Nova-shell neben einer Engine-Empfe
 
 ### 19. Federated Invariant im Mesh publizieren
 
-```powershell
+```text
 mesh federated publish --statement "Inter-core resonance raised" --namespace swarm --project lab --broadcast
 mesh federated history 5
 ```
@@ -371,7 +373,7 @@ mesh federated publish --statement "Shared invariant" --handle <HANDLE> --size <
 
 ### 20. Aion-Chronik direkt ins Mesh uebertragen
 
-```powershell
+```text
 mesh federated chronik-latest --namespace atheria --project swarm --broadcast
 ```
 
@@ -384,7 +386,7 @@ mycelia coevolve status research-pop
 
 ### 22. Beispielprogramme fuer Federated Memory und Co-Evolution vorbereiten
 
-```powershell
+```text
 ns.graph examples\federated_swarm_memory.ns
 ns.run examples\federated_swarm_memory.ns
 
@@ -411,14 +413,14 @@ runtime.start_traffic_proxy(host="127.0.0.1", port=9900)
 
 ### 15. Die Wiki als HTML-Site bauen und oeffnen
 
-```powershell
+```text
 wiki build
 wiki serve --open
 ```
 
 Mit expliziten Pfaden:
 
-```powershell
+```text
 wiki build --source WIKI --output .nova\wiki-site
 wiki open Home --source WIKI --output .nova\wiki-site --port 8767
 ```
@@ -428,7 +430,7 @@ wiki open Home --source WIKI --output .nova\wiki-site --port 8767
 Lege `nova_project_monitor.ns` in den Projektordner und starte den Monitor direkt dort:
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ns.run nova_project_monitor.ns
 ```
 
@@ -458,7 +460,7 @@ Erwartung:
 
 Lege `nova_system_guard.ns` in ein Arbeitsverzeichnis und starte den Guard:
 
-```powershell
+```text
 ns.run nova_system_guard.ns
 ```
 

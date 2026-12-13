@@ -13,7 +13,7 @@ Der Schwerpunkt liegt auf genau den Stoerungen, die im realen Projektbetrieb am 
 
 ## Erster Diagnoseblock
 
-```powershell
+```text
 doctor
 ns.graph nova_project_monitor.ns
 ```

@@ -22,7 +22,7 @@ Geeignete Referenzen im Repository:
 
 ### 1. Graph des Cluster-Beispiels ansehen
 
-```powershell
+```text
 ns.graph examples\ai_os_cluster.ns
 ```
 
@@ -39,13 +39,13 @@ Im Beispiel sind mehrere Plattformideen sichtbar:
 
 ### 3. Lauf ausfuehren
 
-```powershell
+```text
 ns.run examples\ai_os_cluster.ns
 ```
 
 ### 4. Plattformzustand pruefen
 
-```powershell
+```text
 ns.status
 ns.control
 ```

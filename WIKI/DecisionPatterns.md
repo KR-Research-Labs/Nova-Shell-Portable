@@ -222,7 +222,7 @@ Dieses Pattern wird besonders klar, wenn man den Graph rendert.
 
 Beispiel:
 
-```powershell
+```text
 ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns
 ns.graph .\examples\decision_lifecycle_template.ns
 ```

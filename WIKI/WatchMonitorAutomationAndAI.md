@@ -1,5 +1,7 @@
 # WatchMonitor Automation and AI
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Zweck
 
 Diese Seite dokumentiert die Automations- und Reviewpfade des Watch Monitors.
@@ -186,7 +188,7 @@ ns.run nova_project_monitor.ns
 ### Lokales Teamprojekt mit Atheria und Auto-Build
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 $env:NOVA_PROJECT_MONITOR_AI_MODE = "auto"
 $env:NOVA_PROJECT_MONITOR_AUTOMATION = "auto"
 $env:NOVA_PROJECT_MONITOR_WATCH_MODE = "auto"

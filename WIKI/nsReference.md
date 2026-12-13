@@ -314,7 +314,7 @@ Typische Felder:
 
 ## Testbare Arbeitsfolge
 
-```powershell
+```text
 ns.graph datei.ns
 ns.format datei.ns
 ns.lint datei.ns

@@ -201,7 +201,7 @@ ein graphisch modellierter Laufzeitpfad.
 
 Siehe auch:
 
-```powershell
+```text
 ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns
 ```
 
@@ -296,13 +296,13 @@ Decision Systems lassen sich auf mehreren Ebenen pruefen:
 
 ### Struktur
 
-```powershell
+```text
 ns.graph <file>.ns
 ```
 
 ### Ausfuehrung
 
-```powershell
+```text
 ns.run <file>.ns
 ```
 

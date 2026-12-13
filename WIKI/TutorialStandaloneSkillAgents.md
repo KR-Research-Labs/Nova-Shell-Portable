@@ -24,7 +24,7 @@ Nicht portable Skills werden standardmaessig uebersprungen.
 
 ## Schritt 2: Agenten erzeugen
 
-```powershell
+```text
 ns.skills build agent-skills-main .\examples
 ```
 
@@ -53,13 +53,13 @@ Erwartung:
 
 ## Schritt 4: Ein Skill-Buendel laden
 
-```powershell
+```text
 ns.run .\examples\react_best_practices_agents.ns
 ```
 
 Danach:
 
-```powershell
+```text
 agent list
 ```
 
@@ -70,7 +70,7 @@ Erwartung:
 
 ## Schritt 5: Router-Agent verwenden
 
-```powershell
+```text
 agent run react_best_practices_router "Ich habe serielle Fetches, zu grosse Client-Bundles und zu viele Re-Renders."
 ```
 
@@ -81,7 +81,7 @@ Erwartung:
 
 ## Schritt 6: Spezialagent direkt verwenden
 
-```powershell
+```text
 agent run react_best_practices_async_parallel "const user = await fetchUser(); const posts = await fetchPosts();"
 ```
 
@@ -92,21 +92,21 @@ Erwartung:
 
 ## Schritt 7: Zweites Bundle laden
 
-```powershell
+```text
 ns.run .\examples\react_native_skills_agents.ns
 agent list
 ```
 
 Dann zum Beispiel:
 
-```powershell
+```text
 agent run react_native_skills_ui_pressable "Mein Button reagiert in React Native schlecht auf Touch-Eingaben."
 agent run react_native_skills_router "Meine Liste ruckelt, Bilder sind langsam und State-Updates fuehlen sich zu schwer an."
 ```
 
 ## Schritt 8: Composition-Patterns nutzen
 
-```powershell
+```text
 ns.run .\examples\composition_patterns_agents.ns
 agent run composition_patterns_router "Meine React-Komponente hat zu viele Boolean-Props und wird unwartbar."
 ```
@@ -120,7 +120,7 @@ Erwartung:
 Wenn du ausserhalb der Shell pruefen willst:
 
 ```powershell
-python scripts\generate_agent_skills_examples.py --skills-root .\agent-skills-main\skills --output-dir .\examples
+.\runtime\python.exe scripts\generate_agent_skills_examples.py --skills-root .\agent-skills-main\skills --output-dir .\examples
 ```
 
 Erwartung:

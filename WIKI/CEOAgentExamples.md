@@ -151,7 +151,7 @@ Das ist sinnvoll fuer:
 
 Beispiel:
 
-```powershell
+```text
 ai use lmstudio <modellname>
 ns.run .\examples\CEO_ns\OperationsAgent.ns
 agent run OperationsAgent "GPU-Auslastung steigt ueber 87 Prozent, Partnerdruck nimmt zu."
@@ -301,7 +301,7 @@ Beispiel:
 ```powershell
 cd .\examples\CEO_ns
 $env:NOVA_CEO_ONESHOT = "1"
-python .\ceo_continuous_runtime.py
+..\..\runtime\python.exe .\ceo_continuous_runtime.py
 ```
 
 ## Persistente Artefakte
@@ -322,7 +322,7 @@ Ausfuehrungsspur des Systems.
 
 ### 1. Gesamten CEO-Zyklus ausfuehren
 
-```powershell
+```text
 ns.run .\examples\CEO_ns\CEO_Lifecycle.ns
 ```
 
@@ -344,7 +344,7 @@ examples/CEO_ns/.nova_ceo/ceo_report.html
 
 ### 3. Graph rendern
 
-```powershell
+```text
 ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns
 ```
 
@@ -353,7 +353,7 @@ zu verstehen.
 
 ### 4. Einzelne Rolle interaktiv nutzen
 
-```powershell
+```text
 ai use lmstudio <modellname>
 ns.run .\examples\CEO_ns\RiskAgent.ns
 agent run RiskAgent "Ein Partner fordert Kapital, waehrend die Kapazitaet knapp wird."
@@ -379,26 +379,26 @@ haengen.
 
 Lifecycle ausfuehren:
 
-```powershell
+```text
 ns.run .\examples\CEO_ns\CEO_Lifecycle.ns
 ```
 
 Eventgetrieben erneut triggern:
 
-```powershell
+```text
 ns.run .\examples\CEO_ns\CEO_Lifecycle.ns
 event emit board.review "quarterly-board-cycle"
 ```
 
 Graph ansehen:
 
-```powershell
+```text
 ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns
 ```
 
 Agentenbundle laden:
 
-```powershell
+```text
 ns.run .\examples\CEO_ns\StrategyAgent.ns
 agent list
 ```
@@ -411,7 +411,7 @@ Dann ist meistens kein generativer Provider aktiv.
 
 Setze vorher:
 
-```powershell
+```text
 ai use lmstudio <modellname>
 ```
 
@@ -428,7 +428,7 @@ Nutze:
 ```powershell
 cd .\examples\CEO_ns
 $env:NOVA_CEO_ONESHOT = "1"
-python .\ceo_continuous_runtime.py
+..\..\runtime\python.exe .\ceo_continuous_runtime.py
 ```
 
 Danach pruefen:

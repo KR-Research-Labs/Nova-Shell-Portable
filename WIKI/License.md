@@ -23,7 +23,7 @@ Im Regelfall ja, sofern keine abweichenden Hinweise im Repository definiert sind
 
 ### Was ist mit Release-Artefakten?
 
-MSI, Wheels, Tarballs und Standalone-Bundles sind gebaute Projektartefakte und sollten denselben Lizenzrahmen respektieren wie der Quelltext und die beigelegten Drittbibliotheken.
+Die Windows-ZIP enthält Drittsoftware mit eigenen Lizenzen. Beachte `OFFLINE-LICENSES.txt`, `THIRD_PARTY_NOTICES.md` und die Lizenzdateien der einzelnen Pakete.
 
 ### Wo ist die verbindliche Quelle?
 

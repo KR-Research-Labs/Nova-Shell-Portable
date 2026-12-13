@@ -156,7 +156,7 @@ Wenn der Ablauf reproduzierbar, versionierbar oder graphbasiert sein soll.
 
 Am schnellsten mit:
 
-```powershell
+```text
 ns.graph datei.ns
 ```
 

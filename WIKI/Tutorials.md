@@ -1,5 +1,7 @@
 # Tutorials
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Zweck
 
 Diese Seite ist der Einstieg in die gefuehrten Anwendungsbeispiele der Nova-shell-Wiki.
@@ -35,7 +37,7 @@ Die Tutorials sollen nicht nur erklaeren, was ein Feature ist, sondern einen nac
 
 Wenn du nur einen Ablauf probieren willst, beginne mit:
 
-```powershell
+```text
 doctor
 ns.graph examples\market_radar.ns
 ns.run examples\market_radar.ns
@@ -46,7 +48,7 @@ Danach kannst du tiefer in die Tutorials fuer Cluster- oder lokale Modellpfade g
 Wenn du ein echtes Projekt live beobachten willst, ist dies der direkteste Einstieg:
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ns.run nova_project_monitor.ns
 ```
 

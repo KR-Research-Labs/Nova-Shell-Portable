@@ -291,7 +291,7 @@
 <li>isolierte Rollen-Reviews</li>
 </ul>
 <p>Beispiel:</p>
-<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+<pre><code class="language-text">ai use lmstudio &lt;modellname&gt;
 ns.run .\examples\CEO_ns\OperationsAgent.ns
 agent run OperationsAgent &quot;GPU-Auslastung steigt ueber 87 Prozent, Partnerdruck nimmt zu.&quot;</code></pre>
 <h2 id="flow-pattern">Flow Pattern</h2>
@@ -402,7 +402,7 @@ agent run OperationsAgent &quot;GPU-Auslastung steigt ueber 87 Prozent, Partnerd
 <p>Beispiel:</p>
 <pre><code class="language-powershell">cd .\examples\CEO_ns
 $env:NOVA_CEO_ONESHOT = &quot;1&quot;
-python .\ceo_continuous_runtime.py</code></pre>
+..\..\runtime\python.exe .\ceo_continuous_runtime.py</code></pre>
 <h2 id="persistente-artefakte">Persistente Artefakte</h2>
 <p>Jeder CEO-Zyklus schreibt unter <code>examples/CEO_ns/.nova_ceo/</code>:</p>
 <ul>
@@ -416,7 +416,7 @@ python .\ceo_continuous_runtime.py</code></pre>
 <p>Das sind keine bloessen Debug-Ausgaben, sondern die nachvollziehbare Ausfuehrungsspur des Systems.</p>
 <h2 id="schnellstart">Schnellstart</h2>
 <h3 id="1-gesamten-ceo-zyklus-ausfuehren">1. Gesamten CEO-Zyklus ausfuehren</h3>
-<pre><code class="language-powershell">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<pre><code class="language-text">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li><code>flow: ceo_lifecycle</code></li>
@@ -429,10 +429,10 @@ python .\ceo_continuous_runtime.py</code></pre>
 <p>Nach dem Lauf liegt der Report hier:</p>
 <pre><code class="language-text">examples/CEO_ns/.nova_ceo/ceo_report.html</code></pre>
 <h3 id="3-graph-rendern">3. Graph rendern</h3>
-<pre><code class="language-powershell">ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<pre><code class="language-text">ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
 <p>Das ist der schnellste Weg, um die Struktur als gerichteten Ausfuehrungsgraphen zu verstehen.</p>
 <h3 id="4-einzelne-rolle-interaktiv-nutzen">4. Einzelne Rolle interaktiv nutzen</h3>
-<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+<pre><code class="language-text">ai use lmstudio &lt;modellname&gt;
 ns.run .\examples\CEO_ns\RiskAgent.ns
 agent run RiskAgent &quot;Ein Partner fordert Kapital, waehrend die Kapazitaet knapp wird.&quot;</code></pre>
 <h2 id="wichtiger-laufzeitunterschied">Wichtiger Laufzeitunterschied</h2>
@@ -447,27 +447,27 @@ agent run RiskAgent &quot;Ein Partner fordert Kapital, waehrend die Kapazitaet k
 <p>Das ist absichtlich so. Die Entscheidung soll strukturell belastbar sein und nicht am freien Modelltext haengen.</p>
 <h2 id="typische-kommandos">Typische Kommandos</h2>
 <p>Lifecycle ausfuehren:</p>
-<pre><code class="language-powershell">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<pre><code class="language-text">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
 <p>Eventgetrieben erneut triggern:</p>
-<pre><code class="language-powershell">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns
+<pre><code class="language-text">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns
 event emit board.review &quot;quarterly-board-cycle&quot;</code></pre>
 <p>Graph ansehen:</p>
-<pre><code class="language-powershell">ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<pre><code class="language-text">ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
 <p>Agentenbundle laden:</p>
-<pre><code class="language-powershell">ns.run .\examples\CEO_ns\StrategyAgent.ns
+<pre><code class="language-text">ns.run .\examples\CEO_ns\StrategyAgent.ns
 agent list</code></pre>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="agent-run-liefert-keine-brauchbare-antwort"><code>agent run</code> liefert keine brauchbare Antwort</h3>
 <p>Dann ist meistens kein generativer Provider aktiv.</p>
 <p>Setze vorher:</p>
-<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;</code></pre>
+<pre><code class="language-text">ai use lmstudio &lt;modellname&gt;</code></pre>
 <h3 id="ceo-lifecycle-ns-soll-ohne-externes-modell-laufen"><code>CEO_Lifecycle.ns</code> soll ohne externes Modell laufen</h3>
 <p>Das ist bereits der Standard. Der Lifecycle verwendet fuer seinen harten Entscheidungspfad keine freien Modellantworten.</p>
 <h3 id="ich-will-den-kontinuierlichen-modus-testen">Ich will den kontinuierlichen Modus testen</h3>
 <p>Nutze:</p>
 <pre><code class="language-powershell">cd .\examples\CEO_ns
 $env:NOVA_CEO_ONESHOT = &quot;1&quot;
-python .\ceo_continuous_runtime.py</code></pre>
+..\..\runtime\python.exe .\ceo_continuous_runtime.py</code></pre>
 <p>Danach pruefen:</p>
 <pre><code class="language-text">examples/CEO_ns/.nova_ceo/continuous_status.json</code></pre>
 <h2 id="verwandte-seiten">Verwandte Seiten</h2>

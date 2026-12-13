@@ -66,19 +66,19 @@ Event -> Flow -> Graph -> Node Execution -> Event / State / Service Action
 
 ### Installations- und Systemfaehigkeiten pruefen
 
-```powershell
+```text
 doctor
 ```
 
 ### Deklarativen Graph ansehen
 
-```powershell
+```text
 ns.graph examples\market_radar.ns
 ```
 
 ### Runtime- und Plattformstatus ansehen
 
-```powershell
+```text
 ns.status
 ns.control
 ```

@@ -171,6 +171,8 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="faq">FAQ</h1>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip">Windows-ZIP herunterladen</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
+<p>Entpacke die Windows-ZIP und öffne <code>START.cmd</code> per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie <code>doctor</code>, <code>py</code>, <code>atheria</code> und <code>ns.graph</code> gibst du in Nova Shell ein. PowerShell-Beispiele mit <code>.\START.cmd</code> starten im entpackten Ordner.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Die FAQ ist die Kurzfassung fuer wiederkehrende Fragen. Die eigentliche Projektdokumentation liegt in den Architektur-, Referenz- und Beispielseiten dieser Wiki.</p>
 <h2 id="schnelle-einstiege">Schnelle Einstiege</h2>
@@ -225,11 +227,11 @@
 </ul>
 <h2 id="wie-pruefe-ich-schnell-ob-meine-installation-gesund-ist">Wie pruefe ich schnell, ob meine Installation gesund ist?</h2>
 <p>Mit:</p>
-<pre><code class="language-powershell">doctor</code></pre>
+<pre><code class="language-text">doctor</code></pre>
 <h2 id="wie-beginne-ich-mit-einem-ersten-echten-ablauf">Wie beginne ich mit einem ersten echten Ablauf?</h2>
 <p>Mit:</p>
-<pre><code class="language-powershell">ns.graph examples\market_radar.ns
-ns.run examples\market_radar.ns</code></pre>
+<pre><code class="language-text">ns.graph examples\market_radar.ns
+ns.check morning_briefing.ns</code></pre>
 <p>Danach weiter mit:</p>
 <ul>
 <li><a href="QuickStart.html">QuickStart</a></li>

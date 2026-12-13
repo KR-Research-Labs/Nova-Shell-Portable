@@ -264,7 +264,7 @@ mesh federated chronik-latest --broadcast</code></pre>
 <p>Details stehen in <a href="APIReference.html">APIReference</a>.</p>
 <h2 id="testbare-beispiele">Testbare Beispiele</h2>
 <h3 id="worker-lokal-starten">Worker lokal starten</h3>
-<pre><code class="language-powershell">mesh start-worker --caps py,gpu
+<pre><code class="language-text">mesh start-worker --caps py,gpu
 mesh beat</code></pre>
 <h3 id="registry-aus-python-pruefen">Registry aus Python pruefen</h3>
 <pre><code class="language-python">from nova.mesh.registry import MeshRegistry, WorkerNode
@@ -287,7 +287,7 @@ registry.register(
 <li><code>require_tls</code></li>
 </ul>
 <h3 id="federated-invariant-broadcast">Federated Invariant Broadcast</h3>
-<pre><code class="language-powershell">mesh federated publish --statement &quot;Edge anomaly detector learned a new invariant&quot; --namespace swarm --project lab --broadcast
+<pre><code class="language-text">mesh federated publish --statement &quot;Edge anomaly detector learned a new invariant&quot; --namespace swarm --project lab --broadcast
 mesh federated history 5</code></pre>
 <h3 id="same-host-zero-copy-via-zero">Same-host Zero-Copy via <code>zero</code></h3>
 <pre><code class="language-powershell">zero put invariant-payload

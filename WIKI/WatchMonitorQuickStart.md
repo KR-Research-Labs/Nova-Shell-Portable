@@ -1,12 +1,14 @@
 # WatchMonitor Quick Start
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Zweck
 
 Diese Seite zeigt den kuerzesten belastbaren Weg, um den Nova-shell Watch Monitor in einem Projekt produktiv zu starten.
 
 ## Voraussetzungen
 
-- Nova-shell ist installiert und `ns.run` funktioniert
+- Nova Shell wurde über `START.cmd` gestartet und `ns.run` funktioniert
 - der Projektordner enthaelt Schreibrechte
 - optional `watchdog` fuer echte Dateisystemevents
 
@@ -25,12 +27,12 @@ nova_project_monitor.ns
 ### 2. In den Projektordner wechseln
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ```
 
 ### 3. Monitor starten
 
-```powershell
+```text
 ns.run nova_project_monitor.ns
 ```
 
@@ -82,7 +84,7 @@ $env:NOVA_PROJECT_MONITOR_AI_MODE = "auto"
 ## Minimaler produktiver Start
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 $env:NOVA_PROJECT_MONITOR_WATCH_MODE = "auto"
 $env:NOVA_PROJECT_MONITOR_AUTOMATION = "auto"
 $env:NOVA_PROJECT_MONITOR_AI_MODE = "auto"
@@ -118,7 +120,7 @@ Im Report sollten jetzt sichtbar sein:
 
 Pruefe:
 
-```powershell
+```text
 ns.graph nova_project_monitor.ns
 ```
 

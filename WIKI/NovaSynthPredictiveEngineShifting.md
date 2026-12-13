@@ -83,7 +83,7 @@ Das fuehrt nicht blind Python aus, sondern den von NovaSynth empfohlenen Zielpfa
 
 ### 1. Forecast mit kuenstlich erhitzter Telemetrie
 
-```powershell
+```text
 py 1 + 1
 py 2 + 1
 py 3 + 1

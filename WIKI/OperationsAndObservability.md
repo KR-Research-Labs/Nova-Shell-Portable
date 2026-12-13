@@ -1,5 +1,7 @@
 # Operations and Observability
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Zweck
 
 Diese Seite beschreibt die Betriebs- und Diagnosepfade von Nova-shell.
@@ -33,21 +35,21 @@ Sie deckt Telemetrie, Statusabfragen, Backups, Replay, Restore und Laufzeitdiagn
 
 ### Lokalen Runtime-Status pruefen
 
-```powershell
+```text
 doctor
 ns.status
 ```
 
 ### Snapshot schreiben und wieder laden
 
-```powershell
+```text
 ns.snapshot
 ns.resume
 ```
 
 ### HTML-Wiki als Diagnoseschritt bauen
 
-```powershell
+```text
 wiki build
 ```
 
@@ -56,7 +58,7 @@ Der letzte Schritt ist kein Betriebsfeature der Runtime selbst, aber ein schnell
 ### Projektordner mit Watch Monitor beobachten
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 $env:NOVA_PROJECT_MONITOR_AUTOMATION = "auto"
 $env:NOVA_PROJECT_MONITOR_AI_MODE = "auto"
 ns.run nova_project_monitor.ns
@@ -73,14 +75,14 @@ Die erzeugten Artefakte liegen unter `.nova_project_monitor/`.
 
 ### Lens-Snapshots im klassischen Shell-Pfad pruefen
 
-```powershell
+```text
 py 2 + 2
 lens last
 lens list 5
 ```
 
 Das ist der schnellste Weg, um die persistente Shell-Lineage zu sehen. Die
-genauen Speicherstrukturen unter `.nova_lens/lineage.db` und `.nova_lens/cas`
+genauen Speicherstrukturen unter `userdata/.nova_lens/lineage.db` und `userdata/.nova_lens/cas`
 sind in [NovaLens](./NovaLens.md) erklaert.
 
 ## Typische Betriebsfragen

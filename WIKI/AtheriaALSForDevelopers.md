@@ -23,7 +23,7 @@ Diese Seite erklaert ALS aus Entwicklersicht:
 ## Dateilayout
 
 ```text
-~/.nova_shell_memory/atheria_als/
+userdata/.nova_shell_memory/atheria_als/
   config.json
   state.json
   status.json

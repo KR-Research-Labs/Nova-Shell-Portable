@@ -130,7 +130,7 @@ blob exec .\workflow.nsblob.json
 
 ### 3. Seed ueber Mesh transportieren
 
-```powershell
+```text
 mesh start-worker --caps cpu,py
 blob mesh-run cpu .\workflow.nsblob.json
 ```

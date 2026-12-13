@@ -42,19 +42,19 @@ Dabei gilt:
 
 ### Generator direkt aus der Shell
 
-```powershell
+```text
 ns.skills build agent-skills-main
 ```
 
 Optional mit explizitem Zielordner:
 
-```powershell
+```text
 ns.skills build agent-skills-main .\examples
 ```
 
 Du kannst auch direkt auf einen bereits geoeffneten `skills`-Ordner zeigen:
 
-```powershell
+```text
 ns.skills build .\agent-skills-main\skills .\examples
 ```
 
@@ -68,14 +68,14 @@ Rueckgabe:
 ### Generator als Python-Skript
 
 ```powershell
-python scripts\generate_agent_skills_examples.py
+.\runtime\python.exe scripts\generate_agent_skills_examples.py
 ```
 
 ## Laufzeit
 
 Nach der Erzeugung arbeitest du nur noch mit der `.ns`-Datei:
 
-```powershell
+```text
 ns.run examples\react_best_practices_agents.ns
 agent list
 ```
@@ -84,7 +84,7 @@ Danach sind die Agenten direkt ueber die Shell nutzbar.
 
 Beispiele:
 
-```powershell
+```text
 agent run react_best_practices_async_parallel "const user = await fetchUser(); const posts = await fetchPosts();"
 agent run react_best_practices_router "Ich habe serielle Fetches, grosse Bundles und viele Re-Renders."
 ```
@@ -106,7 +106,7 @@ Der qualifizierte Name ist hilfreich, wenn mehrere geladene `.ns`-Dateien gleich
 
 ## Vollstaendiger Ablauf
 
-```powershell
+```text
 ns.skills build agent-skills-main .\examples
 ns.run .\examples\react_best_practices_agents.ns
 agent list

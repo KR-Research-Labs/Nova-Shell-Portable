@@ -1,115 +1,42 @@
-# Installation
+# Installation und Umzug
 
-## Zweck
+## Windows x64 Portable R2
 
-Diese Seite beschreibt die saubere Installation von Nova-shell fuer Entwicklung, lokale Nutzung und Windows-Release-Betrieb.
+[Windows-ZIP herunterladen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
 
-## Anforderungen
+Entpacke die Windows-ZIP und öffne `START.cmd` per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie `doctor`, `py`, `atheria` und `ns.graph` gibst du in Nova Shell ein. PowerShell-Beispiele mit `.\START.cmd` starten im entpackten Ordner.
 
-- Python `3.12+`
-- Windows oder Linux
-- fuer bestimmte Pfade optional: C++-Toolchain, WASM-Tooling, GPU- oder AI-Provider
+## Erststart
 
-## Installationsarten
+1. Wähle im [Release](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2) die Datei `Nova-shell-0.8.32-Windows-x64-Portable-R2.zip`. Die automatisch erzeugten Quellcodearchive enthalten keine Windows-Runtime.
+2. Entpacke die ZIP vollständig in einen kurzen, beschreibbaren Pfad. Für Programm und Compiler-Cache empfehlen wir mindestens 4 GB freien Speicher. Leerzeichen sind möglich.
+3. Öffne den Unterordner `Nova-shell`. Für die Übernahme eines alten Profils lies zuerst den nächsten Abschnitt. Für eine leere Installation starte direkt `START.cmd`.
+4. Gib in Nova Shell `doctor` ein. Prüfe `executable`, `userdata` und `training_file`. Mit `exit` beendest du Nova Shell.
 
-### Installation aus dem Quellbaum
+Die Portable Edition benötigt für diesen Ablauf weder ein systemweites Python noch pip, MSI oder Administratorrechte. Der Ordner muss beschreibbar sein.
 
-```powershell
-git clone <repository-url>
-cd Nova-shell-main
-python -m pip install -e .
-```
+## Bestehendes Profil einmalig übernehmen
 
-Das ist der beste Weg fuer Entwicklung und direkte Arbeit am Repo.
+Beende alle Nova-Prozesse. Starte im selben Windows-Konto vor dem ersten normalen Start der frischen R2-Kopie `IMPORT.cmd`. Prüfe Quelle und Ziel und bestätige mit `JA`. Das Skript kopiert den Ordner `%USERPROFILE%\.nova_shell_memory` nach `userdata\.nova_shell_memory`. Es lässt die Quelle unverändert und lehnt einen belegten Zielspeicher ab. Der frühere Shell-Verlauf und der getrennte Lens-Ordner gehören nicht zu diesem Import.
 
-### Direkter Start ohne Paketinstallation
+## R2 sichern oder verschieben
 
-```powershell
-python -m nova_shell
-```
+Beende Nova Shell und kopiere den gesamten Programmordner einschließlich `userdata`. Für eine Sicherung der persönlichen Nova-Daten kopiere `userdata` vollständig. Projektbezogene Dateien wie `.nova`, eigene Skripte und ausdrücklich gewählte Ausgabepfade separat sichern. Verteile nur eine saubere ZIP ohne eigene Daten, Protokolle oder Zugangsdaten.
 
-### Paketinstallation
+| Inhalt | Pfad relativ zum entpackten Ordner |
+| --- | --- |
+| Python | `runtime\python.exe` |
+| Atheria-Fragen und Antworten | `userdata\.nova_shell_memory\atheria_training.json` |
+| Evolutionszustand | `userdata\.nova_shell_memory\atheria_evolution_state.json` |
+| Vektorspeicher | `userdata\.nova_shell_memory\vector_memory.db` |
+| Lens | `userdata\.nova_lens` |
+| Optionale Konfiguration | `userdata\config\.env` |
+| Selbsttest per Doppelklick | `userdata\logs\Selbsttest.log` |
 
-```powershell
-python -m pip install .
-nova-shell
-```
+Einige Dateien entstehen erst bei Nutzung. Eigene Skripte, temporäre Dateien und Drittsoftware können andere Orte verwenden.
 
-## Optionale Extras
+## Offline-Funktionen und Grenzen
 
-Das Projekt bietet optionale Feature-Sets fuer:
+Python 3.12.10, PyTorch 2.7.1 CPU, Atheria-Frageabruf und lokale C++20- und WASI-Tests funktionieren ohne Netz. Ein Sprachmodell und ein Modellserver sind separat einzurichten. Cloud-Provider, Live-RSS und entfernte Worker erfordern die jeweilige Verbindung. Für OpenCL-Berechnungen braucht Windows einen passenden Hardwaretreiber.
 
-- Observability
-- Guard
-- Arrow
-- WASM
-- GPU
-- Atheria
-- Release
-
-Je nach Profil sind nicht alle Extras noetig. Welche Faehigkeiten wirklich verfuegbar sind, zeigt `doctor`.
-
-## Windows-MSI und Upgrade
-
-Fuer bestehende Installationen unter `C:\Program Files\Nova-shell` gibt es einen Upgrade-Helper.
-Er stoppt laufende `nova_shell.exe`-Prozesse, sichert Runtime-Daten wie `Atheria`, spielt das neue MSI per Reinstall ein und prueft danach `doctor`, `wiki help` und `wiki build`.
-
-Aus dem Repository:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\upgrade_windows_install.ps1
-```
-
-Mit explizitem Installer:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\upgrade_windows_install.ps1 -InstallerPath H:\Nova-shell-main\dist\release\windows-amd64\core\installers\nova-shell-0.8.14-windows-x64-core.msi
-```
-
-Nur den Ablauf pruefen:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\upgrade_windows_install.ps1 -DryRun
-```
-
-## Verifikation
-
-### Minimaler Starttest
-
-```powershell
-nova-shell --no-plugins -c "py 1 + 1"
-```
-
-### Vollere Diagnose
-
-```powershell
-doctor
-wiki build
-```
-
-### Deklarative Runtime pruefen
-
-```powershell
-ns.graph examples\market_radar.ns
-```
-
-## Typische Fehler
-
-### `nova-shell` wird nicht gefunden
-
-Dann entweder `python -m nova_shell` verwenden oder die Paketinstallation pruefen.
-
-### `doctor` zeigt fehlende Faehigkeiten
-
-Dann ist oft nur ein optionales Modul nicht vorhanden, nicht die gesamte Installation kaputt.
-
-### Neues Feature wie `wiki` fehlt nach Update
-
-Dann laeuft oft noch eine aeltere installierte Version, nicht der aktuelle Build.
-
-## Verwandte Seiten
-
-- [QuickStart](./QuickStart.md)
-- [Troubleshooting](./Troubleshooting.md)
-- [BuildAndRelease](./BuildAndRelease.md)
-- [NovaCLI](./NovaCLI.md)
+[Fehlersuche](./Troubleshooting.md) · [Downloads und Update](./BuildAndRelease.md)

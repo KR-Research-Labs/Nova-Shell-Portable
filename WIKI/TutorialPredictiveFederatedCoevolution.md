@@ -22,7 +22,7 @@ Am Ende hast du:
 
 Pruefen:
 
-```powershell
+```text
 doctor
 ```
 
@@ -30,7 +30,7 @@ doctor
 
 Erzeuge zuerst einige echte Laufzeitereignisse:
 
-```powershell
+```text
 py 1 + 1
 py 2 + 1
 py 3 + 1
@@ -75,26 +75,26 @@ synth shift run "for item in rows: total += item"
 
 Ohne Broadcast:
 
-```powershell
+```text
 mesh federated publish --statement "New invariant for edge anomaly detection" --namespace lab --project deco
 ```
 
 Mit Broadcast:
 
-```powershell
+```text
 mesh federated publish --statement "New invariant for edge anomaly detection" --namespace lab --project deco --broadcast
 ```
 
 Status und Historie pruefen:
 
-```powershell
+```text
 mesh federated status
 mesh federated history 5
 ```
 
 ## Schritt 5: Chronik-Invariante ins Mesh heben
 
-```powershell
+```text
 mesh federated chronik-latest --namespace atheria --project deco --broadcast
 ```
 

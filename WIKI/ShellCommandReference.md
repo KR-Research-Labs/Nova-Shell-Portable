@@ -126,7 +126,7 @@ Fuer Shell-Arbeit ist `output` relevant, fuer Integrationen und Tests oft `data`
 
 ### Pfad 1: von Shell-Ausdruck zu Tool
 
-```powershell
+```text
 py "Hello " + "Nova"
 tool register greet --description "Greet user" --schema "{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"}},\"required\":[\"name\"]}" --pipeline "py \"Hello \" + {{py:name}}"
 tool call greet name=Nova
@@ -142,7 +142,7 @@ Interne Handler:
 
 ### Pfad 2: von Text zu Memory und Agent
 
-```powershell
+```text
 memory embed --id intro "Nova-shell combines runtime and AI."
 memory search "runtime AI"
 agent create helper "Summarize {{input}}" --provider lmstudio --model local-model
@@ -159,7 +159,7 @@ Interne Handler:
 
 ### Pfad 3: von Datei zu deklarativer Runtime
 
-```powershell
+```text
 ns.graph .\control.ns
 ns.run .\control.ns
 ns.control status
@@ -175,7 +175,7 @@ Interne Handler:
 
 ### Pfad 4: von Telemetrie zu Predictive Shift
 
-```powershell
+```text
 py 1 + 1
 py 2 + 1
 py 3 + 1
@@ -194,7 +194,7 @@ Interne Handler und Objekte:
 
 ### Pfad 4b: von Shell-Stage zu Lens-Snapshot
 
-```powershell
+```text
 py 2 + 2
 lens last
 lens show <snapshot_id>
@@ -212,14 +212,14 @@ Interne Handler und Objekte:
 
 Der wichtige Punkt fuer Entwickler ist:
 Nach der Stage landet nicht nur Text auf dem Bildschirm, sondern auch ein
-persistenter Snapshot in `.nova_lens/lineage.db` plus referenzierte Inhalte in
-`.nova_lens/cas`.
+persistenter Snapshot in `userdata/.nova_lens/lineage.db` plus referenzierte Inhalte in
+`userdata/.nova_lens/cas`.
 
 Die Speicherschicht dahinter ist in [NovaLens](./NovaLens.md) erklaert.
 
 ### Pfad 5: von Invariante zu Federated Mesh Broadcast
 
-```powershell
+```text
 mesh federated publish --statement "Shared invariant" --namespace swarm --project lab --broadcast
 ```
 

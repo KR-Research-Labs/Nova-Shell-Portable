@@ -207,11 +207,11 @@
 </ul>
 <h2 id="cli">CLI</h2>
 <h3 id="generator-direkt-aus-der-shell">Generator direkt aus der Shell</h3>
-<pre><code class="language-powershell">ns.skills build agent-skills-main</code></pre>
+<pre><code class="language-text">ns.skills build agent-skills-main</code></pre>
 <p>Optional mit explizitem Zielordner:</p>
-<pre><code class="language-powershell">ns.skills build agent-skills-main .\examples</code></pre>
+<pre><code class="language-text">ns.skills build agent-skills-main .\examples</code></pre>
 <p>Du kannst auch direkt auf einen bereits geoeffneten <code>skills</code>-Ordner zeigen:</p>
-<pre><code class="language-powershell">ns.skills build .\agent-skills-main\skills .\examples</code></pre>
+<pre><code class="language-text">ns.skills build .\agent-skills-main\skills .\examples</code></pre>
 <p>Rueckgabe:</p>
 <ul>
 <li>JSON-Manifest der erzeugten Dateien</li>
@@ -220,14 +220,14 @@
 <li>Liste uebersprungener Skill-Buendel mit Begruendung</li>
 </ul>
 <h3 id="generator-als-python-skript">Generator als Python-Skript</h3>
-<pre><code class="language-powershell">python scripts\generate_agent_skills_examples.py</code></pre>
+<pre><code class="language-powershell">.\runtime\python.exe scripts\generate_agent_skills_examples.py</code></pre>
 <h2 id="laufzeit">Laufzeit</h2>
 <p>Nach der Erzeugung arbeitest du nur noch mit der <code>.ns</code>-Datei:</p>
-<pre><code class="language-powershell">ns.run examples\react_best_practices_agents.ns
+<pre><code class="language-text">ns.run examples\react_best_practices_agents.ns
 agent list</code></pre>
 <p>Danach sind die Agenten direkt ueber die Shell nutzbar.</p>
 <p>Beispiele:</p>
-<pre><code class="language-powershell">agent run react_best_practices_async_parallel &quot;const user = await fetchUser(); const posts = await fetchPosts();&quot;
+<pre><code class="language-text">agent run react_best_practices_async_parallel &quot;const user = await fetchUser(); const posts = await fetchPosts();&quot;
 agent run react_best_practices_router &quot;Ich habe serielle Fetches, grosse Bundles und viele Re-Renders.&quot;</code></pre>
 <h2 id="namensschema">Namensschema</h2>
 <p>Nova-shell exportiert deklarative Agenten aus der geladenen <code>.ns</code>-Datei in zwei Formen:</p>
@@ -242,7 +242,7 @@ agent run react_best_practices_router &quot;Ich habe serielle Fetches, grosse Bu
 </ul>
 <p>Der Kurzname ist fuer die direkte Nutzung gedacht. Der qualifizierte Name ist hilfreich, wenn mehrere geladene <code>.ns</code>-Dateien gleich benannte Agenten enthalten.</p>
 <h2 id="vollstaendiger-ablauf">Vollstaendiger Ablauf</h2>
-<pre><code class="language-powershell">ns.skills build agent-skills-main .\examples
+<pre><code class="language-text">ns.skills build agent-skills-main .\examples
 ns.run .\examples\react_best_practices_agents.ns
 agent list
 agent run react_best_practices_router &quot;Ich habe serielle Fetches, zu grosse Client-Bundles und unnoetige Re-Renders.&quot;

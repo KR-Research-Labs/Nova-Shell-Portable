@@ -1,5 +1,7 @@
 # Nova Memory
 
+R2 speichert den Vektorindex unter `userdata\.nova_shell_memory\vector_memory.db`. Die Frage-Antwort-Einträge von Atheria liegen getrennt in `atheria_training.json` im selben Ordner. Daher kann `doctor` einen Atheria-Eintrag und zugleich null Memory-Einträge anzeigen.
+
 ## Zweck
 
 Nova Memory ist die semantische Speicherschicht fuer Shell- und Agentpfade. Die Seite erklaert Scope, Embedding und Retrieval im Projektkontext.
@@ -21,7 +23,7 @@ Nova Memory ist die semantische Speicherschicht fuer Shell- und Agentpfade. Die 
 
 ### Scope und Retrieval pruefen
 
-```powershell
+```text
 memory namespace docs
 memory project wiki
 memory embed --id intro "Nova-shell ist eine deklarative Runtime mit CLI und Mesh."

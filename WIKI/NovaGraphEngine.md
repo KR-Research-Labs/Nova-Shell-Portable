@@ -20,7 +20,7 @@ Die Graph-Engine ist die Schicht, die deklarative Programme in ausfuehrbare Knot
 
 ### Graph eines Programms anzeigen
 
-```powershell
+```text
 ns.graph .\examples\market_radar.ns
 ```
 

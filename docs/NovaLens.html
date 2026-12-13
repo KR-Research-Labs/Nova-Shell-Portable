@@ -171,6 +171,7 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="nova-lens">Nova Lens</h1>
+<p>Für R2 gelten die Lens-Pfade relativ zum entpackten Ordner mit <code>START.cmd</code>. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und <code>userdata</code> sichern.</p>
 <h2 id="zweck">Zweck</h2>
 <p><code>Nova Lens</code> ist die persistente Verlaufs- und Snapshot-Schicht der klassischen Nova-shell-Runtime.</p>
 <p>Sie speichert nicht einfach nur &quot;Logs&quot;, sondern legt nach jeder wichtigen Shell-Stage nachvollziehbare Snapshots ab:</p>
@@ -191,11 +192,11 @@
 <td>persistenter Lens-Store</td>
 </tr>
 <tr>
-<td><code>.nova_lens/lineage.db</code></td>
+<td><code>userdata/.nova_lens/lineage.db</code></td>
 <td>SQLite-Index fuer Snapshots und Forks</td>
 </tr>
 <tr>
-<td><code>.nova_lens/cas/</code></td>
+<td><code>userdata/.nova_lens/cas/</code></td>
 <td>Content-Addressable Store fuer die eigentlichen Inhalte</td>
 </tr>
 <tr>
@@ -211,7 +212,7 @@
 <p>Das Speichermodell ist zweistufig:</p>
 <ol>
 <li>Metadaten landen in <code>lineage.db</code></li>
-<li>eigentliche Inhalte landen in <code>.nova_lens/cas</code></li>
+<li>eigentliche Inhalte landen in <code>userdata/.nova_lens/cas</code></li>
 </ol>
 <p><code>cas</code> steht fuer <code>content-addressable store</code>. Das bedeutet:</p>
 <ul>
@@ -222,7 +223,7 @@
 <p>Das ist deutlich effizienter als jede Stage separat in eigene Output-Dateien zu duplizieren.</p>
 <h2 id="struktur-auf-der-festplatte">Struktur auf der Festplatte</h2>
 <p>Ein typischer Lens-Ordner sieht so aus:</p>
-<pre><code class="language-text">.nova_lens/
+<pre><code class="language-text">userdata/.nova_lens/
   lineage.db
   cas/
     e3b0c44298fc...
@@ -260,7 +261,7 @@
 </ul>
 <h2 id="echtes-beispiel-aus-dem-aktuellen-lauf">Echtes Beispiel aus dem aktuellen Lauf</h2>
 <p>Am aktuellen lokalen Lauf in:</p>
-<pre><code class="language-text">C:\NovaShell\monitors\.nova_lens</code></pre>
+<pre><code class="language-text">userdata/.nova_lens</code></pre>
 <p>zeigt sich das sehr gut.</p>
 <p>In diesem Beispielstand gab es:</p>
 <ul>
@@ -321,7 +322,7 @@
 <p>Beim <code>System Guard</code> musst du zwei getrennte Persistenzpfade unterscheiden:</p>
 <ul>
 <li><code>.nova_system_guard/</code></li>
-<li><code>.nova_lens/</code></li>
+<li><code>userdata/.nova_lens/</code></li>
 </ul>
 <h3 id="nova-system-guard"><code>.nova_system_guard/</code></h3>
 <p>Das ist der Guard-spezifische Betriebszustand:</p>
@@ -332,7 +333,7 @@
 <li>Quarantaene</li>
 <li>Detailseiten</li>
 </ul>
-<h3 id="nova-lens"><code>.nova_lens/</code></h3>
+<h3 id="userdata-nova-lens"><code>userdata/.nova_lens/</code></h3>
 <p>Das ist die allgemeine Shell-Lineage:</p>
 <ul>
 <li>Stage-Snapshots</li>
@@ -342,10 +343,10 @@
 <p>Kurz: Der Guard schreibt seine Fachartefakte nach <code>.nova_system_guard</code>. Lens speichert parallel die allgemeine Shell-Verlaufsspur.</p>
 <h2 id="cli-fuer-entwickler">CLI fuer Entwickler</h2>
 <h3 id="letzte-snapshots-ansehen">Letzte Snapshots ansehen</h3>
-<pre><code class="language-powershell">lens list 8
+<pre><code class="language-text">lens list 8
 lens last</code></pre>
 <h3 id="einen-snapshot-im-detail-laden">Einen Snapshot im Detail laden</h3>
-<pre><code class="language-powershell">lens show &lt;snapshot_id&gt;</code></pre>
+<pre><code class="language-text">lens show &lt;snapshot_id&gt;</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li>Stage-Name</li>
@@ -357,10 +358,10 @@ lens last</code></pre>
 <li>rekonstruierte <code>data_preview</code></li>
 </ul>
 <h3 id="snapshot-erneut-ausgeben">Snapshot erneut ausgeben</h3>
-<pre><code class="language-powershell">lens replay &lt;snapshot_id&gt;</code></pre>
+<pre><code class="language-text">lens replay &lt;snapshot_id&gt;</code></pre>
 <p>Das ist kein &quot;Neuberechnen&quot; der Stage, sondern ein Replay des gespeicherten Snapshot-Outputs.</p>
 <h3 id="forks-und-diff">Forks und Diff</h3>
-<pre><code class="language-powershell">lens fork &lt;snapshot_id&gt; --inject &quot;{\&quot;severity\&quot;: \&quot;high\&quot;}&quot;
+<pre><code class="language-text">lens fork &lt;snapshot_id&gt; --inject &quot;{\&quot;severity\&quot;: \&quot;high\&quot;}&quot;
 lens forks 10
 lens diff &lt;fork_id&gt;</code></pre>
 <p>Damit koennen Entwickler hypothetische Varianten eines Snapshots aufspannen, ohne den Originalzustand zu ueberschreiben.</p>
@@ -395,7 +396,7 @@ lens diff &lt;fork_id&gt;</code></pre>
 <p>Souveraen ist ein System dann, wenn es seine eigenen Ursachenketten nicht an fremde Plattformen oder unsichtbare Telemetriesysteme auslagern muss.</p>
 <p>Lens schafft dieses Eigentum an der Kausalspur durch:</p>
 <ul>
-<li>lokale Persistenz in <code>.nova_lens</code></li>
+<li>lokale Persistenz in <code>userdata/.nova_lens</code></li>
 <li>nachvollziehbare Snapshot-IDs</li>
 <li>inhaltsadressierte Payloads in <code>cas/</code></li>
 <li>direkte Rekonstruktion ueber <code>lineage.db</code></li>
@@ -451,7 +452,7 @@ lens diff &lt;fork_id&gt;</code></pre>
 <li>Replays moeglich bleiben</li>
 <li>Systemverhalten unter eigener Kontrolle lesbar bleibt</li>
 </ul>
-<p>Das ist der eigentliche Mehrwert hinter dem unscheinbaren Ordner <code>.nova_lens/cas</code>.</p>
+<p>Das ist der eigentliche Mehrwert hinter dem unscheinbaren Ordner <code>userdata/.nova_lens/cas</code>.</p>
 <h2 id="typische-missverstaendnisse">Typische Missverstaendnisse</h2>
 <h3 id="sind-die-hash-dateien-in-cas-malware-oder-fremddateien">Sind die Hash-Dateien in <code>cas/</code> Malware oder Fremddateien?</h3>
 <p>Nein. Das sind interne Nova-shell-Payloads. Der Dateiname ist der Hash des Inhalts.</p>
@@ -488,7 +489,7 @@ lens diff &lt;fork_id&gt;</code></pre>
 <li class="wiki-toc-link level-3"><a href="#warum-einige-cas-dateien-deutlich-groesser-sind">Warum einige CAS-Dateien deutlich groesser sind</a></li>
 <li class="wiki-toc-link"><a href="#beziehung-zum-system-guard">Beziehung zum System Guard</a></li>
 <li class="wiki-toc-link level-3"><a href="#nova-system-guard">`.nova_system_guard/`</a></li>
-<li class="wiki-toc-link level-3"><a href="#nova-lens">`.nova_lens/`</a></li>
+<li class="wiki-toc-link level-3"><a href="#userdata-nova-lens">`userdata/.nova_lens/`</a></li>
 <li class="wiki-toc-link"><a href="#cli-fuer-entwickler">CLI fuer Entwickler</a></li>
 <li class="wiki-toc-link level-3"><a href="#letzte-snapshots-ansehen">Letzte Snapshots ansehen</a></li>
 <li class="wiki-toc-link level-3"><a href="#einen-snapshot-im-detail-laden">Einen Snapshot im Detail laden</a></li>

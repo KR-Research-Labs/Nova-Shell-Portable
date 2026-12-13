@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Nova-shell wiki builder">
-  <title>Nova-shell Wiki | Nova-shell Wiki</title>
+  <title>Nova Shell Portable · Windows x64 · 0.8.32 R2 | Nova-shell Wiki</title>
   <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>
@@ -164,13 +164,15 @@
         <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
         <div class="wiki-header-copy">
           <span class="wiki-kicker">Nova-shell Documentation</span>
-          <h1>Nova-shell Wiki</h1>
+          <h1>Nova Shell Portable · Windows x64 · 0.8.32 R2</h1>
           <p>Source: Home.md</p>
         </div>
       </header>
       <div class="wiki-layout">
         <article class="wiki-article">
-          <h1 id="nova-shell-wiki">Nova-shell Wiki</h1>
+          <h1 id="nova-shell-portable-windows-x64-0-8-32-r2">Nova Shell Portable · Windows x64 · 0.8.32 R2</h1>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip">Windows-ZIP herunterladen</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
+<p>Entpacke die Windows-ZIP und öffne <code>START.cmd</code> per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie <code>doctor</code>, <code>py</code>, <code>atheria</code> und <code>ns.graph</code> gibst du in Nova Shell ein. PowerShell-Beispiele mit <code>.\START.cmd</code> starten im entpackten Ordner.</p>
 <p>Nova-shell ist eine kombinierte Shell-, Runtime- und AI-OS-Plattform. Die Wiki soll deshalb nicht nur Fragen beantworten, sondern das System in drei Tiefen dokumentieren:</p>
 <ol>
 <li>Nutzung</li>
@@ -195,6 +197,7 @@
 <li><a href="QuickStart.html">QuickStart</a></li>
 <li><a href="Installation.html">Installation</a></li>
 <li><a href="Dokumentation.html">Dokumentation</a></li>
+<li><a href="examples_index.html">examples_index</a></li>
 <li><a href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
 <li><a href="nsCreate.html">nsCreate</a></li>
 <li><a href="nsReference.html">nsReference</a></li>
@@ -209,6 +212,22 @@
 <li><a href="StandaloneSkillAgentsForDevelopers.html">StandaloneSkillAgentsForDevelopers</a></li>
 <li><a href="TutorialStandaloneSkillAgents.html">TutorialStandaloneSkillAgents</a></li>
 </ul>
+<h2 id="neuer-einstieg-in-die-beispielwelt">Neuer Einstieg in die Beispielwelt</h2>
+<p>Wenn du Nova-shell nicht nur lesen, sondern ueber die vorhandenen Beispielprogramme praktisch verstehen willst, beginne mit dem neuen Examples-Block:</p>
+<ul>
+<li><a href="examples_index.html">examples_index</a>: zentrales Portal fuer alle Example-Seiten</li>
+<li><a href="examples.html">examples.md</a>: vollstaendige Referenz aller Dateien unter <code>examples/</code></li>
+<li><a href="examples_quickstart.html">examples_quickstart</a>: Copy-Paste-Befehle fuer direkte Tests</li>
+<li><a href="examples_by_level.html">examples_by_level</a>: Sortierung nach Einsteiger, Fortgeschritten, Plattform, Lifecycle und Agenten</li>
+<li><a href="examples_matrix.html">examples_matrix</a>: tabellarischer Vergleich nach Kategorie, AI, Mesh und Artefakten</li>
+</ul>
+<p>Empfohlene Reihenfolge fuer neue Nutzer:</p>
+<ol>
+<li><a href="examples_index.html">examples_index</a></li>
+<li><a href="examples_by_level.html">examples_by_level</a></li>
+<li><a href="examples_quickstart.html">examples_quickstart</a></li>
+<li><a href="examples.html">examples.md</a></li>
+</ol>
 <p>Wenn du die Architektur verstehen willst:</p>
 <ul>
 <li><a href="Architecture.html">Architecture</a></li>
@@ -261,6 +280,11 @@
 <li><a href="LensTroubleshooting.html">LensTroubleshooting</a>: kaputte CAS-Referenzen, leerer Replay und Cleanup-/Reset-Regeln</li>
 <li><a href="LensRecipes.html">LensRecipes</a>: Copy-Paste-Rezepte fuer Lookup, Replay, CAS-Zuordnung und sicheren Reset</li>
 <li><a href="APIReference.html">APIReference</a>: HTTP-Control-Plane-API mit Beispielen</li>
+<li><a href="examples_index.html">examples_index</a>: zentrales Portal fuer alle Example-Dokumentationen</li>
+<li><a href="examples.html">examples</a>: vollstaendige Referenz aller vorhandenen Beispiele unter <code>examples/</code></li>
+<li><a href="examples_quickstart.html">examples_quickstart</a>: direkte Startbefehle fuer die wichtigsten Beispiele</li>
+<li><a href="examples_by_level.html">examples_by_level</a>: didaktische Einordnung nach Lernstufe und Ziel</li>
+<li><a href="examples_matrix.html">examples_matrix</a>: Vergleichsmatrix fuer Beispiele nach Typ und Einsatzzweck</li>
 <li><a href="NSBlobGenerator.html">NSBlobGenerator</a>: verifizierbare Seed-Kapselung, Rehydrierung und mobiler Mesh-Transport</li>
 <li><a href="NovaSynthPredictiveEngineShifting.html">NovaSynthPredictiveEngineShifting</a>: forecast-basierte Umschaltung zwischen <code>py</code>, <code>cpp</code>, <code>gpu</code> und <code>mesh</code></li>
 <li><a href="ZeroCopyFederatedLearningMesh.html">ZeroCopyFederatedLearningMesh</a>: signierte Invariant-Synchronisation und same-host zero-copy im Mesh</li>
@@ -343,6 +367,8 @@
 <li><a href="QuickStart.html">QuickStart</a></li>
 <li><a href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
 <li><a href="NovaCLI.html">NovaCLI</a></li>
+<li><a href="examples_index.html">examples_index</a></li>
+<li><a href="examples_quickstart.html">examples_quickstart</a></li>
 <li><a href="ExamplesAndRecipes.html">ExamplesAndRecipes</a></li>
 <li><a href="TutorialAtheriaALS.html">TutorialAtheriaALS</a></li>
 </ol>
@@ -391,6 +417,7 @@
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
 <li class="wiki-toc-link"><a href="#was-nova-shell-ist">Was Nova-shell ist</a></li>
 <li class="wiki-toc-link"><a href="#wie-diese-wiki-gelesen-werden-sollte">Wie diese Wiki gelesen werden sollte</a></li>
+<li class="wiki-toc-link"><a href="#neuer-einstieg-in-die-beispielwelt">Neuer Einstieg in die Beispielwelt</a></li>
 <li class="wiki-toc-link"><a href="#dokumentationsbereiche">Dokumentationsbereiche</a></li>
 <li class="wiki-toc-link level-3"><a href="#einstieg">Einstieg</a></li>
 <li class="wiki-toc-link level-3"><a href="#nutzung">Nutzung</a></li>

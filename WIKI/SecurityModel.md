@@ -28,13 +28,13 @@ Sie soll erklaeren, wie Identitaet, Isolation, Secrets und kontrollierte Ausfueh
 
 ### Installations- und Laufzeitfaehigkeiten
 
-```powershell
+```text
 doctor
 ```
 
 ### Policy- und Auth-Pfade
 
-```powershell
+```text
 ns.auth
 ns.status
 ```

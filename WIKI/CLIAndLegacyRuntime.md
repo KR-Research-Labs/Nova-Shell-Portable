@@ -21,7 +21,7 @@ Die Shell-Runtime in `nova_shell.py` ist der historische Kern des Projekts. Sie 
 
 ### Sofort nutzbare Shellpfade
 
-```powershell
+```text
 doctor
 py 1 + 1
 memory status

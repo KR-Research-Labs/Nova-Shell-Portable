@@ -1,122 +1,45 @@
-# Quick Start
+# Schnellstart für Windows x64
 
-## Ziel
+[Windows-ZIP herunterladen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
 
-Innerhalb weniger Minuten sollst du:
+Entpacke die Windows-ZIP und öffne `START.cmd` per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie `doctor`, `py`, `atheria` und `ns.graph` gibst du in Nova Shell ein. PowerShell-Beispiele mit `.\START.cmd` starten im entpackten Ordner.
 
-- die Shell starten
-- die Installation pruefen
-- einen ersten lokalen Befehl ausfuehren
-- einen Graph inspizieren
-- ein erstes `.ns`-Programm laufen lassen
-- den Plattformstatus ansehen
+## Lokale CPU prüfen
 
-## Voraussetzungen
+Gib diese Zeilen in der gestarteten Nova Shell einzeln ein.
 
-- Python `3.12+` oder eine installierte Nova-shell-Distribution
-- Projektroot oder installierter `nova-shell`-Befehl
-
-## 1. Installation pruefen
-
-```powershell
+```text
 doctor
+py import torch
+py print(torch.__file__)
+py print(torch.tensor([6, 7]).prod().item())
 ```
 
-Wenn `doctor` erfolgreich laeuft, sind Shell, Laufzeitfaehigkeiten und optionale Module sichtbar.
+Der Torch-Pfad liegt unter `runtime\Lib\site-packages\torch`. Die letzte Zeile ergibt `42`.
 
-## 2. Shell starten
-
-Aus dem Quellbaum:
-
-```powershell
-python -m nova_shell
-```
-
-Nach Installation:
-
-```powershell
-nova-shell
-```
-
-## 3. Ersten lokalen Befehl ausfuehren
+## Ein Programm prüfen
 
 ```text
-nova> py 1 + 1
-2
+ns.check morning_briefing.ns
+ns.graph examples/market_radar.ns
 ```
 
-Damit pruefst du den interaktiven Compute-Pfad.
+Diese Befehle prüfen Struktur und Graph. Eine spätere Ausführung mit `ns.run` kann je nach Beispiel externe Daten oder Modelle benötigen.
 
-## 4. Ein erstes `.ns`-Programm anlegen
+## Optional einen Eintrag speichern
 
-Datei `hello.ns`:
-
-```ns
-agent helper {
-  model: local
-}
-
-dataset notes {
-  items: [{text: "hello nova"}]
-}
-
-flow boot {
-  helper summarize notes -> result
-}
-```
-
-## 5. Zuerst den Graph ansehen
+Dieser Test schreibt eine Frage und Antwort in deinen persönlichen Atheria-Speicher.
 
 ```text
-nova> ns.graph hello.ns
+atheria init
+atheria train qa --question "Wie lautet der Testcode?" --answer "Komet-7319"
+atheria chat Wie lautet der Testcode?
 ```
 
-Das ist der schnellste Weg, Syntax und Struktur zu pruefen, bevor du ausfuehrst.
+Erwartet wird `Komet-7319`. Beende die Shell mit `exit`, starte sie erneut und wiederhole nur die erste und letzte Zeile. So prüfst du den Abruf nach dem Neustart.
 
-## 6. Danach ausfuehren
+## Hilfe offline öffnen
 
-```text
-nova> ns.run hello.ns
-```
+`wiki open Home` baut die Hilfe aus `WIKI` unter `userdata\.nova\wiki-site` und öffnet sie über einen lokalen Server. Lass die Shell geöffnet. `wiki stop` beendet den Server. Alternativ kannst du `docs\index.html` direkt öffnen. Browser können die Suche bei direkt geöffneten Dateien einschränken.
 
-## 7. Plattformstatus ansehen
-
-```text
-nova> ns.status
-```
-
-## 8. Optional die HTML-Wiki bauen
-
-```text
-nova> wiki build
-```
-
-Damit pruefst du zusaetzlich den Dokumentations- und Toolchain-Pfad.
-
-## Was du danach tun solltest
-
-- [Installation](./Installation.md) fuer saubere Setups und MSI-Pfade
-- [NovaCLI](./NovaCLI.md) fuer die gesamte Befehlsoberflaeche
-- [NovaLanguage](./NovaLanguage.md) fuer die Sprache selbst
-- [ExamplesAndRecipes](./ExamplesAndRecipes.md) fuer mehr konkrete Ablaufe
-
-## Typische Fehler
-
-### `nova-shell` wird nicht gefunden
-
-Dann entweder `python -m nova_shell` nutzen oder die Installation pruefen.
-
-### `ns.run` scheitert, aber `ns.graph` geht
-
-Dann ist die Syntax meist korrekt und das Problem liegt eher in Runtime, Provider, Datenpfad oder Tool-Ausfuehrung.
-
-### `doctor` zeigt fehlende Faehigkeiten
-
-Dann zuerst [Installation](./Installation.md) und [Troubleshooting](./Troubleshooting.md) lesen.
-
-## Verwandte Seiten
-
-- [Installation](./Installation.md)
-- [NovaCLI](./NovaCLI.md)
-- [NovaLanguage](./NovaLanguage.md)
-- [Troubleshooting](./Troubleshooting.md)
+Für den automatisierten Test öffne `SELBSTTEST.cmd` im Explorer. [Fehlersuche](./Troubleshooting.md) · [Befehle](./NovaCLI.md) · [Beispiele](./examples_index.md)

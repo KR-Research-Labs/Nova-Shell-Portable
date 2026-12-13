@@ -74,7 +74,7 @@ Dabei gilt:
 
 Nach:
 
-```powershell
+```text
 ns.run .\examples\react_best_practices_agents.ns
 ```
 
@@ -82,7 +82,7 @@ exportiert Nova-shell die deklarativen Agenten direkt in die Shell-Agentenwelt.
 
 Dann funktionieren:
 
-```powershell
+```text
 agent list
 agent run react_best_practices_async_parallel "const user = await fetchUser(); const posts = await fetchPosts();"
 ```

@@ -19,7 +19,7 @@ Sensoren sind in Nova-shell die Schicht fuer strukturierte Informationsaufnahme.
 
 ### Atheria-Sensoren erkunden
 
-```powershell
+```text
 atheria sensor gallery
 atheria sensor list
 ```

@@ -41,7 +41,7 @@ Wenn das Arbeitsverzeichnis wie ein Projekt aussieht, kann zusaetzlich eine
 
 Lege `nova_system_guard.ns` in ein Arbeitsverzeichnis und starte:
 
-```powershell
+```text
 ns.run nova_system_guard.ns
 ```
 
@@ -124,7 +124,7 @@ Artefakte liegen unter:
 - `.nova_system_guard/quarantine/*`
 
 Parallel dazu kann Nova-shell auch allgemeine Shell-Lineage nach
-`.nova_lens/` schreiben. Das ist nicht der Fachreport des Guards, sondern die
+`userdata/.nova_lens/` schreiben. Das ist nicht der Fachreport des Guards, sondern die
 separate Snapshot- und Replay-Schicht. Details dazu stehen in
 [NovaLens](./NovaLens.md).
 

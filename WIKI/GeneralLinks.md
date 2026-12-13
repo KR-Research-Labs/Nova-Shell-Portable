@@ -42,6 +42,6 @@ Sie ersetzt keine Fachseite, sondern hilft beim schnellen Wechsel zwischen Einst
 
 ## Verwandte Seiten
 
-- [_Sidebar](./_Sidebar.md)
+- [Navigation](./Home.md)
 - [README](./README.md)
 - [ReviewsAndReadingPaths](./ReviewsAndReadingPaths.md)

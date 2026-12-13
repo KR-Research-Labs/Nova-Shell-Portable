@@ -1,75 +1,32 @@
-# Build And Release
+# Release 0.8.32 R2 für Windows x64
 
-## Zweck
+[Alle Dateien auf GitHub](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2)
 
-Diese Seite beschreibt den technischen Weg von Quellstand, Tests und Packaging bis zum veroeffentlichten Artefakt.
+| Download | Verwendung |
+| --- | --- |
+| `Nova-shell-0.8.32-Windows-x64-Portable-R2.zip` | Vollständige Neuinstallation mit Runtime |
+| `Nova-shell-0.8.32-R2-Patch.zip` | Update der vorherigen Windows Portable 0.8.32 |
+| `Nova-Sandbox-Test-R2.zip` | Separater Test mit Windows Sandbox |
+| `SHA256SUMS.txt` | SHA-256 der drei ZIP-Dateien |
 
-## Kernpunkte
+## Download prüfen
 
-- Nova-shell besitzt getrennte Pfade fuer Python-Artefakte, Standalone-Bundle, MSI, Manifest, SBOM und Checksums.
-- Der Windows-Releasepfad verwendet `scripts/build_windows.ps1` und `scripts/build_release.py`.
-- Fuer reproduzierbare lokale Windows-Builds wird aktuell `D:\NovaShell-release` als Ausgabeziel verwendet.
-- Vor einem Release sollten Tests, Compile-Check und mindestens ein Smoke-Test des Bundles gruen sein.
-- GitHub-Tag und GitHub-Release werden nach dem Artefaktbau aus dem verifizierten Stand erzeugt.
-
-## Praktische Nutzung
-
-- Nutze `python -m unittest discover -s tests -p "test_*.py"` fuer den kompletten Testlauf.
-- Nutze `powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1 -Profile core -SkipTests` fuer den Windows-Core-Build.
-- Nutze den direkten `--mode installers`-Pfad, wenn der Bundle-Stand bereits gebaut und verifiziert wurde.
-- Nutze `--output-dir D:\NovaShell-release`, damit Build-Artefakte nicht mit dem Quellbaum vermischt werden.
-
-## Testbare Einstiege
-
-### Release lokal vorbereiten
+Öffne PowerShell im Downloadordner und vergleiche die Ausgabe mit dem Eintrag für dieselbe Datei in `SHA256SUMS.txt`.
 
 ```powershell
-python -m unittest discover -s tests -p "test_*.py"
-python -m compileall nova nova_shell.py release_packaging.py scripts\build_release.py
-python scripts\build_release.py --profile core --mode all --output-dir D:\NovaShell-release
+Get-FileHash -Algorithm SHA256 .\Nova-shell-0.8.32-Windows-x64-Portable-R2.zip
 ```
 
-Erwartung:
+Bei einer Abweichung die Datei nicht starten. Das Sandbox-Skript muss zur ZIP-Version passen. Umbenennen ändert den Hash nicht.
 
-- Tests, Compile-Check und Build laufen ohne Fehler.
-- Unter `D:\NovaShell-release\windows-amd64\core` liegen MSI, Wheel, Source-Tarball, Manifest, SBOM und Checksums.
+## Update
 
-### GitHub Release veroeffentlichen
+Für eine Neuinstallation genügt die vollständige ZIP. Für den Patch alle Nova-Fenster schließen, die bisherige Installation sichern und den Inhalt des Patch-Unterordners `Nova-shell` über den bisherigen Programmordner kopieren. Für Daten aus dem alten Profil vor dem ersten Start [IMPORT.cmd verwenden](./Installation.md).
 
-```powershell
-git push origin main
-git tag v0.8.26
-git push origin v0.8.26
-gh release create v0.8.26 --repo kruemmel-python/Nova-shell --title "Nova-shell 0.8.26" --notes-file D:\NovaShell-release\release-notes-v0.8.26.md D:\NovaShell-release\windows-amd64\core\installers\nova-shell-0.8.26-windows-x64-core.msi D:\NovaShell-release\windows-amd64\core\nova-shell-0.8.zip D:\NovaShell-release\windows-amd64\core\python\nova_shell-0.8.26-py3-none-any.whl D:\NovaShell-release\windows-amd64\core\python\nova_shell-0.8.26.tar.gz
-```
+## Qualität prüfen
 
-Erwartung:
+Starte `SELBSTTEST.cmd` für Speicherpfade, Windows x64, Torch CPU, Atheria-Import, Arrow, OpenCL-Import, C++ und WASI. Der separate Sandbox-Test prüft zusätzlich die ZIP, die aktiven Netzwerkadapter und die Herkunft der im Testprozess geladenen Python-Module und DLLs. Er liest seine Dateien aus der schreibgeschützten Freigabe und schreibt Protokolle in `C:\NovaTest` im Gast.
 
-- Der Tag existiert remote.
-- Der GitHub-Release besitzt die benoetigten Assets.
+## Quellcode
 
-## Warum ein neues MSI kleiner sein kann
-
-Ein kleineres MSI ist nicht automatisch ein Verlust an Funktion.
-Im aktuellen Windows-Core-Pfad wurden zwei Dinge verbessert:
-
-- `pyarrow` wird nicht mehr unnoetig in den Nuitka-Compile-Graph gezogen, sondern sauber einmal als Side-Load bereitgestellt.
-- Das MSI filtert Build-Muell wie `.smoke-temp`, `__pycache__`, `.pyc` und `.pyo` konsequent heraus.
-- Fuer speicherkritische Windows-Builds nutzt der Releasepfad konservative MSVC-Compile-Flags, damit der Standalone-Build stabil bleibt.
-
-Dadurch wird der Installer kleiner, waehrend Laufzeit und Funktionsumfang gleich bleiben.
-
-## Typische Fragen und Fehler
-
-### MSI-Build bricht auf Windows ab
-
-- WiX oder die Visual-Studio-Build-Umgebung fehlen.
-- Der Bundle-Pfad ist noch nicht fertig gestaged.
-- Die Release-Logs in `dist/release/logs/` zeigen den letzten erfolgreichen Schritt.
-
-## Verwandte Seiten
-
-- [Testing](./Testing.md)
-- [Installation](./Installation.md)
-- [Roadmap](./Roadmap.md)
-- [Troubleshooting](./Troubleshooting.md)
+Der Tag `v0.8.32-r2` gehört zum [Portable-Repository](https://github.com/KR-Research-Labs/Nova-Shell-Portable). Die GitHub-Quellcodearchive und die allgemeinen Build-Skripte ersetzen das Windows-Paket mit Runtime und Toolchains nicht. Die Drittkomponenten sind in `OFFLINE-PACKAGES.txt`, `OFFLINE-SOURCES.sha256` und `OFFLINE-LICENSES.txt` dokumentiert.

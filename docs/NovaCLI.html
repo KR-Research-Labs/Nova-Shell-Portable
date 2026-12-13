@@ -171,6 +171,7 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="nova-cli">Nova CLI</h1>
+<p><code>.\MeinProjekt</code> steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Die CLI ist nicht nur ein Befehlsstarter, sondern die operative Oberflaeche von Nova-shell. Sie verbindet:</p>
 <ul>
@@ -216,12 +217,12 @@
 <h2 id="cli">CLI</h2>
 <h3 id="grundform">Grundform</h3>
 <p>Interaktive Nutzung:</p>
-<pre><code class="language-bash">nova-shell</code></pre>
+<pre><code class="language-powershell">.\START.cmd</code></pre>
 <p>Einzelkommando:</p>
-<pre><code class="language-bash">nova-shell --no-plugins -c &quot;py 1 + 1&quot;</code></pre>
+<pre><code class="language-powershell">.\START.cmd --no-plugins -c &quot;py 1 + 1&quot;</code></pre>
 <p>JSON-freundliche Nutzung in PowerShell:</p>
-<pre><code class="language-powershell">nova-shell --no-plugins -c &quot;doctor&quot;
-nova-shell --no-plugins -c &quot;ai providers&quot; | ConvertFrom-Json</code></pre>
+<pre><code class="language-powershell">.\START.cmd --no-plugins -c &quot;doctor json&quot;
+.\START.cmd --no-plugins -c &quot;ai providers&quot; | ConvertFrom-Json</code></pre>
 <h3 id="kommandogruppen">Kommandogruppen</h3>
 <h4 id="compute">Compute</h4>
 <table><thead><tr>
@@ -414,7 +415,7 @@ nova-shell --no-plugins -c &quot;ai providers&quot; | ConvertFrom-Json</code></p
 <h4 id="watch-monitor-als-ns-betriebspfad">Watch Monitor als <code>.ns</code>-Betriebspfad</h4>
 <p>Der Projektmonitor ist kein eigenes Top-Level-Kommando. Er wird ueber <code>ns.run</code> gestartet und arbeitet dann als langlebiger Beobachter im Projektordner.</p>
 <p>Direkt testbares Beispiel:</p>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI
+<pre><code class="language-powershell">cd .\MeinProjekt
 ns.run nova_project_monitor.ns</code></pre>
 <p>Erwartung:</p>
 <ul>
@@ -428,7 +429,7 @@ ns.run nova_project_monitor.ns</code></pre>
 <h3 id="schnell-pruefbar-ai-und-knowledge">Schnell pruefbar: AI und Knowledge</h3>
 <p>Die folgenden Befehle sind lokal testbar und benoetigen keine externe Cloud-Session.</p>
 <h4 id="provider-und-ai-konfiguration">Provider und AI-Konfiguration</h4>
-<pre><code class="language-powershell">ai providers
+<pre><code class="language-text">ai providers
 ai config</code></pre>
 <p>Erwartung:</p>
 <ul>
@@ -436,7 +437,7 @@ ai config</code></pre>
 <li><code>ai config</code> zeigt aktiven Provider, Modell und geladene Umgebungsdateien</li>
 </ul>
 <h4 id="atheria-initialisieren-und-pruefen">Atheria initialisieren und pruefen</h4>
-<pre><code class="language-powershell">atheria status
+<pre><code class="language-text">atheria status
 atheria init</code></pre>
 <p>Erwartung:</p>
 <ul>
@@ -444,7 +445,7 @@ atheria init</code></pre>
 <li><code>atheria init</code> laedt den Atheria-Kern und meldet danach <code>core_loaded</code></li>
 </ul>
 <h4 id="memory-mit-einem-echten-suchlauf">Memory mit einem echten Suchlauf</h4>
-<pre><code class="language-powershell">memory namespace docs
+<pre><code class="language-text">memory namespace docs
 memory project wiki
 memory embed --id intro &quot;Nova-shell kombiniert CLI, Runtime, Graph und AI-OS.&quot;
 memory search &quot;Graph Runtime&quot;</code></pre>
@@ -464,7 +465,7 @@ tool show greet</code></pre>
 <li><code>tool show greet</code> zeigt Schema und Pipeline</li>
 </ul>
 <h4 id="agenten-nur-testbar-wenn-ein-provider-konfiguriert-ist">Agenten: nur testbar, wenn ein Provider konfiguriert ist</h4>
-<pre><code class="language-powershell">agent create helper &quot;Summarize {{input}}&quot; --provider lmstudio --model local-model --system &quot;You are precise.&quot;
+<pre><code class="language-text">agent create helper &quot;Summarize {{input}}&quot; --provider lmstudio --model local-model --system &quot;You are precise.&quot;
 agent run helper quarterly report
 agent show helper</code></pre>
 <p>Erwartung:</p>
@@ -475,7 +476,7 @@ agent show helper</code></pre>
 </ul>
 <p>Hinweis: <code>agent</code> ist absichtlich nicht rein lokal wie <code>memory</code> oder <code>tool</code>. Fuer produktive Tests muss ein funktionierender Provider oder lokaler Modellserver verfuegbar sein.</p>
 <h4 id="lens-shell-lineage-und-replay-pruefen">Lens: Shell-Lineage und Replay pruefen</h4>
-<pre><code class="language-powershell">py 2 + 2
+<pre><code class="language-text">py 2 + 2
 lens last
 lens list 5</code></pre>
 <p>Erwartung:</p>
@@ -484,7 +485,7 @@ lens list 5</code></pre>
 <li><code>lens last</code> liefert den juengsten Snapshot mit <code>output_hash</code> und <code>data_hash</code></li>
 <li><code>lens list 5</code> zeigt die letzten gespeicherten Stufen</li>
 </ul>
-<p>Wenn du verstehen willst, warum unter <code>.nova_lens/cas</code> Hash-Dateien liegen und warum das speichereffizient ist, lies <a href="NovaLens.html">NovaLens</a>.</p>
+<p>Wenn du verstehen willst, warum unter <code>userdata/.nova_lens/cas</code> Hash-Dateien liegen und warum das speichereffizient ist, lies <a href="NovaLens.html">NovaLens</a>.</p>
 <h3 id="schnell-pruefbar-deklarative-runtime">Schnell pruefbar: Deklarative Runtime</h3>
 <p>Die folgenden Beispiele erzeugen erst eine kleine <code>.ns</code>-Datei und arbeiten dann mit <code>ns.run</code>, <code>ns.graph</code>, Queue und Snapshot.</p>
 <h4 id="minimales-control-plane-beispiel-anlegen">Minimales Control-Plane-Beispiel anlegen</h4>
@@ -504,7 +505,7 @@ event ping_handler {
 }
 &#x27;@ | Set-Content .\control.ns</code></pre>
 <h4 id="runtime-laden-und-graph-anzeigen">Runtime laden und Graph anzeigen</h4>
-<pre><code class="language-powershell">ns.run .\control.ns
+<pre><code class="language-text">ns.run .\control.ns
 ns.graph .\control.ns
 ns.status</code></pre>
 <p>Erwartung:</p>
@@ -514,7 +515,7 @@ ns.status</code></pre>
 <li><code>ns.status</code> zeigt den aktuellen Runtime-Zustand</li>
 </ul>
 <h4 id="queue-event-und-daemon-testen">Queue, Event und Daemon testen</h4>
-<pre><code class="language-powershell">ns.control queue enqueue queued_job
+<pre><code class="language-text">ns.control queue enqueue queued_job
 ns.control queue run
 event emit ping now
 ns.control events ping 0 10
@@ -536,7 +537,7 @@ blob exec .\calc.nsblob.json</code></pre>
 <li><code>blob exec</code> liefert <code>42</code></li>
 </ul>
 <h3 id="schnell-pruefbar-predictive-shifting">Schnell pruefbar: Predictive Shifting</h3>
-<pre><code class="language-powershell">py 1 + 1
+<pre><code class="language-text">py 1 + 1
 py 2 + 1
 py 3 + 1
 synth forecast
@@ -547,7 +548,7 @@ synth shift suggest &quot;for item in rows: total += item&quot;</code></pre>
 <li><code>synth shift suggest ...</code> liefert <code>engine</code>, <code>delegated_command</code>, <code>pressure_index</code> und <code>reasons</code></li>
 </ul>
 <h3 id="schnell-pruefbar-federated-learning-mesh">Schnell pruefbar: Federated Learning Mesh</h3>
-<pre><code class="language-powershell">mesh federated status
+<pre><code class="language-text">mesh federated status
 mesh federated publish --statement &quot;Inter-core resonance raised&quot; --namespace swarm --project lab
 mesh federated history 5</code></pre>
 <p>Erwartung:</p>
@@ -565,7 +566,7 @@ mycelia coevolve status research-pop</code></pre>
 <li>Rueckgabe enthaelt Co-Evolution-Daten statt nur simpler Populationstakte</li>
 </ul>
 <h4 id="snapshot-und-resume">Snapshot und Resume</h4>
-<pre><code class="language-powershell">ns.snapshot .\control-snapshot.json
+<pre><code class="language-text">ns.snapshot .\control-snapshot.json
 ns.resume .\control-snapshot.json
 ns.status</code></pre>
 <p>Erwartung:</p>
@@ -575,7 +576,7 @@ ns.status</code></pre>
 </ul>
 <h3 id="schnell-pruefbar-plattform-und-betrieb">Schnell pruefbar: Plattform und Betrieb</h3>
 <h4 id="mesh-lokal-starten">Mesh lokal starten</h4>
-<pre><code class="language-powershell">mesh start-worker --caps cpu,py
+<pre><code class="language-text">mesh start-worker --caps cpu,py
 mesh list
 mesh run py py 1 + 1</code></pre>
 <p>Erwartung:</p>
@@ -592,7 +593,7 @@ mesh run py py 1 + 1</code></pre>
 </ul>
 <p>Hinweis: Die URL muss zu einem laufenden Worker passen. Falls du den Port nicht kennst, starte erst <code>mesh start-worker --caps cpu,py</code> und lies ihn mit <code>mesh list</code> aus.</p>
 <h4 id="html-wiki-bauen-und-oeffnen">HTML-Wiki bauen und oeffnen</h4>
-<pre><code class="language-powershell">wiki build
+<pre><code class="language-text">wiki build
 wiki serve --open
 wiki status
 wiki stop</code></pre>
@@ -604,7 +605,7 @@ wiki stop</code></pre>
 <li><code>wiki stop</code> beendet den lokalen Wiki-Server</li>
 </ul>
 <h4 id="vision-server-starten">Vision-Server starten</h4>
-<pre><code class="language-powershell">vision start 8877
+<pre><code class="language-text">vision start 8877
 vision status
 vision stop</code></pre>
 <p>Erwartung:</p>
@@ -662,7 +663,7 @@ atheria evolve status|plan|simulate|apply ...</code></pre>
 <li><code>evolve</code> fuer adaptive Wissens- und Systemanpassung</li>
 </ul>
 <h4 id="als-residenter-atheria-live-pfad">ALS: residenter Atheria-Live-Pfad</h4>
-<pre><code class="language-powershell">atheria als status
+<pre><code class="language-text">atheria als status
 atheria als configure --topic &quot;AI infrastructure agent runtime&quot; --interval 90 --trigger 0.80
 atheria als configure --analysis on --analysis-provider lmstudio --analysis-model local-model
 atheria als configure --web-search on --search-query &quot;AI infrastructure agent runtime&quot; --search-provider duckduckgo_html --search-limit 6
@@ -875,7 +876,7 @@ guard ebpf-release</code></pre>
 <li>API-Schluessel oder <code>.env</code> fehlt</li>
 </ul>
 <p>Erster Check:</p>
-<pre><code class="language-powershell">ai providers
+<pre><code class="language-text">ai providers
 ai config</code></pre>
 <h3 id="remote-oder-mesh-run-findet-keinen-worker"><code>remote</code> oder <code>mesh run</code> findet keinen Worker</h3>
 <p>Ursache:</p>
@@ -885,15 +886,15 @@ ai config</code></pre>
 <li>Capability fehlt</li>
 </ul>
 <p>Erster Check:</p>
-<pre><code class="language-powershell">mesh list</code></pre>
+<pre><code class="language-text">mesh list</code></pre>
 <h3 id="cpp-sandbox-oder-wasm-schlagen-fehl"><code>cpp.sandbox</code> oder <code>wasm</code> schlagen fehl</h3>
 <p>Ursache:</p>
 <ul>
-<li><code>emcc</code> oder <code>wasmtime</code> fehlen</li>
-<li>Sandbox-Konfiguration ist nicht aktiv</li>
+<li>Prüfe <code>wasm_cpp</code> und <code>wasmtime</code>. R2 verwendet für <code>cpp.sandbox</code> das mitgelieferte Zig und WASI.</li>
+<li>Prüfe das Ergebnis von <code>SELBSTTEST.cmd</code>.</li>
 </ul>
 <p>Erster Check:</p>
-<pre><code class="language-powershell">doctor
+<pre><code class="language-text">doctor
 cpp.sandbox int main(){ return 0; }</code></pre>
 <h3 id="ns-graph-oder-ns-run-schlagen-auf-einer-datei-fehl"><code>ns.graph</code> oder <code>ns.run</code> schlagen auf einer Datei fehl</h3>
 <p>Ursache:</p>
@@ -903,10 +904,10 @@ cpp.sandbox int main(){ return 0; }</code></pre>
 <li>Datei ist keine deklarative Nova-Datei</li>
 </ul>
 <p>Erster Check:</p>
-<pre><code class="language-powershell">ns.graph .\control.ns</code></pre>
+<pre><code class="language-text">ns.graph .\control.ns</code></pre>
 <h4 id="standalone-skill-agenten-aus-lokalen-skill-daten-erzeugen">Standalone Skill-Agenten aus lokalen Skill-Daten erzeugen</h4>
 <p>Nova-shell kann aus einem lokalen <code>agent-skills-main</code>-Ordner portable, eigenstaendige <code>.ns</code>-Agenten bauen. Der Quellordner ist dabei nur Eingabe. Fuer die spaetere Nutzung reicht die erzeugte Datei in <code>examples/</code>.</p>
-<pre><code class="language-powershell">ns.skills build agent-skills-main .\examples
+<pre><code class="language-text">ns.skills build agent-skills-main .\examples
 ns.run .\examples\react_best_practices_agents.ns
 agent list
 agent run react_best_practices_async_parallel &quot;const user = await fetchUser(); const posts = await fetchPosts();&quot;</code></pre>

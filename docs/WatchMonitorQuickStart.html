@@ -171,11 +171,12 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="watchmonitor-quick-start">WatchMonitor Quick Start</h1>
+<p><code>.\MeinProjekt</code> steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Diese Seite zeigt den kuerzesten belastbaren Weg, um den Nova-shell Watch Monitor in einem Projekt produktiv zu starten.</p>
 <h2 id="voraussetzungen">Voraussetzungen</h2>
 <ul>
-<li>Nova-shell ist installiert und <code>ns.run</code> funktioniert</li>
+<li>Nova Shell wurde über <code>START.cmd</code> gestartet und <code>ns.run</code> funktioniert</li>
 <li>der Projektordner enthaelt Schreibrechte</li>
 <li>optional <code>watchdog</code> fuer echte Dateisystemevents</li>
 </ul>
@@ -185,9 +186,9 @@
 <p>Dateiname:</p>
 <pre><code class="language-text">nova_project_monitor.ns</code></pre>
 <h3 id="2-in-den-projektordner-wechseln">2. In den Projektordner wechseln</h3>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI</code></pre>
+<pre><code class="language-powershell">cd .\MeinProjekt</code></pre>
 <h3 id="3-monitor-starten">3. Monitor starten</h3>
-<pre><code class="language-powershell">ns.run nova_project_monitor.ns</code></pre>
+<pre><code class="language-text">ns.run nova_project_monitor.ns</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li><code>.nova_project_monitor/</code> wird angelegt</li>
@@ -216,7 +217,7 @@ Remove-Item Env:NOVA_PROJECT_MONITOR_OPEN</code></pre>
 <li>danach Ollama</li>
 </ol>
 <h2 id="minimaler-produktiver-start">Minimaler produktiver Start</h2>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI
+<pre><code class="language-powershell">cd .\MeinProjekt
 $env:NOVA_PROJECT_MONITOR_WATCH_MODE = &quot;auto&quot;
 $env:NOVA_PROJECT_MONITOR_AUTOMATION = &quot;auto&quot;
 $env:NOVA_PROJECT_MONITOR_AI_MODE = &quot;auto&quot;
@@ -246,7 +247,7 @@ ns.run nova_project_monitor.ns</code></pre>
 <h2 id="haeufige-startprobleme">Haeufige Startprobleme</h2>
 <h3 id="der-monitor-beendet-sich-sofort">Der Monitor beendet sich sofort</h3>
 <p>Pruefe:</p>
-<pre><code class="language-powershell">ns.graph nova_project_monitor.ns</code></pre>
+<pre><code class="language-text">ns.graph nova_project_monitor.ns</code></pre>
 <h3 id="der-browser-soll-nicht-automatisch-aufgehen">Der Browser soll nicht automatisch aufgehen</h3>
 <pre><code class="language-powershell">$env:NOVA_PROJECT_MONITOR_OPEN = &quot;0&quot;</code></pre>
 <h3 id="es-werden-keine-live-events-erkannt">Es werden keine Live-Events erkannt</h3>

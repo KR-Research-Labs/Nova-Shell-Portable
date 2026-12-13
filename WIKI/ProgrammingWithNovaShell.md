@@ -59,7 +59,7 @@ Das ist wichtig fuer die Praxis:
 
 ### 1. Kleine Ausdruecke
 
-```powershell
+```text
 py 1 + 1
 py {"kind": "nova", "value": 3}
 sys echo hello
@@ -73,7 +73,7 @@ Gut fuer:
 
 ### 2. Daten in Memory legen
 
-```powershell
+```text
 memory namespace docs
 memory project intro
 memory embed --id intro "Nova-shell orchestrates agents, memory, tools and distributed execution."
@@ -94,7 +94,7 @@ Nutze diesen Weg statt Copy-Paste, wenn ein Ausdruck mehrfach gebraucht wird.
 
 ### 4. Einen Agenten definieren
 
-```powershell
+```text
 ai providers
 agent create helper "Summarize {{input}}" --provider lmstudio --model local-model --system "You are precise."
 agent run helper quarterly report
@@ -106,7 +106,7 @@ Das funktioniert nur mit einem konfigurierten Provider.
 
 ### 5. Lokal verteilt arbeiten
 
-```powershell
+```text
 mesh start-worker --caps cpu,py
 mesh list
 mesh run py py 1 + 1
@@ -199,7 +199,7 @@ ns.status
 
 ### Queue und Events wirklich nutzen
 
-```powershell
+```text
 ns.control queue enqueue queued_job
 ns.control queue run
 event emit ping now
@@ -208,7 +208,7 @@ ns.control events ping 0 10
 
 ### Snapshot und Resume
 
-```powershell
+```text
 ns.snapshot .\control-snapshot.json
 ns.resume .\control-snapshot.json
 ns.status
@@ -300,7 +300,7 @@ Entwickle in dieser Reihenfolge:
 
 ### Erste Diagnosekommandos
 
-```powershell
+```text
 doctor
 help
 tool list
@@ -312,14 +312,14 @@ ns.status
 
 ### Wenn `cpp.sandbox` oder `wasm` Probleme machen
 
-```powershell
+```text
 doctor
 cpp.sandbox int main(){ return 0; }
 ```
 
 Erwartung:
 
-- `doctor` zeigt `emcc: ok` und `wasmtime: ok`
+- `doctor` zeigt bei `wasm_cpp` den Zig-Pfad und `wasmtime: ok`. `emcc: missing` ist bei R2 zulässig
 - `cpp.sandbox int main(){ return 0; }` liefert `sandbox executed`
 
 ### Wenn `ns.graph` geht, aber `ns.run` nicht

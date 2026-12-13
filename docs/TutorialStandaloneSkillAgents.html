@@ -189,7 +189,7 @@
 </ul>
 <p>Nicht portable Skills werden standardmaessig uebersprungen.</p>
 <h2 id="schritt-2-agenten-erzeugen">Schritt 2: Agenten erzeugen</h2>
-<pre><code class="language-powershell">ns.skills build agent-skills-main .\examples</code></pre>
+<pre><code class="language-text">ns.skills build agent-skills-main .\examples</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li>ein JSON-Manifest wird ausgegeben</li>
@@ -210,36 +210,36 @@
 <li>keine Vercel-Deploy-Agenten werden erzeugt</li>
 </ul>
 <h2 id="schritt-4-ein-skill-buendel-laden">Schritt 4: Ein Skill-Buendel laden</h2>
-<pre><code class="language-powershell">ns.run .\examples\react_best_practices_agents.ns</code></pre>
+<pre><code class="language-text">ns.run .\examples\react_best_practices_agents.ns</code></pre>
 <p>Danach:</p>
-<pre><code class="language-powershell">agent list</code></pre>
+<pre><code class="language-text">agent list</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li><code>react_best_practices_router</code></li>
 <li>viele Spezialagenten wie <code>react_best_practices_async_parallel</code></li>
 </ul>
 <h2 id="schritt-5-router-agent-verwenden">Schritt 5: Router-Agent verwenden</h2>
-<pre><code class="language-powershell">agent run react_best_practices_router &quot;Ich habe serielle Fetches, zu grosse Client-Bundles und zu viele Re-Renders.&quot;</code></pre>
+<pre><code class="language-text">agent run react_best_practices_router &quot;Ich habe serielle Fetches, zu grosse Client-Bundles und zu viele Re-Renders.&quot;</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li>der Router nennt die passendsten Spezialagenten</li>
 <li>die Antwort bleibt im Skill-Kontext</li>
 </ul>
 <h2 id="schritt-6-spezialagent-direkt-verwenden">Schritt 6: Spezialagent direkt verwenden</h2>
-<pre><code class="language-powershell">agent run react_best_practices_async_parallel &quot;const user = await fetchUser(); const posts = await fetchPosts();&quot;</code></pre>
+<pre><code class="language-text">agent run react_best_practices_async_parallel &quot;const user = await fetchUser(); const posts = await fetchPosts();&quot;</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li>der Agent bewertet genau die Regel <code>async_parallel</code></li>
 <li>die Antwort bleibt konkret und code-nah</li>
 </ul>
 <h2 id="schritt-7-zweites-bundle-laden">Schritt 7: Zweites Bundle laden</h2>
-<pre><code class="language-powershell">ns.run .\examples\react_native_skills_agents.ns
+<pre><code class="language-text">ns.run .\examples\react_native_skills_agents.ns
 agent list</code></pre>
 <p>Dann zum Beispiel:</p>
-<pre><code class="language-powershell">agent run react_native_skills_ui_pressable &quot;Mein Button reagiert in React Native schlecht auf Touch-Eingaben.&quot;
+<pre><code class="language-text">agent run react_native_skills_ui_pressable &quot;Mein Button reagiert in React Native schlecht auf Touch-Eingaben.&quot;
 agent run react_native_skills_router &quot;Meine Liste ruckelt, Bilder sind langsam und State-Updates fuehlen sich zu schwer an.&quot;</code></pre>
 <h2 id="schritt-8-composition-patterns-nutzen">Schritt 8: Composition-Patterns nutzen</h2>
-<pre><code class="language-powershell">ns.run .\examples\composition_patterns_agents.ns
+<pre><code class="language-text">ns.run .\examples\composition_patterns_agents.ns
 agent run composition_patterns_router &quot;Meine React-Komponente hat zu viele Boolean-Props und wird unwartbar.&quot;</code></pre>
 <p>Erwartung:</p>
 <ul>
@@ -247,7 +247,7 @@ agent run composition_patterns_router &quot;Meine React-Komponente hat zu viele 
 </ul>
 <h2 id="schritt-9-python-generator-direkt-nutzen">Schritt 9: Python-Generator direkt nutzen</h2>
 <p>Wenn du ausserhalb der Shell pruefen willst:</p>
-<pre><code class="language-powershell">python scripts\generate_agent_skills_examples.py --skills-root .\agent-skills-main\skills --output-dir .\examples</code></pre>
+<pre><code class="language-powershell">.\runtime\python.exe scripts\generate_agent_skills_examples.py --skills-root .\agent-skills-main\skills --output-dir .\examples</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li>dieselben portablen Bundles werden erzeugt</li>

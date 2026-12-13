@@ -27,7 +27,7 @@ Die dortige Struktur kombiniert:
 
 ### 1. Graph anzeigen
 
-```powershell
+```text
 ns.graph examples\market_radar.ns
 ```
 
@@ -35,7 +35,7 @@ Erwartung: Die Runtime zeigt dir die kompilierten Knoten und deren Reihenfolge.
 
 ### 2. Programm ausfuehren
 
-```powershell
+```text
 ns.run examples\market_radar.ns
 ```
 

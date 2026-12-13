@@ -22,7 +22,7 @@ Diese Seite beschreibt das Agentenmodell in Nova-shell aus konzeptioneller Sicht
 
 ### Ein einfacher Agent-Graph
 
-```powershell
+```text
 agent create analyst "Analyze {{input}}" --provider lmstudio --model analyst-model
 agent create reviewer "Review {{input}}" --provider lmstudio --model reviewer-model
 agent graph create review_chain --nodes analyst,reviewer

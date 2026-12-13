@@ -88,7 +88,7 @@ Der Unterschied:
 ALS speichert unter:
 
 ```text
-~/.nova_shell_memory/atheria_als/
+userdata/.nova_shell_memory/atheria_als/
 ```
 
 Wichtige Dateien:
@@ -169,7 +169,7 @@ atheria als stream tail
 
 ### Status pruefen
 
-```powershell
+```text
 atheria als status
 ```
 
@@ -183,7 +183,7 @@ Erwartung:
 
 ### Residenten Loop konfigurieren
 
-```powershell
+```text
 atheria als configure --topic "AI infrastructure agent runtime" --interval 90 --trigger 0.80 --anomaly-threshold 0.72
 ```
 
@@ -194,7 +194,7 @@ Erwartung:
 
 ### Sekundaere KI-Einordnung ueber LM Studio aktivieren
 
-```powershell
+```text
 atheria als configure --analysis on --analysis-provider lmstudio --analysis-model local-model
 ```
 
@@ -207,7 +207,7 @@ Erwartung:
 
 ### Websuche zusaetzlich zum Feed-Stream aktivieren
 
-```powershell
+```text
 atheria als configure --web-search on --search-query "AI infrastructure agent runtime" --search-provider duckduckgo_html --search-limit 6
 ```
 
@@ -219,7 +219,7 @@ Erwartung:
 
 ### Einzelausfuehrung fuer schnellen Test
 
-```powershell
+```text
 atheria als cycle
 ```
 
@@ -233,7 +233,7 @@ Erwartung:
 
 ### Direkte Websuche ohne dauerhaften Daemon-Lauf
 
-```powershell
+```text
 atheria als search "AI infrastructure agent runtime" --provider duckduckgo_html --limit 5
 ```
 
@@ -245,7 +245,7 @@ Erwartung:
 
 Falls die Suchtreffer sofort in ALS eingehen sollen:
 
-```powershell
+```text
 atheria als search "AI infrastructure agent runtime" --provider duckduckgo_html --limit 5 --ingest
 ```
 
@@ -253,7 +253,7 @@ Dann fuehrt ALS direkt einen Zyklus mit diesen Treffern aus.
 
 ### Residenten Loop starten
 
-```powershell
+```text
 atheria als start
 atheria als status
 ```
@@ -266,7 +266,7 @@ Erwartung:
 
 ### Laufende Atheria befragen
 
-```powershell
+```text
 atheria als ask "Was treibt gerade die Resonanz?"
 ```
 
@@ -282,7 +282,7 @@ Erwartung:
 
 ### Feedback in die Evolution geben
 
-```powershell
+```text
 atheria als feedback "Gewichte GPU-Runtime-Anomalien hoeher als Funding-News."
 ```
 
@@ -293,7 +293,7 @@ Erwartung:
 
 ### Letzte KI-Einordnung lesen
 
-```powershell
+```text
 atheria als analysis status
 atheria als analysis last
 atheria als analysis tail --limit 5
@@ -307,7 +307,7 @@ Erwartung:
 
 ### Letzte Stream-Ereignisse ansehen
 
-```powershell
+```text
 atheria als stream tail --limit 5
 ```
 

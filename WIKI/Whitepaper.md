@@ -1,5 +1,7 @@
 # Whitepaper: Nova-shell
 
+Historisches Whitepaper zur Version 0.8.17. Die dort genannten Artefakte und Buildstände gehören zur früheren Distribution. [Aktuelle R2-Dateien](./BuildAndRelease.md)
+
 ## Executive Summary
 
 Nova-shell ist mit Version `0.8.17` keine reine polyglotte Compute-Runtime mehr. Das System ist heute eine kombinierte Plattform aus:

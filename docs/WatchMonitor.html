@@ -171,6 +171,7 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="watch-monitor">Watch Monitor</h1>
+<p><code>.\MeinProjekt</code> steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Der Watch Monitor ist ein selbstbootstrappender Nova-shell-Projektwaechter. Er wird als <code>.ns</code>-Datei in einen Projektordner kopiert und dort direkt mit <code>ns.run</code> ausgefuehrt.</p>
 <p>Sein Zweck ist nicht nur Dateibeobachtung, sondern eine kombinierte Betriebsfunktion:</p>
@@ -192,7 +193,7 @@
 </ul>
 <h2 id="methoden-und-schnittstellen">Methoden und Schnittstellen</h2>
 <p>Der Monitor wird ueber die normale deklarative Runtime gestartet:</p>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI
+<pre><code class="language-powershell">cd .\MeinProjekt
 ns.run nova_project_monitor.ns</code></pre>
 <p>Wichtige Steuerung erfolgt ueber Umgebungsvariablen:</p>
 <ul>
@@ -229,7 +230,7 @@ ns.run nova_project_monitor.ns</code></pre>
 <p>Fuer geaenderte Dateien entstehen eigene HTML-Detailseiten unter <code>.nova_project_monitor/files/</code>. Dort sieht man Vorher/Nachher und einen kompletten Unified Diff.</p>
 <h2 id="cli">CLI</h2>
 <h3 id="standardstart">Standardstart</h3>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI
+<pre><code class="language-powershell">cd .\MeinProjekt
 ns.run nova_project_monitor.ns</code></pre>
 <h3 id="einmaliger-scan">Einmaliger Scan</h3>
 <pre><code class="language-powershell">$env:NOVA_PROJECT_MONITOR_ONESHOT = &quot;1&quot;
@@ -254,7 +255,7 @@ ns.run nova_project_monitor.ns</code></pre>
 </ul>
 <h2 id="beispiele">Beispiele</h2>
 <h3 id="projektordner-ueberwachen">Projektordner ueberwachen</h3>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI
+<pre><code class="language-powershell">cd .\MeinProjekt
 ns.run nova_project_monitor.ns</code></pre>
 <p>Erwartung:</p>
 <ul>

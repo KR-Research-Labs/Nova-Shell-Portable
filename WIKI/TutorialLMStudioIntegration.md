@@ -15,7 +15,7 @@ Der Kernpunkt ist: Nova-shell trennt Providerwahl und Ablaufmodell.
 
 ### 1. Providerstatus pruefen
 
-```powershell
+```text
 doctor
 ai
 ```
@@ -34,7 +34,7 @@ Wichtig sind:
 
 Ein einfacher Weg ist, zuerst ein vorhandenes Agentenbeispiel mit `ns.graph` anzusehen und dann den Provider anzupassen.
 
-```powershell
+```text
 ns.graph examples\advanced_agent_fabric.ns
 ```
 

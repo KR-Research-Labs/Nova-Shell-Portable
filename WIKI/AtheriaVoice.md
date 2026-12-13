@@ -70,7 +70,7 @@ Das bedeutet:
 
 ## CLI
 
-```powershell
+```text
 atheria als voice status
 atheria als voice last
 atheria als voice speak "Manuelle Ausgabe"
@@ -80,13 +80,13 @@ atheria als voice speak "Manuelle Ausgabe"
 
 ### Audio aktivieren
 
-```powershell
+```text
 atheria als configure --audio on
 ```
 
 ### Windows-Stimme setzen
 
-```powershell
+```text
 atheria als configure --voice "Microsoft Hedda Desktop"
 ```
 
@@ -102,19 +102,19 @@ atheria als start
 
 ### Letzten Speech Act ansehen
 
-```powershell
+```text
 atheria als voice last
 ```
 
 ### Einen manuellen Speech Act erzeugen
 
-```powershell
+```text
 atheria als voice speak "Atheria meldet stabile Resonanz."
 ```
 
 ### Dialog mit Voice-Spur erzeugen
 
-```powershell
+```text
 atheria als ask "Wie hoch ist die aktuelle strukturelle Spannung?"
 ```
 

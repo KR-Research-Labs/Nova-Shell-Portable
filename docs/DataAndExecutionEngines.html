@@ -178,7 +178,7 @@
 <li><code>py</code> deckt schnellen Ausdrucks- und Skriptbetrieb ab.</li>
 <li><code>cpp</code> und <code>cpp.sandbox</code> adressieren nativen bzw. sandboxed C++-Code.</li>
 <li><code>gpu</code> adressiert OpenCL-basierte GPU-Ausfuehrung, wenn <code>pyopencl</code> und <code>numpy</code> verfuegbar sind.</li>
-<li><code>wasm</code> und <code>jit_wasm</code> adressieren portable bzw. Emscripten-basierte Ausfuehrungspfade.</li>
+<li><code>wasm</code> und <code>jit_wasm</code> adressieren WebAssembly-Pfade. R2 kompiliert <code>cpp.sandbox</code> mit Zig und WASI und führt das Modul über Wasmtime aus.</li>
 <li><code>data</code> und <code>data.load</code> liefern strukturierte Datenverarbeitung und Dateieinbindung.</li>
 </ul>
 <h2 id="praktische-nutzung">Praktische Nutzung</h2>
@@ -190,7 +190,7 @@
 </ul>
 <h2 id="testbare-einstiege">Testbare Einstiege</h2>
 <h3 id="ein-einfacher-compute-check">Ein einfacher Compute-Check</h3>
-<pre><code class="language-powershell">py 1 + 1
+<pre><code class="language-text">py 1 + 1
 cpp.sandbox int main(){ return 0; }
 doctor</code></pre>
 <p>Erwartung:</p>

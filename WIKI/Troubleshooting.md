@@ -4,26 +4,17 @@
 
 Diese Seite sammelt typische Stoerungsbilder in Nova-shell und nennt die ersten sinnvollen Diagnosekommandos.
 
-## Erster Diagnoseblock
+## Start und Diagnose
 
-```powershell
-doctor
-ns.status
-```
+Öffne `START.cmd` im entpackten Programmordner. Gib dort `doctor` ein. In PowerShell im selben Ordner funktioniert auch `.\START.cmd -c "doctor"`.
 
-Diese beiden Befehle sollten fast immer zuerst laufen, bevor tiefer in Parser-, Mesh- oder Security-Themen gegangen wird.
+## START.cmd fehlt oder bricht ab
 
-## CLI startet nicht
+Prüfe, ob du die [vollständige Windows-ZIP](./BuildAndRelease.md) geladen und vollständig entpackt hast. Im Ordner müssen `runtime\python.exe`, `toolchains` und `portable_data.py` vorhanden sein. Verwende einen kurzen, beschreibbaren Pfad. Starte `SELBSTTEST.cmd` und prüfe `userdata\logs\Selbsttest.log`.
 
-- Python-Version pruefen
-- Start mit `python -m nova_shell` versuchen
-- Release- oder PATH-Installation pruefen
+## Atheria findet alte Einträge nicht
 
-## `nova-shell` oder ein Kommando wird nicht gefunden
-
-- Installation in der aktiven Umgebung pruefen
-- bei Release-Bundles die installierte Version mit `doctor` gegen die erwartete Version abgleichen
-- bei neuen Features wie `wiki` sicherstellen, dass wirklich der aktuelle Build installiert ist
+Prüfe `training_file` mit `doctor`. Für ein altes Benutzerprofil gilt die [Importanleitung](./Installation.md). Ein leerer Speicher ist bei einer frischen Kopie normal.
 
 ## `.ns`-Datei laedt nicht
 
@@ -47,14 +38,14 @@ Diese beiden Befehle sollten fast immer zuerst laufen, bevor tiefer in Parser-, 
 
 ## `cpp.sandbox` oder WASM-Pfade scheitern
 
-- `doctor` auf `emcc` und `wasmtime` pruefen
+- `doctor` auf `wasm_cpp` und `wasmtime` prüfen. Für den gebündelten Zig/WASI-Pfad ist `emcc` optional.
 - minimalen Test mit `cpp.sandbox int main(){ return 0; }` ausfuehren
 
 ## Wiki-Befehle funktionieren nicht
 
 - pruefen, ob der installierte Build das `wiki`-Kommando bereits enthaelt
 - `wiki build` im Projektroot ausfuehren
-- bei Installer-Problemen Version und MSI-Stand pruefen
+- Schreibrechte für `userdata` prüfen und `wiki open Home` in Nova Shell ausführen
 
 ## Watch Monitor zeigt keine Aenderungen oder keine AI-Bewertung
 
@@ -64,7 +55,7 @@ Fuer den projektbezogenen Beobachter gibt es eine eigene Detailseite:
 
 ## Lens zeigt leere Replays oder fragwuerdige Hash-Dateien
 
-Fuer `.nova_lens`, `lineage.db`, `cas/`, fehlende Hash-Referenzen und sichere
+Fuer `userdata/.nova_lens`, `lineage.db`, `cas/`, fehlende Hash-Referenzen und sichere
 Cleanup-Regeln gibt es eine eigene Detailseite:
 
 - [LensTroubleshooting](./LensTroubleshooting.md)

@@ -171,6 +171,7 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="nova-memory">Nova Memory</h1>
+<p>R2 speichert den Vektorindex unter <code>userdata\.nova_shell_memory\vector_memory.db</code>. Die Frage-Antwort-Einträge von Atheria liegen getrennt in <code>atheria_training.json</code> im selben Ordner. Daher kann <code>doctor</code> einen Atheria-Eintrag und zugleich null Memory-Einträge anzeigen.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Nova Memory ist die semantische Speicherschicht fuer Shell- und Agentpfade. Die Seite erklaert Scope, Embedding und Retrieval im Projektkontext.</p>
 <h2 id="kernpunkte">Kernpunkte</h2>
@@ -188,7 +189,7 @@
 </ul>
 <h2 id="testbare-einstiege">Testbare Einstiege</h2>
 <h3 id="scope-und-retrieval-pruefen">Scope und Retrieval pruefen</h3>
-<pre><code class="language-powershell">memory namespace docs
+<pre><code class="language-text">memory namespace docs
 memory project wiki
 memory embed --id intro &quot;Nova-shell ist eine deklarative Runtime mit CLI und Mesh.&quot;
 memory search &quot;Mesh Runtime&quot;</code></pre>

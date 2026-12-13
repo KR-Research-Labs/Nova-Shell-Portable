@@ -92,7 +92,7 @@ dauerhaft existierenden Atheria-Praesenz.
 
 CLI:
 
-```powershell
+```text
 atheria als start
 atheria als ask "Was ist die aktuelle Hypothese?"
 atheria als feedback "Verfolge Supply-Chain-Risiken strenger."
@@ -147,7 +147,7 @@ agent graph create review_chain --nodes analyst,reviewer
 
 ### Deklarative Agenten aus `.ns`
 
-```powershell
+```text
 ns.run .\examples\react_best_practices_agents.ns
 agent list
 agent run react_best_practices_async_parallel "const user = await fetchUser(); const posts = await fetchPosts();"

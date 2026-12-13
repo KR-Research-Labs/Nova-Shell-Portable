@@ -44,25 +44,25 @@ verified swarm memory
 
 ### Status der Federated-Schicht
 
-```powershell
+```text
 mesh federated status
 ```
 
 ### Letzte Updates anzeigen
 
-```powershell
+```text
 mesh federated history 10
 ```
 
 ### Manuelles Invariant publizieren
 
-```powershell
+```text
 mesh federated publish --statement "Inter-core resonance raised" --namespace swarm --project lab --broadcast
 ```
 
 ### Neueste Aion-Chronik-Invariante veroeffentlichen
 
-```powershell
+```text
 mesh federated chronik-latest --broadcast
 ```
 
@@ -70,7 +70,7 @@ mesh federated chronik-latest --broadcast
 
 ### 1. Einfaches Publish ohne Zero-Copy
 
-```powershell
+```text
 mesh federated publish --statement "Edge anomaly detector learned new invariant" --namespace security --project guards
 ```
 
@@ -86,7 +86,7 @@ zero put federated-invariant-payload
 
 Danach den Rueckgabewert `handle` und `size` verwenden:
 
-```powershell
+```text
 mesh federated publish --statement "Shared invariant" --handle <HANDLE> --size <SIZE> --type text --same-host
 ```
 
@@ -94,7 +94,7 @@ Damit wird der Payload ueber Shared Memory referenziert, nicht erneut im Klartex
 
 ### 3. Chronik-gebundenes Schwarmgedaechtnis
 
-```powershell
+```text
 mesh federated chronik-latest --namespace atheria --project swarm --broadcast
 ```
 

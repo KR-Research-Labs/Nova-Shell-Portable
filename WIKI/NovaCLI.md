@@ -1,5 +1,7 @@
 # Nova CLI
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Zweck
 
 Die CLI ist nicht nur ein Befehlsstarter, sondern die operative Oberflaeche von Nova-shell.
@@ -52,21 +54,21 @@ Als Faustregel gilt:
 
 Interaktive Nutzung:
 
-```bash
-nova-shell
+```powershell
+.\START.cmd
 ```
 
 Einzelkommando:
 
-```bash
-nova-shell --no-plugins -c "py 1 + 1"
+```powershell
+.\START.cmd --no-plugins -c "py 1 + 1"
 ```
 
 JSON-freundliche Nutzung in PowerShell:
 
 ```powershell
-nova-shell --no-plugins -c "doctor"
-nova-shell --no-plugins -c "ai providers" | ConvertFrom-Json
+.\START.cmd --no-plugins -c "doctor json"
+.\START.cmd --no-plugins -c "ai providers" | ConvertFrom-Json
 ```
 
 ### Kommandogruppen
@@ -125,7 +127,7 @@ Er wird ueber `ns.run` gestartet und arbeitet dann als langlebiger Beobachter im
 Direkt testbares Beispiel:
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ns.run nova_project_monitor.ns
 ```
 
@@ -149,7 +151,7 @@ Die folgenden Befehle sind lokal testbar und benoetigen keine externe Cloud-Sess
 
 #### Provider und AI-Konfiguration
 
-```powershell
+```text
 ai providers
 ai config
 ```
@@ -161,7 +163,7 @@ Erwartung:
 
 #### Atheria initialisieren und pruefen
 
-```powershell
+```text
 atheria status
 atheria init
 ```
@@ -173,7 +175,7 @@ Erwartung:
 
 #### Memory mit einem echten Suchlauf
 
-```powershell
+```text
 memory namespace docs
 memory project wiki
 memory embed --id intro "Nova-shell kombiniert CLI, Runtime, Graph und AI-OS."
@@ -201,7 +203,7 @@ Erwartung:
 
 #### Agenten: nur testbar, wenn ein Provider konfiguriert ist
 
-```powershell
+```text
 agent create helper "Summarize {{input}}" --provider lmstudio --model local-model --system "You are precise."
 agent run helper quarterly report
 agent show helper
@@ -219,7 +221,7 @@ Fuer produktive Tests muss ein funktionierender Provider oder lokaler Modellserv
 
 #### Lens: Shell-Lineage und Replay pruefen
 
-```powershell
+```text
 py 2 + 2
 lens last
 lens list 5
@@ -231,7 +233,7 @@ Erwartung:
 - `lens last` liefert den juengsten Snapshot mit `output_hash` und `data_hash`
 - `lens list 5` zeigt die letzten gespeicherten Stufen
 
-Wenn du verstehen willst, warum unter `.nova_lens/cas` Hash-Dateien liegen und
+Wenn du verstehen willst, warum unter `userdata/.nova_lens/cas` Hash-Dateien liegen und
 warum das speichereffizient ist, lies [NovaLens](./NovaLens.md).
 
 ### Schnell pruefbar: Deklarative Runtime
@@ -260,7 +262,7 @@ event ping_handler {
 
 #### Runtime laden und Graph anzeigen
 
-```powershell
+```text
 ns.run .\control.ns
 ns.graph .\control.ns
 ns.status
@@ -274,7 +276,7 @@ Erwartung:
 
 #### Queue, Event und Daemon testen
 
-```powershell
+```text
 ns.control queue enqueue queued_job
 ns.control queue run
 event emit ping now
@@ -304,7 +306,7 @@ Erwartung:
 
 ### Schnell pruefbar: Predictive Shifting
 
-```powershell
+```text
 py 1 + 1
 py 2 + 1
 py 3 + 1
@@ -319,7 +321,7 @@ Erwartung:
 
 ### Schnell pruefbar: Federated Learning Mesh
 
-```powershell
+```text
 mesh federated status
 mesh federated publish --statement "Inter-core resonance raised" --namespace swarm --project lab
 mesh federated history 5
@@ -345,7 +347,7 @@ Erwartung:
 
 #### Snapshot und Resume
 
-```powershell
+```text
 ns.snapshot .\control-snapshot.json
 ns.resume .\control-snapshot.json
 ns.status
@@ -360,7 +362,7 @@ Erwartung:
 
 #### Mesh lokal starten
 
-```powershell
+```text
 mesh start-worker --caps cpu,py
 mesh list
 mesh run py py 1 + 1
@@ -388,7 +390,7 @@ Falls du den Port nicht kennst, starte erst `mesh start-worker --caps cpu,py` un
 
 #### HTML-Wiki bauen und oeffnen
 
-```powershell
+```text
 wiki build
 wiki serve --open
 wiki status
@@ -404,7 +406,7 @@ Erwartung:
 
 #### Vision-Server starten
 
-```powershell
+```text
 vision start 8877
 vision status
 vision stop
@@ -485,7 +487,7 @@ Wann benutzen:
 
 #### ALS: residenter Atheria-Live-Pfad
 
-```powershell
+```text
 atheria als status
 atheria als configure --topic "AI infrastructure agent runtime" --interval 90 --trigger 0.80
 atheria als configure --analysis on --analysis-provider lmstudio --analysis-model local-model
@@ -795,7 +797,7 @@ Ursache:
 
 Erster Check:
 
-```powershell
+```text
 ai providers
 ai config
 ```
@@ -810,7 +812,7 @@ Ursache:
 
 Erster Check:
 
-```powershell
+```text
 mesh list
 ```
 
@@ -818,12 +820,12 @@ mesh list
 
 Ursache:
 
-- `emcc` oder `wasmtime` fehlen
-- Sandbox-Konfiguration ist nicht aktiv
+- Prüfe `wasm_cpp` und `wasmtime`. R2 verwendet für `cpp.sandbox` das mitgelieferte Zig und WASI.
+- Prüfe das Ergebnis von `SELBSTTEST.cmd`.
 
 Erster Check:
 
-```powershell
+```text
 doctor
 cpp.sandbox int main(){ return 0; }
 ```
@@ -838,7 +840,7 @@ Ursache:
 
 Erster Check:
 
-```powershell
+```text
 ns.graph .\control.ns
 ```
 
@@ -847,7 +849,7 @@ ns.graph .\control.ns
 Nova-shell kann aus einem lokalen `agent-skills-main`-Ordner portable, eigenstaendige `.ns`-Agenten bauen.
 Der Quellordner ist dabei nur Eingabe. Fuer die spaetere Nutzung reicht die erzeugte Datei in `examples/`.
 
-```powershell
+```text
 ns.skills build agent-skills-main .\examples
 ns.run .\examples\react_best_practices_agents.ns
 agent list

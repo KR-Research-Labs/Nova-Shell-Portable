@@ -20,7 +20,7 @@ Diese Seite fasst Runtimekern, Queue, Scheduler, API, Replay, State und Plattfor
 
 ### Queue und Daemon pruefen
 
-```powershell
+```text
 ns.run .\control.ns
 ns.control queue enqueue queued_job
 ns.control queue run

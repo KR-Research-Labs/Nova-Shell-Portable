@@ -476,7 +476,7 @@ CommandResult(output, error, data, data_type)</code></pre>
 </tbody></table>
 <h2 id="testbare-pfade">Testbare Pfade</h2>
 <h3 id="pfad-1-von-shell-ausdruck-zu-tool">Pfad 1: von Shell-Ausdruck zu Tool</h3>
-<pre><code class="language-powershell">py &quot;Hello &quot; + &quot;Nova&quot;
+<pre><code class="language-text">py &quot;Hello &quot; + &quot;Nova&quot;
 tool register greet --description &quot;Greet user&quot; --schema &quot;{\&quot;type\&quot;:\&quot;object\&quot;,\&quot;properties\&quot;:{\&quot;name\&quot;:{\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;name\&quot;]}&quot; --pipeline &quot;py \&quot;Hello \&quot; + {{py:name}}&quot;
 tool call greet name=Nova</code></pre>
 <p>Interne Handler:</p>
@@ -488,7 +488,7 @@ tool call greet name=Nova</code></pre>
 <li><code>_validate_tool_payload</code></li>
 </ul>
 <h3 id="pfad-2-von-text-zu-memory-und-agent">Pfad 2: von Text zu Memory und Agent</h3>
-<pre><code class="language-powershell">memory embed --id intro &quot;Nova-shell combines runtime and AI.&quot;
+<pre><code class="language-text">memory embed --id intro &quot;Nova-shell combines runtime and AI.&quot;
 memory search &quot;runtime AI&quot;
 agent create helper &quot;Summarize {{input}}&quot; --provider lmstudio --model local-model
 agent run helper &quot;Nova-shell combines runtime and AI.&quot;</code></pre>
@@ -501,7 +501,7 @@ agent run helper &quot;Nova-shell combines runtime and AI.&quot;</code></pre>
 <li><code>_run_agent_once</code></li>
 </ul>
 <h3 id="pfad-3-von-datei-zu-deklarativer-runtime">Pfad 3: von Datei zu deklarativer Runtime</h3>
-<pre><code class="language-powershell">ns.graph .\control.ns
+<pre><code class="language-text">ns.graph .\control.ns
 ns.run .\control.ns
 ns.control status</code></pre>
 <p>Interne Handler:</p>
@@ -513,7 +513,7 @@ ns.control status</code></pre>
 <li><code>_require_declarative_access</code></li>
 </ul>
 <h3 id="pfad-4-von-telemetrie-zu-predictive-shift">Pfad 4: von Telemetrie zu Predictive Shift</h3>
-<pre><code class="language-powershell">py 1 + 1
+<pre><code class="language-text">py 1 + 1
 py 2 + 1
 py 3 + 1
 synth forecast
@@ -528,7 +528,7 @@ synth shift suggest &quot;for item in rows: total += item&quot;</code></pre>
 <li><code>PredictiveEngineShifter.recommend_engine</code></li>
 </ul>
 <h3 id="pfad-4b-von-shell-stage-zu-lens-snapshot">Pfad 4b: von Shell-Stage zu Lens-Snapshot</h3>
-<pre><code class="language-powershell">py 2 + 2
+<pre><code class="language-text">py 2 + 2
 lens last
 lens show &lt;snapshot_id&gt;
 lens replay &lt;snapshot_id&gt;</code></pre>
@@ -541,10 +541,10 @@ lens replay &lt;snapshot_id&gt;</code></pre>
 <li><code>NovaLensStore.get</code></li>
 <li><code>NovaLensStore.replay</code></li>
 </ul>
-<p>Der wichtige Punkt fuer Entwickler ist: Nach der Stage landet nicht nur Text auf dem Bildschirm, sondern auch ein persistenter Snapshot in <code>.nova_lens/lineage.db</code> plus referenzierte Inhalte in <code>.nova_lens/cas</code>.</p>
+<p>Der wichtige Punkt fuer Entwickler ist: Nach der Stage landet nicht nur Text auf dem Bildschirm, sondern auch ein persistenter Snapshot in <code>userdata/.nova_lens/lineage.db</code> plus referenzierte Inhalte in <code>userdata/.nova_lens/cas</code>.</p>
 <p>Die Speicherschicht dahinter ist in <a href="NovaLens.html">NovaLens</a> erklaert.</p>
 <h3 id="pfad-5-von-invariante-zu-federated-mesh-broadcast">Pfad 5: von Invariante zu Federated Mesh Broadcast</h3>
-<pre><code class="language-powershell">mesh federated publish --statement &quot;Shared invariant&quot; --namespace swarm --project lab --broadcast</code></pre>
+<pre><code class="language-text">mesh federated publish --statement &quot;Shared invariant&quot; --namespace swarm --project lab --broadcast</code></pre>
 <p>Interne Handler und Objekte:</p>
 <ul>
 <li><code>_run_mesh</code></li>

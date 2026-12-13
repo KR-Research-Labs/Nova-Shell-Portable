@@ -1,5 +1,7 @@
 # Development Guide
 
+Diese Seite beschreibt die Entwicklungsumgebung. Für die portable Funktionsprüfung reicht `SELBSTTEST.cmd`. [Portable Edition einrichten](./Installation.md)
+
 ## Zweck
 
 Diese Seite richtet sich an Entwickler, die Nova-shell erweitern oder warten.

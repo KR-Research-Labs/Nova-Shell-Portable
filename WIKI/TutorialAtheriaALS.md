@@ -12,7 +12,7 @@ Dieses Tutorial zeigt, wie Atheria ALS als residenter Live-Pfad gestartet, befra
 
 ## Schritt 1: Status pruefen
 
-```powershell
+```text
 atheria status
 atheria als status
 ```
@@ -24,31 +24,31 @@ Erwartung:
 
 ## Schritt 2: ALS konfigurieren
 
-```powershell
+```text
 atheria als configure --topic "AI infrastructure agent runtime" --interval 90 --trigger 0.80 --anomaly-threshold 0.72
 ```
 
 Optional mit Audio:
 
-```powershell
+```text
 atheria als configure --audio on --voice "Microsoft Hedda Desktop"
 ```
 
 Optional mit LM-Studio-Einordnung:
 
-```powershell
+```text
 atheria als configure --analysis on --analysis-provider lmstudio --analysis-model local-model
 ```
 
 Optional mit zusaetzlicher Websuche:
 
-```powershell
+```text
 atheria als configure --web-search on --search-query "AI infrastructure agent runtime" --search-provider duckduckgo_html --search-limit 6
 ```
 
 ## Schritt 3: Einen einzelnen Zyklus fahren
 
-```powershell
+```text
 atheria als cycle
 atheria als stream tail --limit 3
 ```
@@ -62,19 +62,19 @@ Erwartung:
 
 Wenn du vor dem residenten Start nur die Websuche pruefen willst:
 
-```powershell
+```text
 atheria als search "AI infrastructure agent runtime" --provider duckduckgo_html --limit 5
 ```
 
 Wenn die Suchtreffer direkt in ALS uebernommen werden sollen:
 
-```powershell
+```text
 atheria als search "AI infrastructure agent runtime" --provider duckduckgo_html --limit 5 --ingest
 ```
 
 ## Schritt 4: Residenten Loop starten
 
-```powershell
+```text
 atheria als start
 atheria als status
 ```
@@ -87,7 +87,7 @@ Erwartung:
 
 ## Schritt 5: Dialog fuehren
 
-```powershell
+```text
 atheria als ask "Was ist im Informationsfeld gerade dominant?"
 atheria als feedback "Achte staerker auf strukturelle Spannung als auf Funding-News."
 ```
@@ -102,7 +102,7 @@ Erwartung:
 
 Fuer einen explizit fragerelevanten Test:
 
-```powershell
+```text
 atheria als ask "wie viel einfluss haben Agenten systeme auf das verhalten und die wahrnehmung bei Menschen?"
 ```
 
@@ -110,7 +110,7 @@ Mit aktivierter `web_search`-Konfiguration sollte ALS dabei gezielt neue Such- u
 
 ## Schritt 6: Voice pruefen
 
-```powershell
+```text
 atheria als voice status
 atheria als voice last
 atheria als voice speak "Manueller Test der Atheria-Stimme."
@@ -118,7 +118,7 @@ atheria als voice speak "Manueller Test der Atheria-Stimme."
 
 ## Schritt 7: KI-Einordnung pruefen
 
-```powershell
+```text
 atheria als analysis status
 atheria als analysis last
 atheria als analysis tail --limit 3
@@ -135,19 +135,19 @@ Erwartung:
 Typische Dateien:
 
 ```text
-~/.nova_shell_memory/atheria_als/events.jsonl
-~/.nova_shell_memory/atheria_als/dialog.jsonl
-~/.nova_shell_memory/atheria_als/voice.jsonl
-~/.nova_shell_memory/atheria_als/interpretations.jsonl
-~/.nova_shell_memory/atheria_als/aion_chronik.html
-~/.nova_shell_memory/atheria_als/voice_runtime/latest_utterance.txt
-~/.nova_shell_memory/atheria_als/voice_runtime/latest_speech_act.json
-~/.nova_shell_memory/atheria_als/voice_runtime/latest_utterance.ssml
+userdata/.nova_shell_memory/atheria_als/events.jsonl
+userdata/.nova_shell_memory/atheria_als/dialog.jsonl
+userdata/.nova_shell_memory/atheria_als/voice.jsonl
+userdata/.nova_shell_memory/atheria_als/interpretations.jsonl
+userdata/.nova_shell_memory/atheria_als/aion_chronik.html
+userdata/.nova_shell_memory/atheria_als/voice_runtime/latest_utterance.txt
+userdata/.nova_shell_memory/atheria_als/voice_runtime/latest_speech_act.json
+userdata/.nova_shell_memory/atheria_als/voice_runtime/latest_utterance.ssml
 ```
 
 ## Schritt 9: ALS stoppen
 
-```powershell
+```text
 atheria als stop
 atheria als status
 ```

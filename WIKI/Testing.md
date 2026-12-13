@@ -1,5 +1,7 @@
 # Testing
 
+Diese Seite beschreibt die Entwicklungsumgebung. Für die portable Funktionsprüfung reicht `SELBSTTEST.cmd`. [Portable Edition einrichten](./Installation.md)
+
 ## Zweck
 
 Diese Seite beschreibt die Testebenen von Nova-shell und zeigt die wichtigsten Testkommandos fuer lokale Entwicklung und Release-Pfade.

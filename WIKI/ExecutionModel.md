@@ -20,7 +20,7 @@ Das Execution Model beschreibt den Weg von einer Eingabe bis zur Ausfuehrung in 
 
 ### Direkter Shelllauf und deklarativer Lauf im Vergleich
 
-```powershell
+```text
 py 1 + 1
 ns.exec values = sys printf "1\n2\n"; for v in values:;     py $v
 ```

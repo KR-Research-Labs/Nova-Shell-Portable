@@ -171,6 +171,7 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="lens-for-developers">Lens For Developers</h1>
+<p>Für R2 gelten die Lens-Pfade relativ zum entpackten Ordner mit <code>START.cmd</code>. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und <code>userdata</code> sichern.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Diese Seite ist der Low-Level-Guide fuer Entwickler, die <code>Nova Lens</code> nicht nur benutzen, sondern debuggen, erweitern oder betrieblich einordnen wollen.</p>
 <p>Im Fokus stehen:</p>
@@ -210,7 +211,7 @@
 </tr>
 </tbody></table>
 <h2 id="speicherlayout">Speicherlayout</h2>
-<pre><code class="language-text">.nova_lens/
+<pre><code class="language-text">userdata/.nova_lens/
   lineage.db
   cas/
     &lt;sha256&gt;
@@ -321,8 +322,8 @@ rekonstruierter Snapshot</code></pre>
 <h2 id="beispiel-aktueller-lauf-unter-c-novashell-monitors">Beispiel: aktueller Lauf unter <code>C:\NovaShell\monitors</code></h2>
 <p>Im aktuellen lokalen Zustand war:</p>
 <ul>
-<li><code>.nova_lens/lineage.db</code> vorhanden</li>
-<li><code>.nova_lens/cas/</code> vorhanden</li>
+<li><code>userdata/.nova_lens/lineage.db</code> vorhanden</li>
+<li><code>userdata/.nova_lens/cas/</code> vorhanden</li>
 <li><code>33</code> CAS-Dateien vorhanden</li>
 <li>alle <code>33</code> CAS-Dateien referenziert</li>
 <li><code>0</code> unreferenzierte CAS-Dateien</li>
@@ -348,7 +349,7 @@ rekonstruierter Snapshot</code></pre>
 </ul>
 <h2 id="debug-rezepte">Debug-Rezepte</h2>
 <h3 id="1-letzte-snapshots-ansehen">1. Letzte Snapshots ansehen</h3>
-<pre><code class="language-powershell">lens list 10
+<pre><code class="language-text">lens list 10
 lens last</code></pre>
 <p>Nutzen:</p>
 <ul>
@@ -356,7 +357,7 @@ lens last</code></pre>
 <li>Stage-Verlauf schnell ueberblicken</li>
 </ul>
 <h3 id="2-einen-snapshot-vollstaendig-lesen">2. Einen Snapshot vollstaendig lesen</h3>
-<pre><code class="language-powershell">lens show &lt;snapshot_id&gt;</code></pre>
+<pre><code class="language-text">lens show &lt;snapshot_id&gt;</code></pre>
 <p>Nutzen:</p>
 <ul>
 <li><code>output_hash</code> sehen</li>
@@ -364,7 +365,7 @@ lens last</code></pre>
 <li>rekonstruierten Output lesen</li>
 </ul>
 <h3 id="3-snapshot-output-erneut-ausgeben">3. Snapshot-Output erneut ausgeben</h3>
-<pre><code class="language-powershell">lens replay &lt;snapshot_id&gt;</code></pre>
+<pre><code class="language-text">lens replay &lt;snapshot_id&gt;</code></pre>
 <p>Nutzen:</p>
 <ul>
 <li>gespeicherten Output erneut ausgeben</li>
@@ -372,16 +373,16 @@ lens last</code></pre>
 </ul>
 <h3 id="4-datenbank-direkt-pruefen">4. Datenbank direkt pruefen</h3>
 <p>PowerShell:</p>
-<pre><code class="language-powershell">python - &lt;&lt;&#x27;PY&#x27;
+<pre><code class="language-powershell">@&#x27;
 import sqlite3
 from pathlib import Path
 
-db = Path(r&quot;C:\NovaShell\monitors\.nova_lens\lineage.db&quot;)
+db = Path(r&quot;userdata\.nova_lens\lineage.db&quot;)
 conn = sqlite3.connect(db)
 for row in conn.execute(&quot;select id, stage, output_hash, data_hash from snapshots order by ts desc limit 5&quot;):
     print(row)
 conn.close()
-PY</code></pre>
+&#x27;@ | .\runtime\python.exe -</code></pre>
 <p>Nutzen:</p>
 <ul>
 <li>direkte Sicht auf den Index</li>
@@ -389,7 +390,7 @@ PY</code></pre>
 </ul>
 <h3 id="5-einen-hash-manuell-nachschlagen">5. Einen Hash manuell nachschlagen</h3>
 <p>Wenn du <code>output_hash</code> oder <code>data_hash</code> kennst:</p>
-<pre><code class="language-powershell">Get-Content C:\NovaShell\monitors\.nova_lens\cas\&lt;hash&gt;</code></pre>
+<pre><code class="language-powershell">Get-Content userdata\.nova_lens\cas\&lt;hash&gt;</code></pre>
 <p>Nutzen:</p>
 <ul>
 <li>Payload direkt lesen</li>
@@ -410,7 +411,7 @@ PY</code></pre>
 <li>bei Shell- und Pipeline-Regressionen</li>
 <li>wenn Outputs spaeter reproduzierbar sein muessen</li>
 <li>fuer hypothetische Forks und Diff-Simulationen</li>
-<li>um zu verstehen, warum <code>.nova_lens/cas</code> viele Hash-Dateien enthaelt</li>
+<li>um zu verstehen, warum <code>userdata/.nova_lens/cas</code> viele Hash-Dateien enthaelt</li>
 </ul>
 <h2 id="verwandte-seiten">Verwandte Seiten</h2>
 <ul>

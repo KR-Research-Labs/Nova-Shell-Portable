@@ -218,7 +218,7 @@ NovaRuntime</code></pre>
 </ul>
 <h2 id="programmieren-mit-der-cli">Programmieren mit der CLI</h2>
 <h3 id="1-kleine-ausdruecke">1. Kleine Ausdruecke</h3>
-<pre><code class="language-powershell">py 1 + 1
+<pre><code class="language-text">py 1 + 1
 py {&quot;kind&quot;: &quot;nova&quot;, &quot;value&quot;: 3}
 sys echo hello</code></pre>
 <p>Gut fuer:</p>
@@ -228,7 +228,7 @@ sys echo hello</code></pre>
 <li>Systemkommandos im Shell-Kontext</li>
 </ul>
 <h3 id="2-daten-in-memory-legen">2. Daten in Memory legen</h3>
-<pre><code class="language-powershell">memory namespace docs
+<pre><code class="language-text">memory namespace docs
 memory project intro
 memory embed --id intro &quot;Nova-shell orchestrates agents, memory, tools and distributed execution.&quot;
 memory search &quot;distributed execution&quot;</code></pre>
@@ -239,13 +239,13 @@ tool call greet name=Nova
 tool show greet</code></pre>
 <p>Nutze diesen Weg statt Copy-Paste, wenn ein Ausdruck mehrfach gebraucht wird.</p>
 <h3 id="4-einen-agenten-definieren">4. Einen Agenten definieren</h3>
-<pre><code class="language-powershell">ai providers
+<pre><code class="language-text">ai providers
 agent create helper &quot;Summarize {{input}}&quot; --provider lmstudio --model local-model --system &quot;You are precise.&quot;
 agent run helper quarterly report
 agent show helper</code></pre>
 <p>Wichtig: Das funktioniert nur mit einem konfigurierten Provider.</p>
 <h3 id="5-lokal-verteilt-arbeiten">5. Lokal verteilt arbeiten</h3>
-<pre><code class="language-powershell">mesh start-worker --caps cpu,py
+<pre><code class="language-text">mesh start-worker --caps cpu,py
 mesh list
 mesh run py py 1 + 1</code></pre>
 <h3 id="6-logik-als-blob-seed-kapseln">6. Logik als Blob-Seed kapseln</h3>
@@ -309,12 +309,12 @@ ns.graph .\control.ns
 ns.run .\control.ns
 ns.status</code></pre>
 <h3 id="queue-und-events-wirklich-nutzen">Queue und Events wirklich nutzen</h3>
-<pre><code class="language-powershell">ns.control queue enqueue queued_job
+<pre><code class="language-text">ns.control queue enqueue queued_job
 ns.control queue run
 event emit ping now
 ns.control events ping 0 10</code></pre>
 <h3 id="snapshot-und-resume">Snapshot und Resume</h3>
-<pre><code class="language-powershell">ns.snapshot .\control-snapshot.json
+<pre><code class="language-text">ns.snapshot .\control-snapshot.json
 ns.resume .\control-snapshot.json
 ns.status</code></pre>
 <h3 id="blob-seeds-direkt-in-ns-nutzen">Blob-Seeds direkt in <code>.ns</code> nutzen</h3>
@@ -380,7 +380,7 @@ print(result.output)</code></pre>
 </ol>
 <h2 id="debugging">Debugging</h2>
 <h3 id="erste-diagnosekommandos">Erste Diagnosekommandos</h3>
-<pre><code class="language-powershell">doctor
+<pre><code class="language-text">doctor
 help
 tool list
 memory status
@@ -388,11 +388,11 @@ ai config
 mesh list
 ns.status</code></pre>
 <h3 id="wenn-cpp-sandbox-oder-wasm-probleme-machen">Wenn <code>cpp.sandbox</code> oder <code>wasm</code> Probleme machen</h3>
-<pre><code class="language-powershell">doctor
+<pre><code class="language-text">doctor
 cpp.sandbox int main(){ return 0; }</code></pre>
 <p>Erwartung:</p>
 <ul>
-<li><code>doctor</code> zeigt <code>emcc: ok</code> und <code>wasmtime: ok</code></li>
+<li><code>doctor</code> zeigt bei <code>wasm_cpp</code> den Zig-Pfad und <code>wasmtime: ok</code>. <code>emcc: missing</code> ist bei R2 zulässig</li>
 <li><code>cpp.sandbox int main(){ return 0; }</code> liefert <code>sandbox executed</code></li>
 </ul>
 <h3 id="wenn-ns-graph-geht-aber-ns-run-nicht">Wenn <code>ns.graph</code> geht, aber <code>ns.run</code> nicht</h3>

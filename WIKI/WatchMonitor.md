@@ -1,5 +1,7 @@
 # Watch Monitor
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Zweck
 
 Der Watch Monitor ist ein selbstbootstrappender Nova-shell-Projektwaechter.
@@ -27,7 +29,7 @@ Sein Zweck ist nicht nur Dateibeobachtung, sondern eine kombinierte Betriebsfunk
 Der Monitor wird ueber die normale deklarative Runtime gestartet:
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ns.run nova_project_monitor.ns
 ```
 
@@ -79,7 +81,7 @@ Dort sieht man Vorher/Nachher und einen kompletten Unified Diff.
 ### Standardstart
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ns.run nova_project_monitor.ns
 ```
 
@@ -124,7 +126,7 @@ Seine maschinenlesbaren Schnittstellen sind deshalb die erzeugten JSON-Dateien:
 ### Projektordner ueberwachen
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ns.run nova_project_monitor.ns
 ```
 

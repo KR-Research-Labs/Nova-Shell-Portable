@@ -239,25 +239,25 @@
 <li>auf Windows nutzt die aktuelle Implementierung SAPI ueber PowerShell und <code>System.Speech</code></li>
 </ul>
 <h2 id="cli">CLI</h2>
-<pre><code class="language-powershell">atheria als voice status
+<pre><code class="language-text">atheria als voice status
 atheria als voice last
 atheria als voice speak &quot;Manuelle Ausgabe&quot;</code></pre>
 <h2 id="konfiguration">Konfiguration</h2>
 <h3 id="audio-aktivieren">Audio aktivieren</h3>
-<pre><code class="language-powershell">atheria als configure --audio on</code></pre>
+<pre><code class="language-text">atheria als configure --audio on</code></pre>
 <h3 id="windows-stimme-setzen">Windows-Stimme setzen</h3>
-<pre><code class="language-powershell">atheria als configure --voice &quot;Microsoft Hedda Desktop&quot;</code></pre>
+<pre><code class="language-text">atheria als configure --voice &quot;Microsoft Hedda Desktop&quot;</code></pre>
 <h3 id="ueber-umgebungsvariablen">Ueber Umgebungsvariablen</h3>
 <pre><code class="language-powershell">$env:NOVA_ALS_VOICE_AUDIO = &quot;1&quot;
 $env:NOVA_ALS_VOICE_NAME = &quot;Microsoft Hedda Desktop&quot;
 atheria als start</code></pre>
 <h2 id="testbare-beispiele">Testbare Beispiele</h2>
 <h3 id="letzten-speech-act-ansehen">Letzten Speech Act ansehen</h3>
-<pre><code class="language-powershell">atheria als voice last</code></pre>
+<pre><code class="language-text">atheria als voice last</code></pre>
 <h3 id="einen-manuellen-speech-act-erzeugen">Einen manuellen Speech Act erzeugen</h3>
-<pre><code class="language-powershell">atheria als voice speak &quot;Atheria meldet stabile Resonanz.&quot;</code></pre>
+<pre><code class="language-text">atheria als voice speak &quot;Atheria meldet stabile Resonanz.&quot;</code></pre>
 <h3 id="dialog-mit-voice-spur-erzeugen">Dialog mit Voice-Spur erzeugen</h3>
-<pre><code class="language-powershell">atheria als ask &quot;Wie hoch ist die aktuelle strukturelle Spannung?&quot;</code></pre>
+<pre><code class="language-text">atheria als ask &quot;Wie hoch ist die aktuelle strukturelle Spannung?&quot;</code></pre>
 <p>Erwartung:</p>
 <ul>
 <li>Antwort in JSON</li>

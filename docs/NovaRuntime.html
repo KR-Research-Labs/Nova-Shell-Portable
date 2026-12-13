@@ -292,8 +292,8 @@ snapshot / resume / close</code></pre>
 <li><code>lens replay</code></li>
 <li><code>lens fork</code></li>
 </ul>
-<p>Auch wenn <code>NovaLensStore</code> nicht Teil der deklarativen <code>nova.runtime</code>-Klassen ist, gehoert er zur realen Betriebsarchitektur von Nova-shell. Er speichert Shell- und Monitor-Stufen persistent ueber <code>lineage.db</code> und einen content-addressable Store in <code>.nova_lens/cas</code>.</p>
-<p>Mit ALS gibt es jetzt einen zusaetzlichen residenten Atheria-Laufzeitpfad. Er lebt unter <code>~/.nova_shell_memory/atheria_als/</code>, erzeugt kontinuierliche Resonanzereignisse, schreibt eine lokale Aion-Chronik und persistiert Speech Acts als Teil der Kausalspur.</p>
+<p>Auch wenn <code>NovaLensStore</code> nicht Teil der deklarativen <code>nova.runtime</code>-Klassen ist, gehoert er zur realen Betriebsarchitektur von Nova-shell. Er speichert Shell- und Monitor-Stufen persistent ueber <code>lineage.db</code> und einen content-addressable Store in <code>userdata/.nova_lens/cas</code>.</p>
+<p>Mit ALS gibt es jetzt einen zusaetzlichen residenten Atheria-Laufzeitpfad. Er lebt unter <code>userdata/.nova_shell_memory/atheria_als/</code>, erzeugt kontinuierliche Resonanzereignisse, schreibt eine lokale Aion-Chronik und persistiert Speech Acts als Teil der Kausalspur.</p>
 <h2 id="eingebaute-toolpfade">Eingebaute Toolpfade</h2>
 <p>Die Runtime kennt eingebaute Pfade, die in Flows direkt auftauchen koennen:</p>
 <ul>
@@ -318,7 +318,7 @@ snapshot / resume / close</code></pre>
 <li>Voice und Dialog</li>
 </ul>
 <p>CLI:</p>
-<pre><code class="language-powershell">atheria als status
+<pre><code class="language-text">atheria als status
 atheria als cycle
 atheria als start
 atheria als ask &quot;Was dominiert den Stream?&quot;</code></pre>
@@ -377,22 +377,22 @@ with NovaRuntime() as runtime:
     result = runtime.run(source)
     print(result.context_snapshot)</code></pre>
 <h3 id="ein-bestehendes-beispiel-ueber-die-cli-ausfuehren">Ein bestehendes Beispiel ueber die CLI ausfuehren</h3>
-<pre><code class="language-powershell">ns.graph examples\market_radar.ns
+<pre><code class="language-text">ns.graph examples\market_radar.ns
 ns.run examples\market_radar.ns
 ns.status</code></pre>
 <h3 id="snapshot-schreiben-und-laden">Snapshot schreiben und laden</h3>
-<pre><code class="language-powershell">ns.snapshot
+<pre><code class="language-text">ns.snapshot
 ns.resume</code></pre>
 <h3 id="predictive-shift-live-pruefen">Predictive Shift live pruefen</h3>
-<pre><code class="language-powershell">py 1 + 1
+<pre><code class="language-text">py 1 + 1
 py 2 + 1
 py 3 + 1
 synth forecast
 synth shift suggest &quot;matrix multiply tensor embedding&quot;</code></pre>
 <h3 id="lens-im-klassischen-shell-pfad-pruefen">Lens im klassischen Shell-Pfad pruefen</h3>
-<pre><code class="language-powershell">py 2 + 2
+<pre><code class="language-text">py 2 + 2
 lens last</code></pre>
-<p>Wenn du nachvollziehen willst, wie <code>.nova_lens/lineage.db</code> und <code>.nova_lens/cas</code> zusammenarbeiten, lies <a href="NovaLens.html">NovaLens</a>.</p>
+<p>Wenn du nachvollziehen willst, wie <code>userdata/.nova_lens/lineage.db</code> und <code>userdata/.nova_lens/cas</code> zusammenarbeiten, lies <a href="NovaLens.html">NovaLens</a>.</p>
 <h2 id="typische-fehler-und-fragen">Typische Fehler und Fragen</h2>
 <h3 id="wann-ist-ein-problem-ein-parser-und-wann-ein-runtime-problem">Wann ist ein Problem ein Parser- und wann ein Runtime-Problem?</h3>
 <p>Wenn <code>ns.graph</code> funktioniert, aber <code>ns.run</code> nicht, ist die Syntax meist korrekt und der Fehler liegt spaeter im Laufzeitpfad.</p>

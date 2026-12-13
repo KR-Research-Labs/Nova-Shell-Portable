@@ -191,10 +191,10 @@
 <li>optional: laufender Mesh-Worker fuer Broadcast-Tests</li>
 </ul>
 <p>Pruefen:</p>
-<pre><code class="language-powershell">doctor</code></pre>
+<pre><code class="language-text">doctor</code></pre>
 <h2 id="schritt-1-predictive-telemetrie-aufbauen">Schritt 1: Predictive-Telemetrie aufbauen</h2>
 <p>Erzeuge zuerst einige echte Laufzeitereignisse:</p>
-<pre><code class="language-powershell">py 1 + 1
+<pre><code class="language-text">py 1 + 1
 py 2 + 1
 py 3 + 1
 py 4 + 1
@@ -221,14 +221,14 @@ py 5 + 1</code></pre>
 <pre><code class="language-powershell">synth shift run &quot;for item in rows: total += item&quot;</code></pre>
 <h2 id="schritt-4-federated-update-publizieren">Schritt 4: Federated Update publizieren</h2>
 <p>Ohne Broadcast:</p>
-<pre><code class="language-powershell">mesh federated publish --statement &quot;New invariant for edge anomaly detection&quot; --namespace lab --project deco</code></pre>
+<pre><code class="language-text">mesh federated publish --statement &quot;New invariant for edge anomaly detection&quot; --namespace lab --project deco</code></pre>
 <p>Mit Broadcast:</p>
-<pre><code class="language-powershell">mesh federated publish --statement &quot;New invariant for edge anomaly detection&quot; --namespace lab --project deco --broadcast</code></pre>
+<pre><code class="language-text">mesh federated publish --statement &quot;New invariant for edge anomaly detection&quot; --namespace lab --project deco --broadcast</code></pre>
 <p>Status und Historie pruefen:</p>
-<pre><code class="language-powershell">mesh federated status
+<pre><code class="language-text">mesh federated status
 mesh federated history 5</code></pre>
 <h2 id="schritt-5-chronik-invariante-ins-mesh-heben">Schritt 5: Chronik-Invariante ins Mesh heben</h2>
-<pre><code class="language-powershell">mesh federated chronik-latest --namespace atheria --project deco --broadcast</code></pre>
+<pre><code class="language-text">mesh federated chronik-latest --namespace atheria --project deco --broadcast</code></pre>
 <p>Damit entsteht ein direkter Pfad von Atherias Resonanz-/Chronikzustand in den Federated-Mesh-Layer.</p>
 <h2 id="schritt-6-co-evolution-laufen-lassen">Schritt 6: Co-Evolution laufen lassen</h2>
 <pre><code class="language-powershell">mycelia coevolve run research-pop --cycles 3 --input &quot;edge inference pressure rises&quot;</code></pre>

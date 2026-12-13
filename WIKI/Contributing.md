@@ -1,5 +1,7 @@
 # Contributing
 
+Diese Seite beschreibt die Entwicklungsumgebung. Für die portable Funktionsprüfung reicht `SELBSTTEST.cmd`. [Portable Edition einrichten](./Installation.md)
+
 ## Zweck
 
 Diese Seite beschreibt den bevorzugten Beitragsfluss fuer Nova-shell.
@@ -51,7 +53,7 @@ python -m unittest discover -s tests -p "test_*.py"
 
 Wenn die Aenderung vor allem die Wiki betrifft, ist zusaetzlich sinnvoll:
 
-```powershell
+```text
 wiki build
 ```
 

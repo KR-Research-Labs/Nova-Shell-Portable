@@ -1,5 +1,7 @@
 # Tutorial: Project Watch Monitor
 
+`.\MeinProjekt` steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.
+
 ## Ziel
 
 Dieses Tutorial zeigt, wie der Nova-shell Watch Monitor in einem echten Projektordner eingesetzt wird.
@@ -21,7 +23,7 @@ Am Ende hast du einen laufenden Projektwaechter, der:
 Geeigneter Zielordner:
 
 ```text
-F:\DeCoG-TRI
+.\MeinProjekt
 ```
 
 ## Beispielartefakt
@@ -41,7 +43,7 @@ Sie wird direkt in den Projektordner gelegt und dort ausgefuehrt.
 Wechsle in den Zielordner:
 
 ```powershell
-cd F:\DeCoG-TRI
+cd .\MeinProjekt
 ```
 
 Pruefe, ob die Monitor-Datei vorhanden ist:

@@ -171,11 +171,12 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="examples">examples</h1>
-<p>Diese Seite ist die vollstaendige Referenz fuer die Beispiele im Ordner <a href="../examples/">`examples/`</a>. Sie erklaert, was jedes Beispiel zeigt, wie du es startest, welche Voraussetzungen gelten und welche Dateien nur als Daten, Requests oder Helper dienen.</p>
+<p>Die Dateilinks öffnen die Version auf GitHub und benötigen Internet. Offline findest du dieselben Dateien im entpackten Ordner unter <code>examples</code>. Die Pfade gelten ab dem Ordner mit <code>START.cmd</code>.</p>
+<p>Diese Seite ist die vollstaendige Referenz fuer die Beispiele im Ordner <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r2/examples/">`examples/`</a>. Sie erklaert, was jedes Beispiel zeigt, wie du es startest, welche Voraussetzungen gelten und welche Dateien nur als Daten, Requests oder Helper dienen.</p>
 <p>Nicht als Quellbeispiele zaehlen versteckte Laufzeitordner wie <code>.nova*</code>, generierte Reports oder <code>__pycache__</code>. Diese werden hier bewusst nicht dokumentiert.</p>
 <h2 id="grundregeln-fuer-alle-beispiele">Grundregeln fuer alle Beispiele</h2>
 <ol>
-<li>Starte die Beispiele am besten aus dem Repository-Root <code>H:\Nova-shell-main</code>.</li>
+<li>Starte die Beispiele am besten aus dem entpackten Ordner mit <code>START.cmd</code>.</li>
 <li>Nutze zuerst <code>ns.graph &lt;datei&gt;</code>, wenn du die Struktur sehen willst, und <code>ns.run &lt;datei&gt;</code>, wenn du das Beispiel laden oder direkt ausfuehren willst.</li>
 <li>Beispiele mit <code>provider: shell</code> und <code>model: active</code> brauchen einen aktiven AI-Provider, zum Beispiel:</li>
 </ol>
@@ -223,18 +224,18 @@
 </tbody></table>
 <h2 id="wie-du-die-beispiele-sinnvoll-nutzt">Wie du die Beispiele sinnvoll nutzt</h2>
 <h3 id="nur-struktur-ansehen">Nur Struktur ansehen</h3>
-<pre><code class="language-powershell">ns.graph .\examples\file_extension_scan_advanced.ns</code></pre>
+<pre><code class="language-text">ns.graph .\examples\file_extension_scan_advanced.ns</code></pre>
 <p>Das ist der beste Einstieg fuer groessere Beispiele mit vielen Flows, Events oder Agenten.</p>
 <h3 id="flow-ausfuehren">Flow ausfuehren</h3>
-<pre><code class="language-powershell">ns.run .\examples\blob_runtime.ns</code></pre>
+<pre><code class="language-text">ns.run .\examples\blob_runtime.ns</code></pre>
 <p>Das ist sinnvoll fuer Beispiele, die direkt eine Pipeline, einen Report oder ein Lifecycle-Resultat erzeugen.</p>
 <h3 id="agentenbundle-laden-und-dann-gezielt-aufrufen">Agentenbundle laden und dann gezielt aufrufen</h3>
-<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+<pre><code class="language-text">ai use lmstudio &lt;modellname&gt;
 ns.run .\examples\CEO_ns\StrategyAgent.ns
 agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></pre>
 <p>Das ist das passende Muster fuer einzelne Agentenbeispiele.</p>
 <h2 id="top-level-beispiele-in-examples">Top-Level-Beispiele in <code>examples/</code></h2>
-<h3 id="advanced-agent-fabric-ns-examples-advanced-agent-fabric-ns"><a href="../examples/advanced_agent_fabric.ns">`advanced_agent_fabric.ns`</a></h3>
+<h3 id="advanced-agent-fabric-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-advanced-agent-fabric-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/advanced_agent_fabric.ns">`advanced_agent_fabric.ns`</a></h3>
 <p>Dieses Beispiel zeigt eine fortgeschrittene Produktionsbeschreibung mit <code>system</code>, <code>package</code>, <code>service</code>, <code>agent</code>, <code>dataset</code> und <code>flow</code>.</p>
 <ul>
 <li>Zweck:</li>
@@ -246,7 +247,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Architekturstudium, Plattformdesign und erweiterte <code>.ns</code>-Systemmodelle.</p>
 </ul>
-<h3 id="ai-os-cluster-ns-examples-ai-os-cluster-ns"><a href="../examples/ai_os_cluster.ns">`ai_os_cluster.ns`</a></h3>
+<h3 id="ai-os-cluster-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-ai-os-cluster-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/ai_os_cluster.ns">`ai_os_cluster.ns`</a></h3>
 <p>Dieses Beispiel modelliert ein KI-Betriebssystem als Mesh-orientierten Kontrollknoten.</p>
 <ul>
 <li>Zweck:</li>
@@ -258,13 +259,13 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Besonders interessant, wenn du:</li>
 <p>Scheduler, Mesh-Betrieb und Agent-orchestrierte Betriebslogik kombinieren willst.</p>
 </ul>
-<h3 id="blob-runtime-ns-examples-blob-runtime-ns"><a href="../examples/blob_runtime.ns">`blob_runtime.ns`</a></h3>
+<h3 id="blob-runtime-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-blob-runtime-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime.ns">`blob_runtime.ns`</a></h3>
 <p>Das kleinste und direkteste Beispiel fuer NSBlob-Artefakte.</p>
 <ul>
 <li>Zweck:</li>
 <p>Demonstriert <code>blob.verify</code> und <code>blob.unpack</code>.</p>
 <li>Abhaengige Datei:</li>
-<p><a href="../examples/blob_runtime_seed.nsblob.json">`blob_runtime_seed.nsblob.json`</a></p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime_seed.nsblob.json">`blob_runtime_seed.nsblob.json`</a></p>
 <li>Typischer Start:</li>
 </ul>
 <pre><code class="language-powershell">  ns.run .\examples\blob_runtime.ns</code></pre>
@@ -274,7 +275,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Einsteiger in Seed-, Bundle- und Blob-Workflows.</p>
 </ul>
-<h3 id="blob-runtime-seed-nsblob-json-examples-blob-runtime-seed-nsblob-json"><a href="../examples/blob_runtime_seed.nsblob.json">`blob_runtime_seed.nsblob.json`</a></h3>
+<h3 id="blob-runtime-seed-nsblob-json-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-blob-runtime-seed-nsblob-json"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime_seed.nsblob.json">`blob_runtime_seed.nsblob.json`</a></h3>
 <p>Das ist kein <code>.ns</code>-Programm, sondern das zugehoerige Beispiel-Artefakt fuer <code>blob_runtime.ns</code>.</p>
 <ul>
 <li>Zweck:</li>
@@ -282,7 +283,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Nutzung:</li>
 <p>Nicht direkt mit <code>ns.run</code> starten, sondern ueber <code>blob_runtime.ns</code> oder andere Blob-Befehle verwenden.</p>
 </ul>
-<h3 id="composition-patterns-agents-ns-examples-composition-patterns-agents-ns"><a href="../examples/composition_patterns_agents.ns">`composition_patterns_agents.ns`</a></h3>
+<h3 id="composition-patterns-agents-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-composition-patterns-agents-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/composition_patterns_agents.ns">`composition_patterns_agents.ns`</a></h3>
 <p>Ein grosses Standalone-Agentenbundle fuer UI- und Composition-Patterns.</p>
 <ul>
 <li>Zweck:</li>
@@ -300,7 +301,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Standalone Skill Agents, Regelkataloge und lokale Expertensysteme.</p>
 </ul>
-<h3 id="consensus-fabric-cluster-ns-examples-consensus-fabric-cluster-ns"><a href="../examples/consensus_fabric_cluster.ns">`consensus_fabric_cluster.ns`</a></h3>
+<h3 id="consensus-fabric-cluster-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-consensus-fabric-cluster-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/consensus_fabric_cluster.ns">`consensus_fabric_cluster.ns`</a></h3>
 <p>Dieses Beispiel zeigt einen clusterfaehigen Plattformkern mit Konsens, Zertifikatsautoritaeten, Trust Policies, Package und Service.</p>
 <ul>
 <li>Zweck:</li>
@@ -312,7 +313,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Cluster- und Control-Plane-Konzepte.</p>
 </ul>
-<h3 id="control-plane-runtime-ns-examples-control-plane-runtime-ns"><a href="../examples/control_plane_runtime.ns">`control_plane_runtime.ns`</a></h3>
+<h3 id="control-plane-runtime-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-control-plane-runtime-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/control_plane_runtime.ns">`control_plane_runtime.ns`</a></h3>
 <p>Ein kompaktes Beispiel fuer Schedules, Events und Control-Plane-State.</p>
 <ul>
 <li>Zweck:</li>
@@ -325,7 +326,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 </ul>
 <pre><code class="language-powershell">  ns.graph .\examples\control_plane_runtime.ns
   ns.run .\examples\control_plane_runtime.ns</code></pre>
-<h3 id="decision-lifecycle-template-ns-examples-decision-lifecycle-template-ns"><a href="../examples/decision_lifecycle_template.ns">`decision_lifecycle_template.ns`</a></h3>
+<h3 id="decision-lifecycle-template-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-decision-lifecycle-template-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/decision_lifecycle_template.ns">`decision_lifecycle_template.ns`</a></h3>
 <p>Das ist die generische Vorlage fuer einen mehrstufigen Entscheidungs-Lifecycle.</p>
 <ul>
 <li>Zweck:</li>
@@ -339,7 +340,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Besonders wertvoll:</li>
 <p>Als Blaupause fuer eigene <code>.ns</code>-Programme mit mehreren Agenten.</p>
 </ul>
-<h3 id="distributed-pipeline-ns-examples-distributed-pipeline-ns"><a href="../examples/distributed_pipeline.ns">`distributed_pipeline.ns`</a></h3>
+<h3 id="distributed-pipeline-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-distributed-pipeline-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/distributed_pipeline.ns">`distributed_pipeline.ns`</a></h3>
 <p>Ein Mesh-orientiertes Beispiel fuer Incident-Triage ueber eine Pipeline.</p>
 <ul>
 <li>Zweck:</li>
@@ -351,7 +352,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Edge-, Mesh- und Operations-Szenarien.</p>
 </ul>
-<h3 id="federated-swarm-memory-ns-examples-federated-swarm-memory-ns"><a href="../examples/federated_swarm_memory.ns">`federated_swarm_memory.ns`</a></h3>
+<h3 id="federated-swarm-memory-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-federated-swarm-memory-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/federated_swarm_memory.ns">`federated_swarm_memory.ns`</a></h3>
 <p>Ein kleines, klares Beispiel fuer Swarm-Memory und Zusammenfassung lokaler Findings.</p>
 <ul>
 <li>Zweck:</li>
@@ -361,7 +362,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Memory-Konzepte, Federated-Learning-Denke und leichte Agentendemos.</p>
 </ul>
-<h3 id="file-extension-scan-ns-examples-file-extension-scan-ns"><a href="../examples/file_extension_scan.ns">`file_extension_scan.ns`</a></h3>
+<h3 id="file-extension-scan-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-file-extension-scan-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan.ns">`file_extension_scan.ns`</a></h3>
 <p>Ein direkt lokal nutzbares Beispiel fuer Dateisystemanalyse.</p>
 <ul>
 <li>Zweck:</li>
@@ -377,7 +378,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Einsteiger, Verzeichnisdatasets und <code>py.exec</code> in Flows.</p>
 </ul>
-<h3 id="file-extension-scan-advanced-ns-examples-file-extension-scan-advanced-ns"><a href="../examples/file_extension_scan_advanced.ns">`file_extension_scan_advanced.ns`</a></h3>
+<h3 id="file-extension-scan-advanced-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-file-extension-scan-advanced-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan_advanced.ns">`file_extension_scan_advanced.ns`</a></h3>
 <p>Die ausfuehrlichere Variante des Dateiscan-Beispiels.</p>
 <ul>
 <li>Zweck:</li>
@@ -394,7 +395,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Lokale Reports, Dateianalyse und HTML-Ausgabe aus einem Flow.</p>
 </ul>
-<h3 id="items-csv-examples-items-csv"><a href="../examples/items.csv">`items.csv`</a></h3>
+<h3 id="items-csv-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-items-csv"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/items.csv">`items.csv`</a></h3>
 <p>Kleine CSV fuer CLI-, Daten- und AI-Pipeline-Beispiele.</p>
 <ul>
 <li>Zweck:</li>
@@ -406,7 +407,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Einfache Datenpipelines und Doku-Beispiele.</p>
 </ul>
-<h3 id="items-large-csv-examples-items-large-csv"><a href="../examples/items_large.csv">`items_large.csv`</a></h3>
+<h3 id="items-large-csv-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-items-large-csv"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/items_large.csv">`items_large.csv`</a></h3>
 <p>Groessere CSV-Variante fuer dieselben Datenpipeline-Muster.</p>
 <ul>
 <li>Zweck:</li>
@@ -414,7 +415,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p><code>data load</code>, <code>parallel</code>, Memory- und AI-Workflows mit mehr Zeilenvolumen.</p>
 </ul>
-<h3 id="market-radar-ns-examples-market-radar-ns"><a href="../examples/market_radar.ns">`market_radar.ns`</a></h3>
+<h3 id="market-radar-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-market-radar-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/market_radar.ns">`market_radar.ns`</a></h3>
 <p>Ein kompaktes Radar-Beispiel mit RSS-Dataset, Embeddings und Zusammenfassung.</p>
 <ul>
 <li>Zweck:</li>
@@ -422,11 +423,11 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Bestandteile:</li>
 <p><code>research_memory</code>, Agent <code>researcher</code>, RSS-Dataset <code>tech_rss</code>, Event <code>new_information</code>.</p>
 <li>Vorausgesetzt:</li>
-<p>Das Beispiel nutzt <a href="../sample_news.json">`sample_news.json`</a> aus dem Repo.</p>
+<p>Das Beispiel nutzt <code>sample_news.json</code> aus dem Ordner mit <code>START.cmd</code>.</p>
 <li>Geeignet fuer:</li>
 <p>Monitoring, News-Radar und erste Atheria-/Embedding-Workflows.</p>
 </ul>
-<h3 id="mycelia-coevolution-lab-ns-examples-mycelia-coevolution-lab-ns"><a href="../examples/mycelia_coevolution_lab.ns">`mycelia_coevolution_lab.ns`</a></h3>
+<h3 id="mycelia-coevolution-lab-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-mycelia-coevolution-lab-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/mycelia_coevolution_lab.ns">`mycelia_coevolution_lab.ns`</a></h3>
 <p>Ein minimales Experiment fuer ko-evolutionaere Signalverdichtung.</p>
 <ul>
 <li>Zweck:</li>
@@ -436,7 +437,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Leichte Experimente rund um Mycelia-/Coevolution-Denke.</p>
 </ul>
-<h3 id="nova-project-monitor-ns-examples-nova-project-monitor-ns"><a href="../examples/nova_project_monitor.ns">`nova_project_monitor.ns`</a></h3>
+<h3 id="nova-project-monitor-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-project-monitor-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_project_monitor.ns">`nova_project_monitor.ns`</a></h3>
 <p>Ein ausfuehrbares Monitor-Skript fuer ein beliebiges Projektverzeichnis.</p>
 <ul>
 <li>Zweck:</li>
@@ -446,11 +447,11 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Kommentarblock im Kopf:</li>
 <p>Dokumentiert alle relevanten Umgebungsvariablen wie Intervall, Debounce, Watch-Mode, AI-Modus und Automation.</p>
 <li>Helper:</li>
-<p><a href="../examples/nova_project_monitor_helper.py">`nova_project_monitor_helper.py`</a> wird beim Lauf in <code>.nova_project_monitor/</code> geschrieben und dann ausgefuehrt.</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_project_monitor_helper.py">`nova_project_monitor_helper.py`</a> wird beim Lauf in <code>.nova_project_monitor/</code> geschrieben und dann ausgefuehrt.</p>
 <li>Typischer Einsatz:</li>
 <p>In das Wurzelverzeichnis eines Projekts kopieren und dort <code>ns.run nova_project_monitor.ns</code> starten.</p>
 </ul>
-<h3 id="nova-project-monitor-helper-py-examples-nova-project-monitor-helper-py"><a href="../examples/nova_project_monitor_helper.py">`nova_project_monitor_helper.py`</a></h3>
+<h3 id="nova-project-monitor-helper-py-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-project-monitor-helper-py"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_project_monitor_helper.py">`nova_project_monitor_helper.py`</a></h3>
 <p>Helper-Datei fuer den Projektmonitor.</p>
 <ul>
 <li>Zweck:</li>
@@ -458,7 +459,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Nutzung:</li>
 <p>Nicht als eigenstaendiges Hauptbeispiel, sondern als Begleitdatei von <code>nova_project_monitor.ns</code>.</p>
 </ul>
-<h3 id="nova-system-guard-ns-examples-nova-system-guard-ns"><a href="../examples/nova_system_guard.ns">`nova_system_guard.ns`</a></h3>
+<h3 id="nova-system-guard-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-system-guard-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_system_guard.ns">`nova_system_guard.ns`</a></h3>
 <p>Ein Windows-zentriertes Persistenz- und Integritaetsmonitoring.</p>
 <ul>
 <li>Zweck:</li>
@@ -468,11 +469,11 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Kopfkommentar:</li>
 <p>Beschreibt Intervalle, Debounce, Include-Defaults, Projektpfade und Watch-Verhalten.</p>
 <li>Helper:</li>
-<p><a href="../examples/nova_system_guard_helper.py">`nova_system_guard_helper.py`</a></p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_system_guard_helper.py">`nova_system_guard_helper.py`</a></p>
 <li>Geeignet fuer:</li>
 <p>Windows-Watch-, Guard- und Persistenzszenarien.</p>
 </ul>
-<h3 id="nova-system-guard-helper-py-examples-nova-system-guard-helper-py"><a href="../examples/nova_system_guard_helper.py">`nova_system_guard_helper.py`</a></h3>
+<h3 id="nova-system-guard-helper-py-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-system-guard-helper-py"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_system_guard_helper.py">`nova_system_guard_helper.py`</a></h3>
 <p>Begleitdatei fuer <code>nova_system_guard.ns</code>.</p>
 <ul>
 <li>Zweck:</li>
@@ -480,7 +481,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Nutzung:</li>
 <p>Nicht direkt mit <code>ns.run</code>, sondern indirekt ueber das Hauptskript.</p>
 </ul>
-<h3 id="react-best-practices-agents-ns-examples-react-best-practices-agents-ns"><a href="../examples/react_best_practices_agents.ns">`react_best_practices_agents.ns`</a></h3>
+<h3 id="react-best-practices-agents-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-react-best-practices-agents-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/react_best_practices_agents.ns">`react_best_practices_agents.ns`</a></h3>
 <p>Ein grosses Expertensystem fuer React-Best-Practices.</p>
 <ul>
 <li>Zweck:</li>
@@ -496,7 +497,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Code-Review, Code-Transformation und regelbasierten Agenteneinsatz.</p>
 </ul>
-<h3 id="react-native-skills-agents-ns-examples-react-native-skills-agents-ns"><a href="../examples/react_native_skills_agents.ns">`react_native_skills_agents.ns`</a></h3>
+<h3 id="react-native-skills-agents-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-react-native-skills-agents-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/react_native_skills_agents.ns">`react_native_skills_agents.ns`</a></h3>
 <p>Das React-Native-Gegenstueck zum React-Best-Practices-Bundle.</p>
 <ul>
 <li>Zweck:</li>
@@ -506,7 +507,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Typische Nutzung:</li>
 <p>Laden, <code>agent list</code>, danach passendes Spezialagenten-Target aufrufen.</p>
 </ul>
-<h3 id="replicated-control-plane-ns-examples-replicated-control-plane-ns"><a href="../examples/replicated_control_plane.ns">`replicated_control_plane.ns`</a></h3>
+<h3 id="replicated-control-plane-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-replicated-control-plane-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/replicated_control_plane.ns">`replicated_control_plane.ns`</a></h3>
 <p>Ein Beispiel fuer Replikation und sichere Cluster-Synchronisation.</p>
 <ul>
 <li>Zweck:</li>
@@ -516,7 +517,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Replikationsmodelle, Multi-Node-Tests und sichere Event-Verteilung.</p>
 </ul>
-<h3 id="secure-multi-tenant-ns-examples-secure-multi-tenant-ns"><a href="../examples/secure_multi_tenant.ns">`secure_multi_tenant.ns`</a></h3>
+<h3 id="secure-multi-tenant-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-secure-multi-tenant-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/secure_multi_tenant.ns">`secure_multi_tenant.ns`</a></h3>
 <p>Ein kompaktes Sicherheitsbeispiel fuer Auth, Rollen, TLS und Tenant-Isolation.</p>
 <ul>
 <li>Zweck:</li>
@@ -528,7 +529,7 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <li>Geeignet fuer:</li>
 <p>Sicherheits- und Governance-Muster in <code>.ns</code>.</p>
 </ul>
-<h3 id="service-package-platform-ns-examples-service-package-platform-ns"><a href="../examples/service_package_platform.ns">`service_package_platform.ns`</a></h3>
+<h3 id="service-package-platform-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-service-package-platform-ns"><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/service_package_platform.ns">`service_package_platform.ns`</a></h3>
 <p>Ein Beispiel fuer Package- und Service-Betrieb auf einer Plattformebene.</p>
 <ul>
 <li>Zweck:</li>
@@ -539,85 +540,85 @@ agent run StrategyAgent &quot;Enterprise-Nachfrage steigt stark.&quot;</code></p
 <p>Service-Rollout, Package-Lifecycle und Plattformmodelle.</p>
 </ul>
 <h2 id="beispiel-suite-examples-ceo-ns">Beispiel-Suite <code>examples/CEO_ns</code></h2>
-<p>Der Ordner <a href="../examples/CEO_ns/">`examples/CEO_ns/`</a> ist ein komplettes Executive-/CEO-Beispielsystem. Die tiefere Erklaerung steht zusaetzlich in <a href="CEOAgentExamples.html">`CEOAgentExamples.md`</a>. Hier findest du die operative Einordnung aller Dateien.</p>
+<p>Der Ordner <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r2/examples/CEO_ns/">`examples/CEO_ns/`</a> ist ein komplettes Executive-/CEO-Beispielsystem. Die tiefere Erklaerung steht zusaetzlich in <a href="CEOAgentExamples.html">`CEOAgentExamples.md`</a>. Hier findest du die operative Einordnung aller Dateien.</p>
 <h3 id="agenten-und-rollen">Agenten und Rollen</h3>
 <ul>
-<li><a href="../examples/CEO_ns/CEO_Core.ns">`CEO_Core.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/CEO_Core.ns">`CEO_Core.ns`</a></li>
 <p>Router-Agent fuer die gesamte CEO-Suite. Er sagt dir, welche Rolle oder Laufzeitdatei als naechstes passt.</p>
-<li><a href="../examples/CEO_ns/StrategyAgent.ns">`StrategyAgent.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/StrategyAgent.ns">`StrategyAgent.ns`</a></li>
 <p>Erzeugt einen Vorschlag, Score und Kapitalbedarf aus Markt- und Betriebssignalen.</p>
-<li><a href="../examples/CEO_ns/RiskAgent.ns">`RiskAgent.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/RiskAgent.ns">`RiskAgent.ns`</a></li>
 <p>Bewertet Risiken, Warnsignale und eine direkte Empfehlung fuer den Vorstand.</p>
-<li><a href="../examples/CEO_ns/CapitalAgent.ns">`CapitalAgent.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/CapitalAgent.ns">`CapitalAgent.ns`</a></li>
 <p>Prueft Kapitalbedarf, Liquiditaetswirkung und Freigabefaehigkeit.</p>
-<li><a href="../examples/CEO_ns/OperationsAgent.ns">`OperationsAgent.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/OperationsAgent.ns">`OperationsAgent.ns`</a></li>
 <p>Bewertet operative Umsetzbarkeit, Bottlenecks und Kapazitaetsmassnahmen.</p>
-<li><a href="../examples/CEO_ns/ConsensusLayer.ns">`ConsensusLayer.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/ConsensusLayer.ns">`ConsensusLayer.ns`</a></li>
 <p>Vereint Strategie-, Risiko- und Kapitalperspektive in eine finale Entscheidung.</p>
-<li><a href="../examples/CEO_ns/NarrativeAgent.ns">`NarrativeAgent.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/NarrativeAgent.ns">`NarrativeAgent.ns`</a></li>
 <p>Formt Entscheidungen in ein boardtaugliches Narrativ um.</p>
-<li><a href="../examples/CEO_ns/ExecutionDispatcher.ns">`ExecutionDispatcher.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/ExecutionDispatcher.ns">`ExecutionDispatcher.ns`</a></li>
 <p>Uebersetzt Entscheidungen in operative Dispatch-Schritte und Verantwortlichkeiten.</p>
 </ul>
 <h3 id="lifecycle-und-runtime">Lifecycle und Runtime</h3>
 <ul>
-<li><a href="../examples/CEO_ns/CEO_Lifecycle.ns">`CEO_Lifecycle.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/CEO_Lifecycle.ns">`CEO_Lifecycle.ns`</a></li>
 <p>Das Herzstueck der Suite. Laedt Telemetrie, Markt- und Event-Signale, harmonisiert sie, bewertet sie ueber mehrere Rollen und schreibt Artefakte unter <code>.nova_ceo/</code>.</p>
-<li><a href="../examples/CEO_ns/ceo_runtime_helper.py">`ceo_runtime_helper.py`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/ceo_runtime_helper.py">`ceo_runtime_helper.py`</a></li>
 <p>Python-Helfer fuer Signalnormalisierung, Zustandslogik, Scoring, Ausfuehrung, Persistenz und Berichtserstellung.</p>
-<li><a href="../examples/CEO_ns/ceo_continuous_runtime.py">`ceo_continuous_runtime.py`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/ceo_continuous_runtime.py">`ceo_continuous_runtime.py`</a></li>
 <p>Ein Python-Runner fuer kontinuierliche <code>ceo.tick</code>-Zyklen. Gut fuer periodischen Betrieb ausserhalb eines einzelnen <code>ns.run</code>-Aufrufs.</p>
 </ul>
 <h3 id="datensaetze">Datensaetze</h3>
 <ul>
-<li><a href="../examples/CEO_ns/internal_telemetry.json">`internal_telemetry.json`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/internal_telemetry.json">`internal_telemetry.json`</a></li>
 <p>Interne Betriebs- und Kapazitaetssignale.</p>
-<li><a href="../examples/CEO_ns/external_market_signals.json">`external_market_signals.json`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/external_market_signals.json">`external_market_signals.json`</a></li>
 <p>Externe Markt- und Nachfragesignale.</p>
-<li><a href="../examples/CEO_ns/event_signals.json">`event_signals.json`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/event_signals.json">`event_signals.json`</a></li>
 <p>Ereignisbasierte Trigger und Zusatzsignale.</p>
-<li><a href="../examples/CEO_ns/policy_overrides.json">`policy_overrides.json`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/policy_overrides.json">`policy_overrides.json`</a></li>
 <p>Governance- und Policy-Anpassungen fuer den Lauf.</p>
 </ul>
 <h3 id="typische-nutzung-der-ceo-suite">Typische Nutzung der CEO-Suite</h3>
 <h4 id="einzelne-rolle-laden">Einzelne Rolle laden</h4>
-<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+<pre><code class="language-text">ai use lmstudio &lt;modellname&gt;
 ns.run .\examples\CEO_ns\RiskAgent.ns
 agent run RiskAgent &quot;Ein Partner fordert Kapital, waehrend die Kapazitaet knapp wird.&quot;</code></pre>
 <h4 id="vollen-lifecycle-starten">Vollen Lifecycle starten</h4>
-<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+<pre><code class="language-text">ai use lmstudio &lt;modellname&gt;
 ns.run .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
 <p>Danach entstehen Berichte unter <code>examples\CEO_ns\.nova_ceo\</code>.</p>
 <h2 id="beispiel-suite-examples-code-improvement-ns">Beispiel-Suite <code>examples/code_improvement_ns</code></h2>
-<p>Der Ordner <a href="../examples/code_improvement_ns/">`examples/code_improvement_ns/`</a> zeigt, wie Nova-shell Quellcode prueft, verbessert, Kandidaten bewertet und die beste neue Variante in eine neue Datei oder ein neues Projektverzeichnis schreibt.</p>
+<p>Der Ordner <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r2/examples/code_improvement_ns/">`examples/code_improvement_ns/`</a> zeigt, wie Nova-shell Quellcode prueft, verbessert, Kandidaten bewertet und die beste neue Variante in eine neue Datei oder ein neues Projektverzeichnis schreibt.</p>
 <h3 id="kern-dateien">Kern-Dateien</h3>
 <ul>
-<li><a href="../examples/code_improvement_ns/Code_Improve_Lifecycle.ns">`Code_Improve_Lifecycle.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/Code_Improve_Lifecycle.ns">`Code_Improve_Lifecycle.ns`</a></li>
 <p>Mehrstufiger Lifecycle mit <code>CodeReviewAgent</code>, <code>RefactorAgent</code>, <code>ReliabilityAgent</code>, <code>SimplifyAgent</code> und <code>SelectorAgent</code>.</p>
-<li><a href="../examples/code_improvement_ns/code_improve_runtime_helper.py">`code_improve_runtime_helper.py`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/code_improve_runtime_helper.py">`code_improve_runtime_helper.py`</a></li>
 <p>Python-Helper fuer Request-Laden, Prompt-Bau, Kandidatenparsing, Reparatur, Auswahl und Persistenz.</p>
-<li><a href="../examples/code_improvement_ns/README.html">`README.md`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/README.md">`README.md`</a></li>
 <p>Kurzbeschreibung fuer den Einsatz der Suite.</p>
 </ul>
 <h3 id="request-und-beispieldateien">Request- und Beispieldateien</h3>
 <ul>
-<li><a href="../examples/code_improvement_ns/code_improvement_request.json">`code_improvement_request.json`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/code_improvement_request.json">`code_improvement_request.json`</a></li>
 <p>Standard-Request fuer den Einzeldateimodus.</p>
-<li><a href="../examples/code_improvement_ns/code_improvement_project_request.json">`code_improvement_project_request.json`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/code_improvement_project_request.json">`code_improvement_project_request.json`</a></li>
 <p>Request fuer den Projektmodus.</p>
-<li><a href="../examples/code_improvement_ns/sample_target.py">`sample_target.py`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/sample_target.py">`sample_target.py`</a></li>
 <p>Kleine Zieldatei fuer den Einzeldatei-Durchlauf.</p>
 </ul>
 <h3 id="demo-projekt-fuer-projektmodus">Demo-Projekt fuer Projektmodus</h3>
 <ul>
-<li><a href="../examples/code_improvement_ns/demo_project/clean_numbers.py">`demo_project/clean_numbers.py`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/demo_project/clean_numbers.py">`demo_project/clean_numbers.py`</a></li>
 <p>Beispielmodul, das sich gut fuer Refactoring und Robustheitsverbesserungen eignet.</p>
-<li><a href="../examples/code_improvement_ns/demo_project/reporting.py">`demo_project/reporting.py`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/demo_project/reporting.py">`demo_project/reporting.py`</a></li>
 <p>Zweites Beispielmodul fuer einen Multi-Datei-Lauf.</p>
 </ul>
 <h3 id="typische-nutzung">Typische Nutzung</h3>
 <h4 id="einzeldatei-verbessern">Einzeldatei verbessern</h4>
-<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+<pre><code class="language-text">ai use lmstudio &lt;modellname&gt;
 ns.run .\examples\code_improvement_ns\Code_Improve_Lifecycle.ns</code></pre>
 <p>Der Lifecycle liest den Request, verbessert den Code und schreibt die beste Variante in das konfigurierte <code>output_path</code>.</p>
 <h4 id="projektmodus-aktivieren">Projektmodus aktivieren</h4>
@@ -631,24 +632,24 @@ ns.run .\examples\code_improvement_ns\Code_Improve_Lifecycle.ns</code></pre>
 <h2 id="welche-beispiele-sofort-lokal-sichtbar-etwas-tun">Welche Beispiele sofort lokal sichtbar etwas tun</h2>
 <p>Wenn du moeglichst schnell ein greifbares Ergebnis sehen willst, beginne mit diesen Dateien:</p>
 <ol>
-<li><a href="../examples/file_extension_scan.ns">`file_extension_scan.ns`</a></li>
-<li><a href="../examples/file_extension_scan_advanced.ns">`file_extension_scan_advanced.ns`</a></li>
-<li><a href="../examples/blob_runtime.ns">`blob_runtime.ns`</a></li>
-<li><a href="../examples/decision_lifecycle_template.ns">`decision_lifecycle_template.ns`</a></li>
-<li><a href="../examples/CEO_ns/CEO_Lifecycle.ns">`CEO_ns/CEO_Lifecycle.ns`</a></li>
-<li><a href="../examples/code_improvement_ns/Code_Improve_Lifecycle.ns">`code_improvement_ns/Code_Improve_Lifecycle.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan.ns">`file_extension_scan.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan_advanced.ns">`file_extension_scan_advanced.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime.ns">`blob_runtime.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/decision_lifecycle_template.ns">`decision_lifecycle_template.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/CEO_Lifecycle.ns">`CEO_ns/CEO_Lifecycle.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/Code_Improve_Lifecycle.ns">`code_improvement_ns/Code_Improve_Lifecycle.ns`</a></li>
 </ol>
 <h2 id="welche-beispiele-zuerst-mit-ns-graph-sinnvoll-sind">Welche Beispiele zuerst mit <code>ns.graph</code> sinnvoll sind</h2>
 <p>Diese Dateien sind besonders lehrreich, wenn du zuerst ihre Struktur statt den Lauf betrachtest:</p>
 <ul>
-<li><a href="../examples/advanced_agent_fabric.ns">`advanced_agent_fabric.ns`</a></li>
-<li><a href="../examples/ai_os_cluster.ns">`ai_os_cluster.ns`</a></li>
-<li><a href="../examples/consensus_fabric_cluster.ns">`consensus_fabric_cluster.ns`</a></li>
-<li><a href="../examples/control_plane_runtime.ns">`control_plane_runtime.ns`</a></li>
-<li><a href="../examples/distributed_pipeline.ns">`distributed_pipeline.ns`</a></li>
-<li><a href="../examples/replicated_control_plane.ns">`replicated_control_plane.ns`</a></li>
-<li><a href="../examples/secure_multi_tenant.ns">`secure_multi_tenant.ns`</a></li>
-<li><a href="../examples/service_package_platform.ns">`service_package_platform.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/advanced_agent_fabric.ns">`advanced_agent_fabric.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/ai_os_cluster.ns">`ai_os_cluster.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/consensus_fabric_cluster.ns">`consensus_fabric_cluster.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/control_plane_runtime.ns">`control_plane_runtime.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/distributed_pipeline.ns">`distributed_pipeline.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/replicated_control_plane.ns">`replicated_control_plane.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/secure_multi_tenant.ns">`secure_multi_tenant.ns`</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/service_package_platform.ns">`service_package_platform.ns`</a></li>
 </ul>
 <h2 id="empfohlene-lernreihenfolge">Empfohlene Lernreihenfolge</h2>
 <p>Wenn du den Ordner systematisch verstehen willst, ist diese Reihenfolge sinnvoll:</p>
@@ -701,31 +702,31 @@ ns.run .\examples\code_improvement_ns\Code_Improve_Lifecycle.ns</code></pre>
 <li class="wiki-toc-link level-3"><a href="#flow-ausfuehren">Flow ausfuehren</a></li>
 <li class="wiki-toc-link level-3"><a href="#agentenbundle-laden-und-dann-gezielt-aufrufen">Agentenbundle laden und dann gezielt aufrufen</a></li>
 <li class="wiki-toc-link"><a href="#top-level-beispiele-in-examples">Top-Level-Beispiele in `examples/`</a></li>
-<li class="wiki-toc-link level-3"><a href="#advanced-agent-fabric-ns-examples-advanced-agent-fabric-ns">[`advanced_agent_fabric.ns`](../examples/advanced_agent_fabric.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#ai-os-cluster-ns-examples-ai-os-cluster-ns">[`ai_os_cluster.ns`](../examples/ai_os_cluster.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#blob-runtime-ns-examples-blob-runtime-ns">[`blob_runtime.ns`](../examples/blob_runtime.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#blob-runtime-seed-nsblob-json-examples-blob-runtime-seed-nsblob-json">[`blob_runtime_seed.nsblob.json`](../examples/blob_runtime_seed.nsblob.json)</a></li>
-<li class="wiki-toc-link level-3"><a href="#composition-patterns-agents-ns-examples-composition-patterns-agents-ns">[`composition_patterns_agents.ns`](../examples/composition_patterns_agents.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#consensus-fabric-cluster-ns-examples-consensus-fabric-cluster-ns">[`consensus_fabric_cluster.ns`](../examples/consensus_fabric_cluster.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#control-plane-runtime-ns-examples-control-plane-runtime-ns">[`control_plane_runtime.ns`](../examples/control_plane_runtime.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#decision-lifecycle-template-ns-examples-decision-lifecycle-template-ns">[`decision_lifecycle_template.ns`](../examples/decision_lifecycle_template.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#distributed-pipeline-ns-examples-distributed-pipeline-ns">[`distributed_pipeline.ns`](../examples/distributed_pipeline.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#federated-swarm-memory-ns-examples-federated-swarm-memory-ns">[`federated_swarm_memory.ns`](../examples/federated_swarm_memory.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#file-extension-scan-ns-examples-file-extension-scan-ns">[`file_extension_scan.ns`](../examples/file_extension_scan.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#file-extension-scan-advanced-ns-examples-file-extension-scan-advanced-ns">[`file_extension_scan_advanced.ns`](../examples/file_extension_scan_advanced.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#items-csv-examples-items-csv">[`items.csv`](../examples/items.csv)</a></li>
-<li class="wiki-toc-link level-3"><a href="#items-large-csv-examples-items-large-csv">[`items_large.csv`](../examples/items_large.csv)</a></li>
-<li class="wiki-toc-link level-3"><a href="#market-radar-ns-examples-market-radar-ns">[`market_radar.ns`](../examples/market_radar.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#mycelia-coevolution-lab-ns-examples-mycelia-coevolution-lab-ns">[`mycelia_coevolution_lab.ns`](../examples/mycelia_coevolution_lab.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#nova-project-monitor-ns-examples-nova-project-monitor-ns">[`nova_project_monitor.ns`](../examples/nova_project_monitor.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#nova-project-monitor-helper-py-examples-nova-project-monitor-helper-py">[`nova_project_monitor_helper.py`](../examples/nova_project_monitor_helper.py)</a></li>
-<li class="wiki-toc-link level-3"><a href="#nova-system-guard-ns-examples-nova-system-guard-ns">[`nova_system_guard.ns`](../examples/nova_system_guard.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#nova-system-guard-helper-py-examples-nova-system-guard-helper-py">[`nova_system_guard_helper.py`](../examples/nova_system_guard_helper.py)</a></li>
-<li class="wiki-toc-link level-3"><a href="#react-best-practices-agents-ns-examples-react-best-practices-agents-ns">[`react_best_practices_agents.ns`](../examples/react_best_practices_agents.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#react-native-skills-agents-ns-examples-react-native-skills-agents-ns">[`react_native_skills_agents.ns`](../examples/react_native_skills_agents.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#replicated-control-plane-ns-examples-replicated-control-plane-ns">[`replicated_control_plane.ns`](../examples/replicated_control_plane.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#secure-multi-tenant-ns-examples-secure-multi-tenant-ns">[`secure_multi_tenant.ns`](../examples/secure_multi_tenant.ns)</a></li>
-<li class="wiki-toc-link level-3"><a href="#service-package-platform-ns-examples-service-package-platform-ns">[`service_package_platform.ns`](../examples/service_package_platform.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#advanced-agent-fabric-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-advanced-agent-fabric-ns">[`advanced_agent_fabric.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/advanced_agent_fabric.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#ai-os-cluster-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-ai-os-cluster-ns">[`ai_os_cluster.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/ai_os_cluster.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#blob-runtime-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-blob-runtime-ns">[`blob_runtime.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#blob-runtime-seed-nsblob-json-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-blob-runtime-seed-nsblob-json">[`blob_runtime_seed.nsblob.json`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime_seed.nsblob.json)</a></li>
+<li class="wiki-toc-link level-3"><a href="#composition-patterns-agents-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-composition-patterns-agents-ns">[`composition_patterns_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/composition_patterns_agents.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#consensus-fabric-cluster-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-consensus-fabric-cluster-ns">[`consensus_fabric_cluster.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/consensus_fabric_cluster.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#control-plane-runtime-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-control-plane-runtime-ns">[`control_plane_runtime.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/control_plane_runtime.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#decision-lifecycle-template-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-decision-lifecycle-template-ns">[`decision_lifecycle_template.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/decision_lifecycle_template.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#distributed-pipeline-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-distributed-pipeline-ns">[`distributed_pipeline.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/distributed_pipeline.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#federated-swarm-memory-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-federated-swarm-memory-ns">[`federated_swarm_memory.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/federated_swarm_memory.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#file-extension-scan-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-file-extension-scan-ns">[`file_extension_scan.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#file-extension-scan-advanced-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-file-extension-scan-advanced-ns">[`file_extension_scan_advanced.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan_advanced.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#items-csv-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-items-csv">[`items.csv`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/items.csv)</a></li>
+<li class="wiki-toc-link level-3"><a href="#items-large-csv-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-items-large-csv">[`items_large.csv`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/items_large.csv)</a></li>
+<li class="wiki-toc-link level-3"><a href="#market-radar-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-market-radar-ns">[`market_radar.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/market_radar.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#mycelia-coevolution-lab-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-mycelia-coevolution-lab-ns">[`mycelia_coevolution_lab.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/mycelia_coevolution_lab.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#nova-project-monitor-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-project-monitor-ns">[`nova_project_monitor.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_project_monitor.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#nova-project-monitor-helper-py-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-project-monitor-helper-py">[`nova_project_monitor_helper.py`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_project_monitor_helper.py)</a></li>
+<li class="wiki-toc-link level-3"><a href="#nova-system-guard-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-system-guard-ns">[`nova_system_guard.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_system_guard.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#nova-system-guard-helper-py-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-nova-system-guard-helper-py">[`nova_system_guard_helper.py`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/nova_system_guard_helper.py)</a></li>
+<li class="wiki-toc-link level-3"><a href="#react-best-practices-agents-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-react-best-practices-agents-ns">[`react_best_practices_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/react_best_practices_agents.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#react-native-skills-agents-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-react-native-skills-agents-ns">[`react_native_skills_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/react_native_skills_agents.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#replicated-control-plane-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-replicated-control-plane-ns">[`replicated_control_plane.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/replicated_control_plane.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#secure-multi-tenant-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-secure-multi-tenant-ns">[`secure_multi_tenant.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/secure_multi_tenant.ns)</a></li>
+<li class="wiki-toc-link level-3"><a href="#service-package-platform-ns-https-github-com-kr-research-labs-nova-shell-portable-blob-v0-8-32-r2-examples-service-package-platform-ns">[`service_package_platform.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/service_package_platform.ns)</a></li>
 <li class="wiki-toc-link"><a href="#beispiel-suite-examples-ceo-ns">Beispiel-Suite `examples/CEO_ns`</a></li>
 <li class="wiki-toc-link level-3"><a href="#agenten-und-rollen">Agenten und Rollen</a></li>
 <li class="wiki-toc-link level-3"><a href="#lifecycle-und-runtime">Lifecycle und Runtime</a></li>

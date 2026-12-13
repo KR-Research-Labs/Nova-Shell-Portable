@@ -1,5 +1,9 @@
 # Dokumentation
 
+[Windows-ZIP herunterladen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
+
+Entpacke die Windows-ZIP und öffne `START.cmd` per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie `doctor`, `py`, `atheria` und `ns.graph` gibst du in Nova Shell ein. PowerShell-Beispiele mit `.\START.cmd` starten im entpackten Ordner.
+
 ## Zweck
 Diese Seite ist die wiki-native Fassung der zentralen Nova-shell-Gesamtdokumentation.
 Sie dient als Einstiegspunkt fuer Leser, die nicht zuerst einzelne Spezialseiten oeffnen wollen, sondern einen geordneten Gesamtueberblick ueber:

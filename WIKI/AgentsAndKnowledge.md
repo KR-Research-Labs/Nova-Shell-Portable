@@ -22,7 +22,7 @@ Diese Seite ordnet die AI- und Wissensschicht von Nova-shell als zusammenhaengen
 
 ### Memory und Atheria zusammen pruefen
 
-```powershell
+```text
 atheria status
 atheria init
 memory namespace docs

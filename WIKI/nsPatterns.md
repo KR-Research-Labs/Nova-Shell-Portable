@@ -198,7 +198,7 @@ Direkt auszufuehren ist moeglich, aber als Arbeitsweise schwach.
 
 Besser:
 
-```powershell
+```text
 ns.graph datei.ns
 ns.run datei.ns
 ```

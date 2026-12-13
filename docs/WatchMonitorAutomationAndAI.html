@@ -171,6 +171,7 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="watchmonitor-automation-and-ai">WatchMonitor Automation and AI</h1>
+<p><code>.\MeinProjekt</code> steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Diese Seite dokumentiert die Automations- und Reviewpfade des Watch Monitors. Sie beschreibt, wann Build und Tests gestartet werden, wie AI-Review ausgewaehlt wird und welche Modi erzwingbar sind.</p>
 <h2 id="kernobjekte">Kernobjekte</h2>
@@ -299,7 +300,7 @@ $env:NOVA_PROJECT_MONITOR_DEBOUNCE = &quot;1.0&quot;
 ns.run nova_project_monitor.ns</code></pre>
 <h2 id="beispiele">Beispiele</h2>
 <h3 id="lokales-teamprojekt-mit-atheria-und-auto-build">Lokales Teamprojekt mit Atheria und Auto-Build</h3>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI
+<pre><code class="language-powershell">cd .\MeinProjekt
 $env:NOVA_PROJECT_MONITOR_AI_MODE = &quot;auto&quot;
 $env:NOVA_PROJECT_MONITOR_AUTOMATION = &quot;auto&quot;
 $env:NOVA_PROJECT_MONITOR_WATCH_MODE = &quot;auto&quot;

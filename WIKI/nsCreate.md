@@ -75,7 +75,7 @@ flow boot {
 
 ### Schritt 2: Graph ansehen
 
-```powershell
+```text
 ns.graph hello.ns
 ```
 
@@ -83,7 +83,7 @@ Wenn dieser Schritt funktioniert, ist die Grundstruktur der Datei bereits plausi
 
 ### Schritt 3: Programm ausfuehren
 
-```powershell
+```text
 ns.run hello.ns
 ```
 
@@ -341,26 +341,26 @@ Erstelle die Datei und beginne klein.
 
 ### 2. Dann Graph pruefen
 
-```powershell
+```text
 ns.graph datei.ns
 ```
 
 ### 3. Dann formatieren und linten
 
-```powershell
+```text
 ns.format datei.ns
 ns.lint datei.ns
 ```
 
 ### 4. Dann ausfuehren
 
-```powershell
+```text
 ns.run datei.ns
 ```
 
 ### 5. Dann testen
 
-```powershell
+```text
 ns.test datei.ns
 ```
 

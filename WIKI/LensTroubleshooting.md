@@ -1,5 +1,7 @@
 # Lens Troubleshooting
 
+Für R2 gelten die Lens-Pfade relativ zum entpackten Ordner mit `START.cmd`. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und `userdata` sichern.
+
 ## Zweck
 
 Diese Seite sammelt typische Stoerungsbilder rund um `Nova Lens` und zeigt, wie
@@ -22,7 +24,7 @@ Die Grundlagen stehen in:
 
 Wenn Lens merkwuerdig wirkt, zuerst:
 
-```powershell
+```text
 lens last
 lens list 10
 ```
@@ -30,23 +32,23 @@ lens list 10
 Danach den Zustand auf Platte pruefen:
 
 ```powershell
-Get-ChildItem .\.nova_lens
-Get-ChildItem .\.nova_lens\cas | Measure-Object
+Get-ChildItem .\userdata\.nova_lens
+Get-ChildItem .\userdata\.nova_lens\cas | Measure-Object
 ```
 
 Wenn du die Datenbank direkt pruefen willst:
 
 ```powershell
-python - <<'PY'
+@'
 import sqlite3
 from pathlib import Path
 
-db = Path(".nova_lens/lineage.db")
+db = Path("userdata/.nova_lens/lineage.db")
 conn = sqlite3.connect(db)
 print("snapshots", conn.execute("select count(*) from snapshots").fetchone()[0])
 print("forks", conn.execute("select count(*) from forks").fetchone()[0])
 conn.close()
-PY
+'@ | .\runtime\python.exe -
 ```
 
 ## Problem: `lens show` findet einen Snapshot, aber Output fehlt
@@ -66,13 +68,13 @@ manuell geloescht worden.
 
 1. `lens show <id>` ausfuehren
 2. `output_hash` und `data_hash` notieren
-3. pruefen, ob beide Dateien in `.nova_lens/cas/` existieren
+3. pruefen, ob beide Dateien in `userdata/.nova_lens/cas/` existieren
 
 Beispiel:
 
 ```powershell
-Get-ChildItem .\.nova_lens\cas\<output_hash>
-Get-ChildItem .\.nova_lens\cas\<data_hash>
+Get-ChildItem .\userdata\.nova_lens\cas\<output_hash>
+Get-ChildItem .\userdata\.nova_lens\cas\<data_hash>
 ```
 
 ### Bewertung
@@ -97,7 +99,7 @@ Wenn die Hash-Datei fehlt:
 
 ### Pruefung
 
-```powershell
+```text
 lens show <id>
 ```
 
@@ -112,7 +114,7 @@ Bei Lens ist ein leerer Output nicht automatisch ein Fehler.
 Einige Stages speichern nur wenig sichtbaren Text, aber trotzdem eine sinnvolle
 Datenvorschau.
 
-## Problem: `.nova_lens/cas` enthaelt viele kleine Dateien
+## Problem: `userdata/.nova_lens/cas` enthaelt viele kleine Dateien
 
 ### Symptom
 
@@ -148,11 +150,11 @@ Kleine CAS-Dateien bedeuten nicht:
 
 Sie sind meist legitime Snapshot-Payloads.
 
-## Problem: `.nova_lens` wird unerwartet gross
+## Problem: `userdata/.nova_lens` wird unerwartet gross
 
 ### Symptom
 
-`.nova_lens/` waechst deutlich an, besonders bei:
+`userdata/.nova_lens/` waechst deutlich an, besonders bei:
 
 - langen Watch-Monitor- oder Guard-Laeufen
 - grossen eingebetteten `.ns`-Stages
@@ -169,7 +171,7 @@ Sie sind meist legitime Snapshot-Payloads.
 1. erst messen:
 
 ```powershell
-Get-ChildItem .\.nova_lens\cas | Measure-Object -Property Length -Sum
+Get-ChildItem .\userdata\.nova_lens\cas | Measure-Object -Property Length -Sum
 ```
 
 2. dann pruefen, ob der Store wirklich gebraucht wird
@@ -179,11 +181,11 @@ Get-ChildItem .\.nova_lens\cas | Measure-Object -Property Length -Sum
 
 ### Sicherer kompletter Reset
 
-Wenn du die Lens-Historie dieses Arbeitsverzeichnisses wirklich komplett
+Wenn du die Lens-Historie dieser Installation wirklich komplett
 verwerfen willst:
 
 ```powershell
-Remove-Item .\.nova_lens -Recurse -Force
+Remove-Item .\userdata\.nova_lens -Recurse -Force
 ```
 
 Beim naechsten Lauf wird der Store neu aufgebaut.
@@ -203,7 +205,7 @@ Deshalb ist das ein echter Reset, kein harmloser Cleanup.
 
 ### Wichtig
 
-Nicht blind einzelne Dateien in `.nova_lens/cas` loeschen.
+Nicht blind einzelne Dateien in `userdata/.nova_lens/cas` loeschen.
 
 Warum:
 
@@ -218,14 +220,14 @@ Warum:
 Selektives manuelles Loeschen einzelner CAS-Dateien ist fuer normale
 Entwicklerablaeufe nicht empfehlenswert.
 
-## Problem: Ich sehe `.nova_lens`, wollte aber nur den System Guard
+## Problem: Ich sehe `userdata/.nova_lens`, wollte aber nur den System Guard
 
 ### Erklaerung
 
 `System Guard` und `Nova Lens` sind zwei verschiedene Persistenzpfade:
 
 - `.nova_system_guard/` -> Fachartefakte des Guards
-- `.nova_lens/` -> allgemeine Shell-Lineage
+- `userdata/.nova_lens/` -> allgemeine Shell-Lineage
 
 Der Guard kann also:
 
@@ -234,17 +236,17 @@ Der Guard kann also:
 
 Das ist beabsichtigt.
 
-## Problem: Warum fehlt `.nova_lens` im Release-Bundle?
+## Problem: Warum fehlt `userdata/.nova_lens` im Release-Bundle?
 
 ### Erklaerung
 
-`.nova_lens` ist Laufzeitstatus, kein statischer Programmteil.
+`userdata/.nova_lens` ist Laufzeitstatus, kein statischer Programmteil.
 Deshalb wird er in Release-Bundles nicht als persistente Anwendungsnutzlast
 mitgeliefert, sondern bei Bedarf auf dem Zielsystem neu erzeugt.
 
 Fuer Entwickler heisst das:
 
-- im Arbeitsverzeichnis ist `.nova_lens` normal
+- im Programmordner ist `userdata/.nova_lens` normal
 - im gebauten Release-Bundle sollte er nicht als alter Runtime-Zustand
   mitgeschleppt werden
 
@@ -261,7 +263,7 @@ Wenn du nur schnell einen Zustand beurteilen willst:
 - fehlende Hash-Dateien -> problematisch
 - unreferenzierte CAS-Dateien -> meist Cleanup-/Historienrest
 
-Im aktuellen lokalen Beispiel unter `C:\NovaShell\monitors\.nova_lens` war der
+Im aktuellen lokalen Beispiel unter `userdata/.nova_lens` war der
 Zustand sauber:
 
 - `33` CAS-Dateien
@@ -272,11 +274,11 @@ Zustand sauber:
 
 ### Sicher loeschbar, wenn du Historie bewusst verwerfen willst
 
-- der gesamte Ordner `.nova_lens/`
+- der gesamte Ordner `userdata/.nova_lens/`
 
 ### Nicht selektiv loeschen
 
-- einzelne Dateien unter `.nova_lens/cas/`
+- einzelne Dateien unter `userdata/.nova_lens/cas/`
 - nur `lineage.db` ohne `cas/`
 - nur `cas/` ohne `lineage.db`
 
@@ -292,8 +294,8 @@ Weil du sonst inkonsistente Halbzustände erzeugst:
 
 1. `lens last`
 2. `lens show <id>`
-3. `.nova_lens/lineage.db` vorhanden?
-4. `.nova_lens/cas/` vorhanden?
+3. `userdata/.nova_lens/lineage.db` vorhanden?
+4. `userdata/.nova_lens/cas/` vorhanden?
 5. referenzierte Hash-Datei vorhanden?
 6. erst danach Reset oder Cleanup
 

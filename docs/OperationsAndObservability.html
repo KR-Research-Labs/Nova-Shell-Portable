@@ -171,6 +171,7 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="operations-and-observability">Operations and Observability</h1>
+<p><code>.\MeinProjekt</code> steht für ein eigenes, beschreibbares Projekt. Ersetze den Beispielpfad vor dem Wechsel durch deinen Projektpfad.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Diese Seite beschreibt die Betriebs- und Diagnosepfade von Nova-shell. Sie deckt Telemetrie, Statusabfragen, Backups, Replay, Restore und Laufzeitdiagnose ab.</p>
 <h2 id="kernpunkte">Kernpunkte</h2>
@@ -198,16 +199,16 @@
 </ul>
 <h2 id="testbare-einstiege">Testbare Einstiege</h2>
 <h3 id="lokalen-runtime-status-pruefen">Lokalen Runtime-Status pruefen</h3>
-<pre><code class="language-powershell">doctor
+<pre><code class="language-text">doctor
 ns.status</code></pre>
 <h3 id="snapshot-schreiben-und-wieder-laden">Snapshot schreiben und wieder laden</h3>
-<pre><code class="language-powershell">ns.snapshot
+<pre><code class="language-text">ns.snapshot
 ns.resume</code></pre>
 <h3 id="html-wiki-als-diagnoseschritt-bauen">HTML-Wiki als Diagnoseschritt bauen</h3>
-<pre><code class="language-powershell">wiki build</code></pre>
+<pre><code class="language-text">wiki build</code></pre>
 <p>Der letzte Schritt ist kein Betriebsfeature der Runtime selbst, aber ein schneller Integrationscheck fuer Toolchain und lokale Installation.</p>
 <h3 id="projektordner-mit-watch-monitor-beobachten">Projektordner mit Watch Monitor beobachten</h3>
-<pre><code class="language-powershell">cd F:\DeCoG-TRI
+<pre><code class="language-powershell">cd .\MeinProjekt
 $env:NOVA_PROJECT_MONITOR_AUTOMATION = &quot;auto&quot;
 $env:NOVA_PROJECT_MONITOR_AI_MODE = &quot;auto&quot;
 ns.run nova_project_monitor.ns</code></pre>
@@ -220,10 +221,10 @@ ns.run nova_project_monitor.ns</code></pre>
 </ul>
 <p>Die erzeugten Artefakte liegen unter <code>.nova_project_monitor/</code>.</p>
 <h3 id="lens-snapshots-im-klassischen-shell-pfad-pruefen">Lens-Snapshots im klassischen Shell-Pfad pruefen</h3>
-<pre><code class="language-powershell">py 2 + 2
+<pre><code class="language-text">py 2 + 2
 lens last
 lens list 5</code></pre>
-<p>Das ist der schnellste Weg, um die persistente Shell-Lineage zu sehen. Die genauen Speicherstrukturen unter <code>.nova_lens/lineage.db</code> und <code>.nova_lens/cas</code> sind in <a href="NovaLens.html">NovaLens</a> erklaert.</p>
+<p>Das ist der schnellste Weg, um die persistente Shell-Lineage zu sehen. Die genauen Speicherstrukturen unter <code>userdata/.nova_lens/lineage.db</code> und <code>userdata/.nova_lens/cas</code> sind in <a href="NovaLens.html">NovaLens</a> erklaert.</p>
 <h2 id="typische-betriebsfragen">Typische Betriebsfragen</h2>
 <h3 id="wo-sehe-ich-ob-die-runtime-gesund-wirkt">Wo sehe ich, ob die Runtime gesund wirkt?</h3>
 <p>Mit <code>doctor</code> fuer Installationsfaehigkeiten und <code>ns.status</code> fuer den Plattformzustand.</p>

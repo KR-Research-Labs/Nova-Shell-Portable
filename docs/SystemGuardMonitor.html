@@ -201,7 +201,7 @@
 <p>Wenn das Arbeitsverzeichnis wie ein Projekt aussieht, kann zusaetzlich eine <code>Project Integrity</code>-Scope aktiv werden.</p>
 <h2 id="start">Start</h2>
 <p>Lege <code>nova_system_guard.ns</code> in ein Arbeitsverzeichnis und starte:</p>
-<pre><code class="language-powershell">ns.run nova_system_guard.ns</code></pre>
+<pre><code class="language-text">ns.run nova_system_guard.ns</code></pre>
 <p>Ein sicherer Erstlauf ohne Browser:</p>
 <pre><code class="language-powershell">$env:NOVA_SYSTEM_GUARD_ONESHOT = &quot;1&quot;
 $env:NOVA_SYSTEM_GUARD_OPEN = &quot;0&quot;
@@ -254,7 +254,7 @@ ns.run nova_system_guard.ns</code></pre>
 <li><code>.nova_system_guard/files/*.html</code></li>
 <li><code>.nova_system_guard/quarantine/*</code></li>
 </ul>
-<p>Parallel dazu kann Nova-shell auch allgemeine Shell-Lineage nach <code>.nova_lens/</code> schreiben. Das ist nicht der Fachreport des Guards, sondern die separate Snapshot- und Replay-Schicht. Details dazu stehen in <a href="NovaLens.html">NovaLens</a>.</p>
+<p>Parallel dazu kann Nova-shell auch allgemeine Shell-Lineage nach <code>userdata/.nova_lens/</code> schreiben. Das ist nicht der Fachreport des Guards, sondern die separate Snapshot- und Replay-Schicht. Details dazu stehen in <a href="NovaLens.html">NovaLens</a>.</p>
 <h2 id="bewertung">Bewertung</h2>
 <p>Der Guard vergibt pro Datei einen Risiko-Score und stuft Ereignisse in:</p>
 <ul>

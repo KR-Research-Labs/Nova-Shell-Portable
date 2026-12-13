@@ -101,10 +101,10 @@ snapshot / resume / close
 Auch wenn `NovaLensStore` nicht Teil der deklarativen `nova.runtime`-Klassen
 ist, gehoert er zur realen Betriebsarchitektur von Nova-shell.
 Er speichert Shell- und Monitor-Stufen persistent ueber `lineage.db` und einen
-content-addressable Store in `.nova_lens/cas`.
+content-addressable Store in `userdata/.nova_lens/cas`.
 
 Mit ALS gibt es jetzt einen zusaetzlichen residenten Atheria-Laufzeitpfad.
-Er lebt unter `~/.nova_shell_memory/atheria_als/`, erzeugt kontinuierliche
+Er lebt unter `userdata/.nova_shell_memory/atheria_als/`, erzeugt kontinuierliche
 Resonanzereignisse, schreibt eine lokale Aion-Chronik und persistiert Speech
 Acts als Teil der Kausalspur.
 
@@ -136,7 +136,7 @@ Es verbindet:
 
 CLI:
 
-```powershell
+```text
 atheria als status
 atheria als cycle
 atheria als start
@@ -214,7 +214,7 @@ with NovaRuntime() as runtime:
 
 ### Ein bestehendes Beispiel ueber die CLI ausfuehren
 
-```powershell
+```text
 ns.graph examples\market_radar.ns
 ns.run examples\market_radar.ns
 ns.status
@@ -222,14 +222,14 @@ ns.status
 
 ### Snapshot schreiben und laden
 
-```powershell
+```text
 ns.snapshot
 ns.resume
 ```
 
 ### Predictive Shift live pruefen
 
-```powershell
+```text
 py 1 + 1
 py 2 + 1
 py 3 + 1
@@ -239,12 +239,12 @@ synth shift suggest "matrix multiply tensor embedding"
 
 ### Lens im klassischen Shell-Pfad pruefen
 
-```powershell
+```text
 py 2 + 2
 lens last
 ```
 
-Wenn du nachvollziehen willst, wie `.nova_lens/lineage.db` und `.nova_lens/cas`
+Wenn du nachvollziehen willst, wie `userdata/.nova_lens/lineage.db` und `userdata/.nova_lens/cas`
 zusammenarbeiten, lies [NovaLens](./NovaLens.md).
 
 ## Typische Fehler und Fragen

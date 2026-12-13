@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Nova-shell wiki builder">
-  <title>Build And Release | Nova-shell Wiki</title>
+  <title>Release 0.8.32 R2 für Windows x64 | Nova-shell Wiki</title>
   <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>
@@ -164,85 +164,52 @@
         <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
         <div class="wiki-header-copy">
           <span class="wiki-kicker">Nova-shell Documentation</span>
-          <h1>Build And Release</h1>
+          <h1>Release 0.8.32 R2 für Windows x64</h1>
           <p>Source: BuildAndRelease.md</p>
         </div>
       </header>
       <div class="wiki-layout">
         <article class="wiki-article">
-          <h1 id="build-and-release">Build And Release</h1>
-<h2 id="zweck">Zweck</h2>
-<p>Diese Seite beschreibt den technischen Weg von Quellstand, Tests und Packaging bis zum veroeffentlichten Artefakt.</p>
-<h2 id="kernpunkte">Kernpunkte</h2>
-<ul>
-<li>Nova-shell besitzt getrennte Pfade fuer Python-Artefakte, Standalone-Bundle, MSI, Manifest, SBOM und Checksums.</li>
-<li>Der Windows-Releasepfad verwendet <code>scripts/build_windows.ps1</code> und <code>scripts/build_release.py</code>.</li>
-<li>Fuer reproduzierbare lokale Windows-Builds wird aktuell <code>D:\NovaShell-release</code> als Ausgabeziel verwendet.</li>
-<li>Vor einem Release sollten Tests, Compile-Check und mindestens ein Smoke-Test des Bundles gruen sein.</li>
-<li>GitHub-Tag und GitHub-Release werden nach dem Artefaktbau aus dem verifizierten Stand erzeugt.</li>
-</ul>
-<h2 id="praktische-nutzung">Praktische Nutzung</h2>
-<ul>
-<li>Nutze <code>python -m unittest discover -s tests -p &quot;test_*.py&quot;</code> fuer den kompletten Testlauf.</li>
-<li>Nutze <code>powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1 -Profile core -SkipTests</code> fuer den Windows-Core-Build.</li>
-<li>Nutze den direkten <code>--mode installers</code>-Pfad, wenn der Bundle-Stand bereits gebaut und verifiziert wurde.</li>
-<li>Nutze <code>--output-dir D:\NovaShell-release</code>, damit Build-Artefakte nicht mit dem Quellbaum vermischt werden.</li>
-</ul>
-<h2 id="testbare-einstiege">Testbare Einstiege</h2>
-<h3 id="release-lokal-vorbereiten">Release lokal vorbereiten</h3>
-<pre><code class="language-powershell">python -m unittest discover -s tests -p &quot;test_*.py&quot;
-python -m compileall nova nova_shell.py release_packaging.py scripts\build_release.py
-python scripts\build_release.py --profile core --mode all --output-dir D:\NovaShell-release</code></pre>
-<p>Erwartung:</p>
-<ul>
-<li>Tests, Compile-Check und Build laufen ohne Fehler.</li>
-<li>Unter <code>D:\NovaShell-release\windows-amd64\core</code> liegen MSI, Wheel, Source-Tarball, Manifest, SBOM und Checksums.</li>
-</ul>
-<h3 id="github-release-veroeffentlichen">GitHub Release veroeffentlichen</h3>
-<pre><code class="language-powershell">git push origin main
-git tag v0.8.26
-git push origin v0.8.26
-gh release create v0.8.26 --repo kruemmel-python/Nova-shell --title &quot;Nova-shell 0.8.26&quot; --notes-file D:\NovaShell-release\release-notes-v0.8.26.md D:\NovaShell-release\windows-amd64\core\installers\nova-shell-0.8.26-windows-x64-core.msi D:\NovaShell-release\windows-amd64\core\nova-shell-0.8.zip D:\NovaShell-release\windows-amd64\core\python\nova_shell-0.8.26-py3-none-any.whl D:\NovaShell-release\windows-amd64\core\python\nova_shell-0.8.26.tar.gz</code></pre>
-<p>Erwartung:</p>
-<ul>
-<li>Der Tag existiert remote.</li>
-<li>Der GitHub-Release besitzt die benoetigten Assets.</li>
-</ul>
-<h2 id="warum-ein-neues-msi-kleiner-sein-kann">Warum ein neues MSI kleiner sein kann</h2>
-<p>Ein kleineres MSI ist nicht automatisch ein Verlust an Funktion. Im aktuellen Windows-Core-Pfad wurden zwei Dinge verbessert:</p>
-<ul>
-<li><code>pyarrow</code> wird nicht mehr unnoetig in den Nuitka-Compile-Graph gezogen, sondern sauber einmal als Side-Load bereitgestellt.</li>
-<li>Das MSI filtert Build-Muell wie <code>.smoke-temp</code>, <code>__pycache__</code>, <code>.pyc</code> und <code>.pyo</code> konsequent heraus.</li>
-<li>Fuer speicherkritische Windows-Builds nutzt der Releasepfad konservative MSVC-Compile-Flags, damit der Standalone-Build stabil bleibt.</li>
-</ul>
-<p>Dadurch wird der Installer kleiner, waehrend Laufzeit und Funktionsumfang gleich bleiben.</p>
-<h2 id="typische-fragen-und-fehler">Typische Fragen und Fehler</h2>
-<h3 id="msi-build-bricht-auf-windows-ab">MSI-Build bricht auf Windows ab</h3>
-<ul>
-<li>WiX oder die Visual-Studio-Build-Umgebung fehlen.</li>
-<li>Der Bundle-Pfad ist noch nicht fertig gestaged.</li>
-<li>Die Release-Logs in <code>dist/release/logs/</code> zeigen den letzten erfolgreichen Schritt.</li>
-</ul>
-<h2 id="verwandte-seiten">Verwandte Seiten</h2>
-<ul>
-<li><a href="Testing.html">Testing</a></li>
-<li><a href="Installation.html">Installation</a></li>
-<li><a href="Roadmap.html">Roadmap</a></li>
-<li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul>
+          <h1 id="release-0-8-32-r2-f-r-windows-x64">Release 0.8.32 R2 für Windows x64</h1>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Alle Dateien auf GitHub</a></p>
+<table><thead><tr>
+<th>Download</th>
+<th>Verwendung</th>
+</tr></thead><tbody>
+<tr>
+<td><code>Nova-shell-0.8.32-Windows-x64-Portable-R2.zip</code></td>
+<td>Vollständige Neuinstallation mit Runtime</td>
+</tr>
+<tr>
+<td><code>Nova-shell-0.8.32-R2-Patch.zip</code></td>
+<td>Update der vorherigen Windows Portable 0.8.32</td>
+</tr>
+<tr>
+<td><code>Nova-Sandbox-Test-R2.zip</code></td>
+<td>Separater Test mit Windows Sandbox</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS.txt</code></td>
+<td>SHA-256 der drei ZIP-Dateien</td>
+</tr>
+</tbody></table>
+<h2 id="download-pr-fen">Download prüfen</h2>
+<p>Öffne PowerShell im Downloadordner und vergleiche die Ausgabe mit dem Eintrag für dieselbe Datei in <code>SHA256SUMS.txt</code>.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\Nova-shell-0.8.32-Windows-x64-Portable-R2.zip</code></pre>
+<p>Bei einer Abweichung die Datei nicht starten. Das Sandbox-Skript muss zur ZIP-Version passen. Umbenennen ändert den Hash nicht.</p>
+<h2 id="update">Update</h2>
+<p>Für eine Neuinstallation genügt die vollständige ZIP. Für den Patch alle Nova-Fenster schließen, die bisherige Installation sichern und den Inhalt des Patch-Unterordners <code>Nova-shell</code> über den bisherigen Programmordner kopieren. Für Daten aus dem alten Profil vor dem ersten Start <a href="Installation.html">IMPORT.cmd verwenden</a>.</p>
+<h2 id="qualit-t-pr-fen">Qualität prüfen</h2>
+<p>Starte <code>SELBSTTEST.cmd</code> für Speicherpfade, Windows x64, Torch CPU, Atheria-Import, Arrow, OpenCL-Import, C++ und WASI. Der separate Sandbox-Test prüft zusätzlich die ZIP, die aktiven Netzwerkadapter und die Herkunft der im Testprozess geladenen Python-Module und DLLs. Er liest seine Dateien aus der schreibgeschützten Freigabe und schreibt Protokolle in <code>C:\NovaTest</code> im Gast.</p>
+<h2 id="quellcode">Quellcode</h2>
+<p>Der Tag <code>v0.8.32-r2</code> gehört zum <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable">Portable-Repository</a>. Die GitHub-Quellcodearchive und die allgemeinen Build-Skripte ersetzen das Windows-Paket mit Runtime und Toolchains nicht. Die Drittkomponenten sind in <code>OFFLINE-PACKAGES.txt</code>, <code>OFFLINE-SOURCES.sha256</code> und <code>OFFLINE-LICENSES.txt</code> dokumentiert.</p>
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
-<li class="wiki-toc-link"><a href="#zweck">Zweck</a></li>
-<li class="wiki-toc-link"><a href="#kernpunkte">Kernpunkte</a></li>
-<li class="wiki-toc-link"><a href="#praktische-nutzung">Praktische Nutzung</a></li>
-<li class="wiki-toc-link"><a href="#testbare-einstiege">Testbare Einstiege</a></li>
-<li class="wiki-toc-link level-3"><a href="#release-lokal-vorbereiten">Release lokal vorbereiten</a></li>
-<li class="wiki-toc-link level-3"><a href="#github-release-veroeffentlichen">GitHub Release veroeffentlichen</a></li>
-<li class="wiki-toc-link"><a href="#warum-ein-neues-msi-kleiner-sein-kann">Warum ein neues MSI kleiner sein kann</a></li>
-<li class="wiki-toc-link"><a href="#typische-fragen-und-fehler">Typische Fragen und Fehler</a></li>
-<li class="wiki-toc-link level-3"><a href="#msi-build-bricht-auf-windows-ab">MSI-Build bricht auf Windows ab</a></li>
-<li class="wiki-toc-link"><a href="#verwandte-seiten">Verwandte Seiten</a></li>
+<li class="wiki-toc-link"><a href="#download-pr-fen">Download prüfen</a></li>
+<li class="wiki-toc-link"><a href="#update">Update</a></li>
+<li class="wiki-toc-link"><a href="#qualit-t-pr-fen">Qualität prüfen</a></li>
+<li class="wiki-toc-link"><a href="#quellcode">Quellcode</a></li>
 </ul></div>
         </aside>
       </div>

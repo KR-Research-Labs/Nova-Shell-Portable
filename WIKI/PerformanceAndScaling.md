@@ -29,7 +29,7 @@ Wenn die Last erst im Cluster sichtbar wird, sind Mesh-, Queue- oder Service-Fab
 
 ### Diagnose mit CLI
 
-```powershell
+```text
 doctor
 ns.status
 ns.control
