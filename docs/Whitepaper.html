@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Nova-shell wiki builder">
-  <title>Whitepaper: Nova-shell | Nova-shell Wiki</title>
+  <title>Nova Shell Portable 0.8.32 R2 | Nova-shell Wiki</title>
   <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>
@@ -164,462 +164,425 @@
         <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
         <div class="wiki-header-copy">
           <span class="wiki-kicker">Nova-shell Documentation</span>
-          <h1>Whitepaper: Nova-shell</h1>
+          <h1>Nova Shell Portable 0.8.32 R2</h1>
           <p>Source: Whitepaper.md</p>
         </div>
       </header>
       <div class="wiki-layout">
         <article class="wiki-article">
-          <h1 id="whitepaper-nova-shell">Whitepaper: Nova-shell</h1>
-<p>Historisches Whitepaper zur Version 0.8.17. Die dort genannten Artefakte und Buildstände gehören zur früheren Distribution. <a href="BuildAndRelease.html">Aktuelle R2-Dateien</a></p>
-<h2 id="executive-summary">Executive Summary</h2>
-<p>Nova-shell ist mit Version <code>0.8.17</code> keine reine polyglotte Compute-Runtime mehr. Das System ist heute eine kombinierte Plattform aus:</p>
-<ul>
-<li>interaktiver Shell</li>
-<li>deklarativer Sprache (<code>.ns</code>)</li>
-<li>AI- und Knowledge-Runtime</li>
-<li>verteilter Orchestrierungs- und Control-Plane</li>
-</ul>
-<p>Nova-shell verbindet damit Eigenschaften aus Unix-Shell, Workflow-Engine, Agent-Runtime, Service-Fabric und Mesh-Orchestrierung in einem gemeinsamen Laufzeitmodell.</p>
-<p>Der Kernnutzen liegt in der Vereinheitlichung von bisher getrennten Schichten:</p>
-<ul>
-<li>lokale und verteilte Ausfuehrung</li>
-<li>Python, C++, GPU, WASM und externe Tools</li>
-<li>Agenten, Atheria-Knowledge und Event-Flows</li>
-<li>Security, Trust, Observability und Release-Faehigkeit</li>
-<li>Dokumentation, Analyse und Betrieb in derselben Plattform</li>
-</ul>
-<p>Wirtschaftlich relevant wird Nova-shell dort, wo Teams heute mehrere getrennte Werkzeuge fuer Automatisierung, Analyse, AI, verteilte Ausfuehrung und Dokumentation parallel pflegen. Der Plattformansatz senkt dort Integrationskosten, verkuerzt Rueckkopplungszeiten und verbessert die Nachvollziehbarkeit technischer Ablaeufe.</p>
-<p>Nova-shell ist damit keine abstrakte Zukunftsbehauptung, sondern eine produktnahe Laufzeit- und Orchestrierungsschicht fuer Teams, die Compute, Wissen, Agenten und verteilte Reaktionen unter einem konsistenten Modell betreiben wollen.</p>
-<h2 id="1-problemstellung">1. Problemstellung</h2>
-<p>In modernen Systemen entstehen die groessten Reibungsverluste nicht in einzelnen Algorithmen, sondern an den Uebergaengen:</p>
-<ul>
-<li>Code und Daten wechseln zwischen Python, nativen Komponenten, GPU-Pfaden und Remote-Workern.</li>
-<li>Agentenlogik, Event-Handling, Build-Automation und Wissensspeicher wachsen oft in getrennten Werkzeugen.</li>
-<li>Orchestrierung, Security, Telemetrie, Dokumentation und Release-Prozesse werden als spaete Nebenaufgaben behandelt.</li>
-<li>Verteilte Systeme scheitern selten an einer fehlenden Funktion, sondern an inkonsistenter Ausfuehrung, schwacher Beobachtbarkeit und fehlender Integritaet.</li>
-</ul>
-<p>Klassische Toolketten loesen Teilprobleme:</p>
-<ul>
-<li>Shells orchestrieren Kommandos.</li>
-<li>Workflow-Tools koordinieren Jobs.</li>
-<li>Agent-Frameworks steuern LLM-Aufgaben.</li>
-<li>Cluster-Systeme verteilen Last.</li>
-<li>Doku-Generatoren bauen Dokumentation.</li>
-</ul>
-<p>Aber diese Schichten bleiben meist organisatorisch und technisch getrennt.</p>
-<p>Nova-shell setzt genau dort an: Es fuehrt Sprache, Runtime, Agents, Wissen, Events, Mesh, Security und Release-Operations in einer Plattform zusammen.</p>
-<p>Aus wirtschaftlicher Sicht adressiert Nova-shell damit vor allem drei Probleme:</p>
-<ul>
-<li>wiederkehrende Integrations- und Glue-Code-Kosten</li>
-<li>langsame Rueckmeldung in Entwicklungs- und Betriebsablaeufen</li>
-<li>hohe Reibung zwischen Umsetzung, Dokumentation und Governance</li>
-</ul>
-<h2 id="2-systemdefinition">2. Systemdefinition</h2>
-<p>Nova-shell ist heute gleichzeitig drei Dinge:</p>
-<h3 id="2-1-eine-deklarative-sprache">2.1 Eine deklarative Sprache</h3>
-<p>Mit der Nova Language (<code>.ns</code>) koennen Systeme, Flows, Zustandsraeume, Agenten, Datensaetze, Services, Events und Packages beschrieben werden.</p>
-<p>Beispielhaft:</p>
-<pre><code class="language-ns">agent researcher {
-  model: local
-}
-
-dataset inbox {
-  path: &quot;.&quot;
-  format: &quot;directory&quot;
-}
-
-flow analyze {
-  researcher summarize inbox -&gt; summary
-  system.log summary
-}</code></pre>
-<h3 id="2-2-eine-ai-und-knowledge-runtime">2.2 Eine AI- und Knowledge-Runtime</h3>
-<p>Nova-shell enthaelt eine Agent-Schicht mit:</p>
-<ul>
-<li>Modell- und Provider-Selektion</li>
-<li>Tool-Nutzung</li>
-<li>Memory- und Prompt-Registry</li>
-<li>Eval- und Governance-Pfaden</li>
-<li>Atheria als lokales Wissens- und Lernsystem</li>
-</ul>
-<h3 id="2-3-eine-verteilte-orchestrierungsplattform">2.3 Eine verteilte Orchestrierungsplattform</h3>
-<p>Das System enthaelt:</p>
-<ul>
-<li>Execution Graphs statt nur linearer Pipelines</li>
-<li>Event-Bus und Reactive Flows</li>
-<li>Mesh-Worker und Remote-Ausfuehrung</li>
-<li>Control Plane mit Queueing, Replay, Snapshots und Konsens</li>
-<li>Service-Fabric, Traffic Plane und Rollout-Mechanismen</li>
-</ul>
-<h2 id="3-leitprinzipien">3. Leitprinzipien</h2>
-<p>Die Architektur folgt sieben Leitprinzipien:</p>
+          <h1 id="nova-shell-portable-0-8-32-r2">Nova Shell Portable 0.8.32 R2</h1>
+<p><strong>Eine lokale Laufzeit für Berechnungen, persistentes Wissen und kontinuierliche Signalauswertung</strong></p>
+<p>Ralf Krümmel · KR Research Labs · 13. Dezember 2026 Windows x64 · Release <code>v0.8.32-r2</code> · Dokumentationsstand R2</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable">Projekt</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Release mit Prüfsummen</a> · <a href="https://kr-research-labs.github.io/Nova-Shell-Portable/Installation.html">Installation</a> · <a href="https://kr-research-labs.github.io/Nova-Shell-Portable/TutorialAtheriaALS.html">ALS-Tutorial</a></p>
+<h2 id="kurzfassung">Kurzfassung</h2>
+<p>Zwei Kopien derselben Software können auf dieselbe Frage unterschiedliche Antworten geben. Bei Nova Shell hängt das unter anderem davon ab, welche Ereignisse Atheria bereits verarbeitet hat. Wer einen Versuch auf einen anderen Rechner übertragen will, muss deshalb entscheiden, ob er nur die Software oder auch den bisherigen Wissensstand übertragen möchte.</p>
+<p>Die Portable Edition R2 bündelt Python, PyTorch CPU und Compilerwerkzeuge für Windows x64. Sie speichert den persönlichen Zustand unter <code>userdata</code> im entpackten Programmordner. Eine frische ZIP ermöglicht einen leeren Start. Eine geschlossene, vollständig kopierte Installation nimmt die dort gespeicherte Historie mit.</p>
+<p>Dieses Whitepaper untersucht drei Fragen. Welche Berechnungen sind ohne Installation möglich? Wie lässt sich ein Wissensbestand übertragen? Und woran erkennt man, ob eine gespeicherte Rückmeldung die nächste Antwort tatsächlich verändert? Für die letzte Frage zeigt ein kontrollierter Versuch, wie zwei aufeinanderfolgende Suchvorgänge zu unterschiedlichen Rangfolgen führen.</p>
+<h2 id="1-systemgrenze-und-architektur">1. Systemgrenze und Architektur</h2>
+<p>Nova Shell bietet zwei Einstiegspunkte. In der interaktiven Shell führt ein Nutzer einzelne Befehle aus und kann Variablen zwischen Python-Befehlen weiterverwenden. Eine Datei mit der Endung <code>.ns</code> beschreibt einen Ablauf, dessen Struktur sich vor der Ausführung prüfen lässt. Beide Wege greifen auf lokale und gegebenenfalls konfigurierte externe Komponenten zu.</p>
+<table><thead><tr>
+<th>Schicht</th>
+<th>Aufgabe</th>
+<th>Beobachtbares Ergebnis</th>
+</tr></thead><tbody>
+<tr>
+<td>Shell und CLI</td>
+<td>Befehle auswerten, Eingaben weiterreichen, Laufzeit diagnostizieren</td>
+<td>Ausgabe von <code>doctor</code>, Daten und Fehler pro Befehl</td>
+</tr>
+<tr>
+<td>Nova Language</td>
+<td>Deklarationen, Abhängigkeiten und Abläufe analysieren</td>
+<td>Strukturprüfung und Ausführungsgraph</td>
+</tr>
+<tr>
+<td>Rechenmodule</td>
+<td>Python, C++20, WebAssembly und optional OpenCL ausführen</td>
+<td>Berechnungsergebnis oder Fehler des jeweiligen Moduls</td>
+</tr>
+<tr>
+<td>Wissen und Dialog</td>
+<td>Atheria-Einträge suchen, Vektoren verwalten, Agenten und Werkzeuge aufrufen</td>
+<td>Treffer, Antwort und gegebenenfalls Werkzeugergebnis</td>
+</tr>
+<tr>
+<td>Ereignisse und ALS</td>
+<td>Eingänge bewerten, zeitlichen Verlauf fortschreiben, Auslöser prüfen</td>
+<td>Ereignisprotokoll, Zustand und Chronik</td>
+</tr>
+<tr>
+<td>Nova Lens</td>
+<td>Verarbeitungsstufen mit gespeicherten Inhalten verknüpfen</td>
+<td>Snapshots, Hashes und Verweise auf frühere Stufen</td>
+</tr>
+<tr>
+<td>Mesh und Control Plane</td>
+<td>Aufgaben verteilen und den Zustand von Diensten verwalten</td>
+<td>Worker-, Dienst- und Ausführungsstatus</td>
+</tr>
+</tbody></table>
+<p>Ein erfolgreich erstellter Graph bestätigt die analysierte Struktur. Ob die Ausführung gelingt, hängt zusätzlich von Eingabedateien, Werkzeugen, Modellen und erreichbaren Diensten ab. Diese Unterscheidung ist für die Planung eines Offline-Versuchs wesentlich.</p>
+<h2 id="2-die-portable-rechenumgebung">2. Die portable Rechenumgebung</h2>
+<p>Die vollständige Windows-ZIP enthält CPython 3.12.10 x64, PyTorch 2.7.1 CPU, NumPy, PyArrow, Wasmtime sowie GCC aus w64devkit und Zig mit WASI-Komponenten. Die automatisch von GitHub erzeugten Quellcodearchive enthalten diese Windows-Laufzeit nicht.</p>
+<p><code>START.cmd</code> wechselt in den eigenen Ordner, entfernt vorgegebene Werte für <code>PYTHONHOME</code> und <code>PYTHONPATH</code> aus der Startumgebung, deaktiviert die Python-Benutzerpakete und ruft <code>runtime\python.exe</code> direkt auf. Die Änderungen gelten für den gestarteten Prozess und seine Kindprozesse. Eigene Skripte und ausdrücklich eingebundene Werkzeuge können weitere Pfade verwenden.</p>
+<h3 id="2-1-lokaler-kontrollversuch">2.1 Lokaler Kontrollversuch</h3>
+<p>Die folgenden Zeilen werden nach dem Doppelklick auf <code>START.cmd</code> einzeln in Nova Shell eingegeben.</p>
+<pre><code class="language-text">doctor
+py import torch
+py print(torch.__file__)
+py print(torch.tensor([6, 7], device=&quot;cpu&quot;).prod().item())
+ns.check morning_briefing.ns
+ns.graph examples/market_radar.ns</code></pre>
+<p>Der Modulpfad sollte unter <code>runtime\Lib\site-packages\torch</code> liegen. Die Multiplikation der beiden Tensorwerte ergibt <code>42</code>. Die letzten beiden Befehle prüfen das mitgelieferte Skript und zeigen den Graphen des zweiten Beispiels. Sie führen keine aktuelle Marktanalyse aus.</p>
+<h3 id="2-2-welche-funktionen-offline-verf-gbar-sind">2.2 Welche Funktionen offline verfügbar sind</h3>
+<table><thead><tr>
+<th>Aufgabe</th>
+<th>Voraussetzung</th>
+</tr></thead><tbody>
+<tr>
+<td>Python, Torch CPU, Arrow</td>
+<td>Vollständig entpackte Windows-ZIP und beschreibbarer Arbeitsbereich</td>
+</tr>
+<tr>
+<td>Natives C++20</td>
+<td>Mitgelieferter GCC und Platz für temporäre Dateien</td>
+</tr>
+<tr>
+<td>C++ nach WebAssembly</td>
+<td>Zig, WASI-Bibliotheken und Wasmtime aus dem Paket</td>
+</tr>
+<tr>
+<td>OpenCL-Kernel</td>
+<td>Passende Plattform und Gerätetreiber auf dem Zielrechner</td>
+</tr>
+<tr>
+<td>Atheria-Frageabruf</td>
+<td>Lokaler Trainingsbestand oder ein neu angelegter Eintrag</td>
+</tr>
+<tr>
+<td>Lokale Sprachmodellanalyse</td>
+<td>Separat bereitgestelltes Modell und konfigurierter Anbieter</td>
+</tr>
+<tr>
+<td>Live-Feeds, Websuche, entfernte Worker</td>
+<td>Zugriff auf die jeweiligen Quellen oder Dienste</td>
+</tr>
+</tbody></table>
+<p>Ein fehlendes <code>emcc</code> oder <code>cl</code> in der Diagnose ist mit einem funktionierenden GCC- und Zig-Pfad vereinbar. Der Import von PyOpenCL allein belegt keine Berechnung auf einem physischen Gerät.</p>
+<h2 id="3-was-bei-einem-umzug-erhalten-bleibt">3. Was bei einem Umzug erhalten bleibt</h2>
+<p>Die frühere Ausgabe legte Atherias Trainingsdatei unter dem Benutzerprofil ab. Ein Verschieben des Programmordners innerhalb desselben Kontos konnte deshalb erfolgreich aussehen, obwohl der Datensatz am alten Ort verblieb. R2 bestimmt das Datenverzeichnis aus dem Speicherort von <code>portable_data.py</code>.</p>
+<table><thead><tr>
+<th>Relativer Pfad</th>
+<th>Inhalt</th>
+</tr></thead><tbody>
+<tr>
+<td><code>userdata/.nova_shell_memory/atheria_training.json</code></td>
+<td>Fragen, Kategorien, Antworten und zugehörige Vektoren</td>
+</tr>
+<tr>
+<td><code>userdata/.nova_shell_memory/atheria_evolution_state.json</code></td>
+<td>Gespeicherter Evolutionszustand</td>
+</tr>
+<tr>
+<td><code>userdata/.nova_shell_memory/vector_memory.db</code></td>
+<td>Getrennter Vektorspeicher von Nova Memory</td>
+</tr>
+<tr>
+<td><code>userdata/.nova_shell_memory/atheria_als/</code></td>
+<td>ALS-Konfiguration, Zustandsdateien und Protokolle</td>
+</tr>
+<tr>
+<td><code>userdata/.nova_lens/</code></td>
+<td>SQLite-Index und inhaltsadressierter Speicher</td>
+</tr>
+<tr>
+<td><code>userdata/.nova_shell_history</code></td>
+<td>Befehlsverlauf</td>
+</tr>
+<tr>
+<td><code>userdata/config/.env</code></td>
+<td>Optionale lokale Konfiguration</td>
+</tr>
+<tr>
+<td><code>userdata/logs/Selbsttest.log</code></td>
+<td>Ausgabe von <code>SELBSTTEST.cmd</code></td>
+</tr>
+</tbody></table>
+<p>Einige Dateien entstehen erst bei Nutzung. <code>doctor</code> zeigt mit <code>userdata</code> und <code>training_file</code> die tatsächlich aktiven Pfade. Ein Atheria-Eintrag bei gleichzeitig null Einträgen in Nova Memory ist möglich, weil die beiden Zähler verschiedene Speicher betreffen.</p>
+<h3 id="3-1-migration-und-sicherung">3.1 Migration und Sicherung</h3>
+<p>Für die Übernahme eines alten Profils alle Nova-Prozesse beenden und in einer frisch entpackten R2-Kopie vor dem ersten normalen Start <code>IMPORT.cmd</code> ausführen. Nach Bestätigung kopiert das Skript den bisherigen Ordner <code>%USERPROFILE%\.nova_shell_memory</code>. Es erhält die Quelle und verweigert das Zusammenführen mit einem belegten Ziel. Ein früherer, separat gespeicherter Lens-Verlauf und die alte Shell-Historie gehören nicht zu diesem Import.</p>
+<p>Für einen späteren Umzug einer R2-Installation den residenten ALS-Prozess mit <code>atheria als stop</code> beenden, weitere Nova-Prozesse schließen und den vollständigen Ordner kopieren. Projektbezogene Dateien wie <code>.nova</code>, externe Modelle und ausdrücklich gewählte Ausgabeziele können außerhalb von <code>userdata</code> liegen. Eine laufende Datenbank sollte vor der Dateikopie geschlossen sein.</p>
+<h3 id="3-2-kontrollfrage-f-r-den-abruf">3.2 Kontrollfrage für den Abruf</h3>
+<pre><code class="language-text">atheria init
+atheria train qa --question &quot;Wie lautet der Testcode?&quot; --answer &quot;Komet-7319&quot;
+atheria search Wie lautet der Testcode?
+atheria chat Wie lautet der Testcode?</code></pre>
+<p>Nach dem Neustart nur Initialisierung und Abfrage wiederholen. Die erwartete Antwort lautet <code>Komet-7319</code>. Für eine Gegenprobe dieselbe Frage in einer frischen Kopie ohne Import stellen. Ein erfolgreicher Abruf nach dem Umzug ist besonders aussagekräftig, wenn der frühere Profilordner unerreichbar ist und die Kontrollkopie keinen trainierten Eintrag enthält.</p>
+<h2 id="4-wie-atheria-einen-treffer-ausw-hlt">4. Wie Atheria einen Treffer auswählt</h2>
+<p>Die lokale Atheria-Suche zerlegt Text in Merkmale. Dazu gehören Wortbestandteile, Paare und Zeichenfolgen. Der Code bildet aus SHA-256-Werten gewichtete Vektorkomponenten und projiziert sie in die Poincaré-Kugel. Der Standardwert beträgt sechs Dimensionen. Konfiguration und Kernmodul können die Dimension vorgeben.</p>
+<p>Für zwei projizierte Vektoren u und v berechnet die Implementierung eine hyperbolische Distanz. Die folgende Darstellung lässt die numerischen Schutzgrenzen der Implementierung aus.</p>
+<pre><code class="language-text">d(u,v) = acosh(1 + 2 ||u-v||² / ((1-||u||²)(1-||v||²)))
+H      = 1 / (1 + d(u,v))
+Score  = 0,82 × H + 0,18 × L</code></pre>
+<p>Der lexikalische Anteil L berücksichtigt unter anderem gemeinsame Wörter, enthaltene Zeichenfolgen, Kategorie und Antwortlänge. Beide Anteile beeinflussen die Reihenfolge. Eine hohe Wortübereinstimmung garantiert daher keinen ersten Platz. Der Score ist ein Sortierwert. Für eine Interpretation als Wahrscheinlichkeit einer richtigen Antwort fehlt eine Kalibrierung.</p>
+<p>Bei <code>atheria train qa</code> speichert der gezeigte Pfad ein Frage-Antwort-Paar mit seiner Repräsentation. Der Versuch belegt die Aufnahme und den späteren Abruf dieses Eintrags. Daraus folgt keine Änderung der Gewichte eines Sprachmodells.</p>
+<h2 id="5-atheria-als-im-kontinuierlichen-betrieb">5. Atheria ALS im kontinuierlichen Betrieb</h2>
+<p>ALS verarbeitet Informationen in Zyklen. Ein einzelner Zyklus lässt sich gezielt auslösen. Im residenten Betrieb arbeitet ein Hintergrundprozess weiter, während der Nutzer in der Shell den Verlauf abfragt. Die Trennung von Eingangsdaten, Messwerten, Entscheidungen und Antworten ermöglicht es, eine auffällige Ausgabe bis zum betreffenden Ereignis zurückzuverfolgen.</p>
+<h3 id="5-1-vom-eingang-zum-ereignis">5.1 Vom Eingang zum Ereignis</h3>
 <ol>
-<li>Minimalismus</li>
-<p>Nova-shell versucht nicht, unnoetige Schichten zu verstecken. Vieles bleibt bewusst sichtbar und steuerbar.</p>
+<li>ALS liest die konfigurierten Quellen oder erhält über die Python-Schnittstelle vorgegebene Datensätze.</li>
+<li>Aus URL, Titel und Zusammenfassung bildet es einen Inhaltsfingerabdruck. Geänderte Texte können trotz identischer URL als neu gelten.</li>
+<li>Liegen neue Einträge vor, bilden diese den Fokus. Andernfalls kann ALS die bereits bekannten Eingänge erneut bewerten.</li>
+<li>Die Bewertung vergleicht fünf aktuelle Kennwerte mit den Mittelwerten aus höchstens 24 vorherigen Zyklen.</li>
+<li>Die Auslöselogik prüft, ob ein Referenzverlauf und frische Daten vorliegen, ein Schwellenwert erreicht ist und die Wiederholungssperre einen Alarm zulässt.</li>
+<li>ALS protokolliert das Ereignis. Auch ein Zyklus ohne Alarm kann eine Zusammenfassung im Atheria-Speicher und einen Lens-Snapshot erzeugen.</li>
 </ol>
-<ol>
-<li>Deklarative Systemprogrammierung</li>
-<p>Systeme, Flows, Services und Agenten sollen beschreibbar und nicht nur imperativ zusammengeskriptet sein.</p>
-</ol>
-<ol>
-<li>Graph statt linearer Befehlskette</li>
-<p>Abhaengigkeiten, Datenfluss und Ausfuehrung werden als gerichteter Graph verstanden.</p>
-</ol>
-<ol>
-<li>Agent-Nativitaet</li>
-<p>Agenten sind kein Fremdkoerper, sondern integraler Teil der Runtime.</p>
-</ol>
-<ol>
-<li>Event-getriebener Betrieb</li>
-<p>Reaktionen auf Dateiaenderungen, Runtime-Ereignisse oder Wissensupdates gehoeren in die Plattform selbst.</p>
-</ol>
-<ol>
-<li>Security und Verifizierbarkeit in der Laufzeit</li>
-<p>Trust, Isolation, Policies, Signaturen und Integritaetspruefungen muessen in der Ausfuehrungsschicht liegen.</p>
-</ol>
-<ol>
-<li>Release-Faehigkeit</li>
-<p>Eine Runtime mit Produktionsanspruch muss baubar, paketierbar, attestierbar und reproduzierbar sein.</p>
-</ol>
-<h2 id="4-gesamtarchitektur">4. Gesamtarchitektur</h2>
-<p>Nova-shell laesst sich in sechs Ebenen gliedern.</p>
-<h3 id="4-1-interface-layer">4.1 Interface Layer</h3>
-<p>Die Interface Layer umfasst:</p>
+<h3 id="5-2-messgr-en-und-schwellenwerte">5.2 Messgrößen und Schwellenwerte</h3>
+<table><thead><tr>
+<th>Kennwert</th>
+<th>Wesentliche Eingaben</th>
+</tr></thead><tbody>
+<tr>
+<td>Signalstärke</td>
+<td>Zahl der Beiträge und Häufigkeit agentenbezogener Merkmale</td>
+</tr>
+<tr>
+<td>Systemtemperatur</td>
+<td>Beitragszahl, Quellenvielfalt und Forschungsbegriffe</td>
+</tr>
+<tr>
+<td>Ressourcendruck</td>
+<td>Infrastruktur- und Betriebsbegriffe</td>
+</tr>
+<tr>
+<td>Strukturelle Spannung</td>
+<td>Merkmale zu Agenten, Infrastruktur und Risiken</td>
+</tr>
+<tr>
+<td>Entropieindex</td>
+<td>Neuheitsmaß, Risikobegriffe und Quellenvielfalt</td>
+</tr>
+</tbody></table>
+<p>Die Kennwerte sind heuristische Größen. Systemtemperatur bezeichnet hier eine berechnete Texteigenschaft. Der Entropieindex kombiniert mehrere Merkmale. Beide Bezeichnungen erlauben keine unmittelbare physikalische Interpretation.</p>
+<p>Für jede Größe berechnet ALS die Differenz zum bisherigen Mittelwert. Das 1,6-Fache der größten absoluten Differenz, begrenzt auf den Bereich von null bis eins, ergibt den Anomaliewert. Die Trendbeschleunigung ist die Änderung eines gewichteten Trendwerts gegenüber dem letzten Zyklus. Sie hängt damit auch vom gewählten Zeitintervall ab.</p>
+<p>Die Standardkonfiguration verwendet 90 Sekunden pro Zyklus, eine Schwelle von 0,80 für Trendbeschleunigung und 0,72 für Anomalien. Bei gleicher Alarmsignatur gilt standardmäßig eine Sperrfrist von 900 Sekunden. Die Prüfung auf neue Eingänge greift unabhängig davon.</p>
+<h3 id="5-3-kontrollierter-versuch-mit-drei-zyklen">5.3 Kontrollierter Versuch mit drei Zyklen</h3>
+<p>Der Test verwendet eine ruhige Eingangsmeldung, anschließend vier Meldungen über Infrastruktur, Betrieb, Forschung und Investitionen und zuletzt dieselben vier Meldungen erneut. Die Eingänge wurden direkt an <code>run_cycle(rows=...)</code> übergeben. So bleiben die Inhalte unabhängig von wechselnden Nachrichtenquellen.</p>
+<table><thead><tr>
+<th>Zyklus</th>
+<th>Neue Eingänge</th>
+<th>Anomaliewert</th>
+<th>Alarm</th>
+<th>Erklärung</th>
+</tr></thead><tbody>
+<tr>
+<td>1 · Ausgangslage</td>
+<td>Ja</td>
+<td>1,0000</td>
+<td>Nein</td>
+<td>Es fehlt noch der Referenzverlauf</td>
+</tr>
+<tr>
+<td>2 · Geänderte Lage</td>
+<td>Ja</td>
+<td>1,0000</td>
+<td>Ja</td>
+<td>Der Anomalieschwellenwert ist erreicht</td>
+</tr>
+<tr>
+<td>3 · Wiederholung</td>
+<td>Nein</td>
+<td>0,6847</td>
+<td>Nein</td>
+<td>Bekannte Eingänge und Wert unter der Schwelle</td>
+</tr>
+</tbody></table>
+<p>Die erste und zweite Zeile zeigen, warum ein isolierter Messwert für die Entscheidung nicht ausreicht. Im dritten Zyklus fehlen neue Eingänge und zugleich liegt der Anomaliewert unter der Schwelle. Der Versuch isoliert daher die Wirkung der Sperrfrist nicht. Dafür wäre ein eigener Versuch mit frischen Eingängen, gleicher Alarmsignatur und erneut überschrittener Schwelle nötig.</p>
+<h3 id="5-4-dialog-sprache-und-chronik">5.4 Dialog, Sprache und Chronik</h3>
+<p>Für einen Live-Versuch mit entsprechend erreichbaren Quellen eignet sich folgende Sequenz. Die Konfiguration bleibt im persönlichen Datenordner erhalten.</p>
+<pre><code class="language-text">atheria als configure --topic &quot;AI infrastructure agent runtime&quot; --interval 90 --trigger 0.80 --anomaly-threshold 0.72
+atheria als cycle
+atheria als stream tail --limit 3
+atheria als start
+atheria als status
+atheria als ask &quot;Welche Quellen bestimmen die aktuelle Einschätzung?&quot;
+atheria als voice last
+atheria als stop</code></pre>
+<p><code>events.jsonl</code> enthält Ereignisse und <code>state.json</code> den fortgeschriebenen Zustand. Die Dateien <code>dialog.jsonl</code> und <code>voice.jsonl</code> dokumentieren Dialog und Sprachakte. Ein protokollierter Sprachakt belegt noch keine hörbare Wiedergabe. Die Ausgabe benötigt eine geeignete Stimme und aktiviertes Audio.</p>
+<p>Die HTML-Datei <code>aion_chronik.html</code> führt Ereignisse und Dialogbeiträge zusammen. Eine optionale zusätzliche Modelleinschätzung kann in <code>interpretations.jsonl</code> erscheinen. Für die spätere Prüfung sollten Originalquelle, rechnerische Bewertung und generierter Kommentar getrennt betrachtet werden.</p>
+<h2 id="6-experiment-zum-einfluss-von-feedback">6. Experiment zum Einfluss von Feedback</h2>
+<p>Ein Nutzer möchte, dass Atheria eine bestimmte Beobachtung künftig berücksichtigt. Dafür müssen drei Dinge gelingen. Die Rückmeldung muss gespeichert werden, bei einer späteren Suche unter den Treffern erscheinen und bei der Antwortauswahl genügend Gewicht erhalten. R2 erlaubt es, diese Schritte getrennt zu untersuchen.</p>
+<h3 id="6-1-versuchsaufbau">6.1 Versuchsaufbau</h3>
+<p>Zwei getrennte Kopien des Quellstands <code>2f88313</code> starteten unter Linux mit Python 3.12.16 und zunächst leerem Datenordner. In Kopie A wurde direkt der Dialog getestet. Kopie B durchlief zuerst die drei Zyklen aus Abschnitt 5.3. Beide Versuche verwendeten die gleiche Anfrage und dieselbe Rückmeldung.</p>
+<pre><code class="language-text">atheria als ask &quot;omega_gpu_sentinel_zt9&quot;
+atheria als feedback &quot;Fuer omega_gpu_sentinel_zt9 gilt: GPU-Laufzeitdruck ist das zentrale Risiko.&quot;
+atheria als ask &quot;omega_gpu_sentinel_zt9&quot;</code></pre>
+<p>Die Befehle zeigen die Dialogfolge. Für den kontrollierten Vergleich wurden die entsprechenden Python-Methoden direkt aufgerufen. Wie im mitgelieferten Feedback-Test lieferte <code>_build_dialog_probe_event</code> dabei ein leeres Objekt. So konnten frische Suchergebnisse die beiden Fragen nicht unterschiedlich beeinflussen. Die Rangfolgen wurden durch Protokollierung der Aufrufe von <code>search_training</code> erfasst. Eine interaktive Sitzung mit aktiven Quellen kann andere Ergebnisse liefern.</p>
+<h3 id="6-2-beobachtung">6.2 Beobachtung</h3>
+<table><thead><tr>
+<th>Messung nach der Rückmeldung</th>
+<th>A · Leerer Ausgangszustand</th>
+<th>B · Drei vorherige Zyklen</th>
+</tr></thead><tbody>
+<tr>
+<td>Neu gespeicherte Feedback-Einträge</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Treffer zur Frage</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Rang des Feedbacks bei Suche mit der Frage</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Rang des Feedbacks bei Suche mit dem gesamten Kontext</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Antwort gegenüber der ersten Frage verändert</td>
+<td>Ja</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td>Aussage zum GPU-Laufzeitdruck sichtbar</td>
+<td>Ja</td>
+<td>Nein</td>
+</tr>
+</tbody></table>
+<p>Die Werte stammen aus einem protokollierten Versuchspaar. In weiteren Läufen variierte die Trefferreihenfolge. Ereigniskennungen und Zeitangaben fließen in gespeicherte Texte ein. Die Rangwerte sind daher Beobachtungen eines konkreten Laufs und keine garantierten Resultate.</p>
+<h3 id="6-3-warum-die-antwort-gleich-bleiben-kann">6.3 Warum die Antwort gleich bleiben kann</h3>
+<p><code>ask</code> fragt zunächst mit der ursprünglichen Nutzerfrage bis zu vier Trainingstreffer ab. Anschließend bündelt ALS die Frage, Messwerte, jüngste Ereignisse, Treffer und Lens-Verweise in einem JSON-Dokument. Im untersuchten lokalen Atheria-Pfad sucht <code>complete_prompt</code> mit diesem gesamten Dokument erneut im Trainingsbestand. Die erste gefundene Antwort bildet den Haupttext.</p>
+<p>Im zweiten Versuch bestand die ursprüngliche Anfrage aus 22 Zeichen. Das an den lokalen Anbieter übergebene Dokument umfasste 19.125 Zeichen. Die Rückmeldung erreichte bei der direkten Suche einen Score von 0,396844 und bei der zweiten Suche 0,375474. Eine frühere Ereigniszusammenfassung lag bei der zweiten Suche mit 0,554807 vorn. Damit erklärt sich, warum in diesem Lauf die bereits bekannte Zusammenfassung sichtbar blieb.</p>
+<p>Für die Praxis sind <code>inserted_rows</code>, Rangfolge und sichtbare Antwort drei getrennte Prüfpunkte. Das Feedback wird unter <code>architect_feedback</code> als Text gespeichert. Im untersuchten Pfad verändert es die Gewichte der Anomalieberechnung nicht automatisch. Eine Bitte wie „Achte stärker auf Infrastruktur“ garantiert daher keine geänderte Alarmschwelle.</p>
+<h3 id="6-4-offene-forschungsfrage">6.4 Offene Forschungsfrage</h3>
+<p>Ein Folgetest könnte die ursprüngliche Frage als festen Suchschlüssel beibehalten und den Ereigniskontext erst bei der Antwortbildung hinzufügen. Für einen fairen Vergleich müssten beide Varianten mit identischen gespeicherten Zuständen, Zeitangaben, Ereigniskennungen und Fragen arbeiten. Geeignete Messgrößen sind der Rang des gewünschten Eintrags, der Anteil korrekter Antworten und die Häufigkeit, mit der ältere Rückmeldungen eine aktuellere Quelle verdrängen. Diese Variante ist ein Versuchsvorschlag für eine spätere Version.</p>
+<h2 id="7-ausf-hrung-automatisierung-und-verteilung">7. Ausführung, Automatisierung und Verteilung</h2>
+<p>Die folgenden Komponenten gehören zur weiterführenden Architektur. Der Windows-Test der portablen CPU-Ausgabe deckt davon nur einen Teil ab.</p>
+<h3 id="7-1-ereignisse-agenten-und-projekt-berwachung">7.1 Ereignisse, Agenten und Projektüberwachung</h3>
+<p>Ein Watch-Prozess kann Dateiänderungen erfassen und Folgeaktionen starten. Ein Projekt kann beispielsweise bei einer Änderung Tests ausführen, Ergebnisse speichern und eine Zusammenfassung erstellen. Ein Agent kann für einzelne Schritte ein Werkzeug oder ein konfiguriertes Modell verwenden. Für die spätere Auswertung sollten Rohdaten und Interpretation getrennt gespeichert werden, damit sich eine geänderte Bewertung vom ursprünglichen Testergebnis unterscheiden lässt.</p>
+<h3 id="7-2-nova-lens-und-ausf-hrungshistorie">7.2 Nova Lens und Ausführungshistorie</h3>
+<p>Nova Lens verknüpft Snapshots in <code>lineage.db</code> mit Inhalten im Verzeichnis <code>cas</code>. Gleiche Inhalte können über denselben Hash referenziert werden. Das erleichtert es, eine frühere Stufe zu untersuchen oder einen alternativen Ablauf von dort aus zu beginnen.</p>
+<p>Die Aussagekraft eines Replay hängt vom erfassten Zustand ab. Veränderte Webinhalte, Zufallsquellen, externe Modelle und Uhrzeiten können einen zweiten Lauf beeinflussen. Für ein reproduzierbares Experiment sollten zusätzlich die Eingaben, Konfiguration, Versionsstände und gegebenenfalls Zufallsstarts archiviert werden.</p>
+<h3 id="7-3-blob-transport-mesh-und-dienste">7.3 Blob-Transport, Mesh und Dienste</h3>
+<p>Ein Nova-Blob kann Text oder Binärdaten komprimiert mit Prüfsummen und Metadaten transportieren. Ein Empfänger kann so die Übereinstimmung der übertragenen Daten mit dem angegebenen Hash prüfen. Für die Vertrauenswürdigkeit einer Quelle und die Erlaubnis zur Ausführung sind eigene Prüfungen erforderlich.</p>
+<p>Nova Mesh stellt Worker für verteilte Aufgaben bereit. Die föderierte Schicht kann signierte Wissensaktualisierungen übertragen. Auf demselben Rechner können Prozesse Daten über gemeinsam genutzten Speicher referenzieren. Für den Transport zwischen Rechnern fallen weiterhin Übertragungskosten an. Eine Aussage über Skalierung oder Durchsatz erfordert Messungen mit realen Workern.</p>
+<p>Service Fabric und Control Plane verwalten unter anderem Dienste, Ausführungszustände und Wiederanläufe. Ein produktiver Verbund benötigt eine eigene Konfiguration für Identitäten, Berechtigungen und erreichbare Endpunkte.</p>
+<h3 id="7-4-auswahl-von-rechenpfaden-und-mycelia">7.4 Auswahl von Rechenpfaden und Mycelia</h3>
+<p>Der Predictive Engine Shifter verarbeitet Telemetrie und kann eine Ausführungsumgebung empfehlen. Die Befehle <code>synth forecast</code> und <code>synth shift suggest</code> machen Prognose und Empfehlung zugänglich. Ob der vorgeschlagene Wechsel vorteilhaft ist, sollte anhand identischer Eingaben, gleicher Rechengenauigkeit und einschließlich der Transferkosten geprüft werden.</p>
+<p>Bei der Kopplung von Mycelia und Atheria bewertet eine populationsbasierte Suche Kandidaten anhand definierter Kriterien. Die Bewertung kann Atheria-Metriken, Werkzeugerfolg und Prognosesignale einbeziehen. Ein höherer interner Fitnesswert ist zunächst ein Ergebnis für die gewählte Zielfunktion. Die Übertragbarkeit auf neue Aufgaben bleibt gesondert zu messen.</p>
+<h2 id="8-pr-fung-der-windows-distribution">8. Prüfung der Windows-Distribution</h2>
+<p>Die Versuche zur Paketverteilung und zum ALS-Dialog beantworten unterschiedliche Fragen. Die Windows-Versuche betreffen die Herkunft der Laufzeit und den Datentransfer. Die detaillierte Untersuchung der Dialograngfolge erfolgte mit dem Python-Quellcode unter Linux.</p>
+<table><thead><tr>
+<th>Kontrolle</th>
+<th>Beobachtung</th>
+<th>Reichweite</th>
+</tr></thead><tbody>
+<tr>
+<td>Windows Sandbox mit deaktiviertem Netz</td>
+<td>Lokaler Start, Torch-CPU-Rechnung, Arrow, C++20 und WASI erfolgreich</td>
+<td>Geprüfte lokale Funktionen und verwendetes Windows-Abbild</td>
+</tr>
+<tr>
+<td>Importprüfung</td>
+<td>Python und Torch aus der entpackten Runtime, Benutzerpakete deaktiviert</td>
+<td>Geladene Module und DLLs zum Messzeitpunkt</td>
+</tr>
+<tr>
+<td>Migration des Testeintrags</td>
+<td>Nach Umbenennen des früheren Profilordners blieb <code>Komet-7319</code> abrufbar. Am alten Pfad entstand kein neuer Speicherordner.</td>
+<td>Unabhängigkeit dieses Abrufs vom früheren Standardpfad</td>
+</tr>
+<tr>
+<td>Ordner mit Leerzeichen und Laufwerksalias</td>
+<td>Start über <code>R:</code> mit <code>subst</code> gelang. Aufgelöste Pfade konnten weiterhin auf <code>C:</code> zeigen.</td>
+<td>Geprüfter Alias auf demselben Datenträger</td>
+</tr>
+<tr>
+<td>OpenCL</td>
+<td>Import erfolgreich, keine nutzbare Plattform im Gast</td>
+<td>Keine Aussage zur GPU-Leistung</td>
+</tr>
+</tbody></table>
+<p>Der Migrationstest verwendete die aktualisierte Vorgängerversion. Der anschließende Test der vollständigen R2-ZIP in einer frischen Sandbox wurde vom Betreiber als erfolgreich gemeldet. Ein physischer USB-Umzug, Langzeitbetrieb unter Last sowie unabhängige Messungen von Durchsatz, Erkennungsqualität und Fehlalarmrate stehen aus.</p>
+<h3 id="8-1-artefakte-des-releases">8.1 Artefakte des Releases</h3>
+<table><thead><tr>
+<th>Datei</th>
+<th>Zweck</th>
+</tr></thead><tbody>
+<tr>
+<td><code>Nova-shell-0.8.32-Windows-x64-Portable-R2.zip</code></td>
+<td>Vollständige Windows-Ausgabe</td>
+</tr>
+<tr>
+<td><code>Nova-shell-0.8.32-R2-Patch.zip</code></td>
+<td>Aktualisierung der früheren Portable-Ausgabe 0.8.32</td>
+</tr>
+<tr>
+<td><code>Nova-Sandbox-Test-R2.zip</code></td>
+<td>Passende Sandbox-Konfiguration und Prüfskripte</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS.txt</code></td>
+<td>Referenzwerte der drei ZIP-Dateien</td>
+</tr>
+</tbody></table>
+<p>Die vollständige R2-ZIP umfasst 468.226.014 Bytes. Der SHA-256-Wert lautet</p>
+<pre><code class="language-text">af7e0bf4a4b31e2b0443dbfbf8c57ad51094424e4bb96c81bac48fa6b6702d87</code></pre>
+<p>Zum Vergleich in PowerShell im Downloadordner ausführen.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\Nova-shell-0.8.32-Windows-x64-Portable-R2.zip</code></pre>
+<p>Das Testskript prüft einen versionsgebundenen Hash. Nach einem Paketwechsel müssen Prüfsummen und Testskript zur selben Ausgabe gehören. Die Dokumentation auf dem Hauptzweig kann nach dem Release aktualisiert werden. Der Inhalt einer bereits heruntergeladenen ZIP bleibt dabei unverändert.</p>
+<h3 id="8-2-betrieb-und-vertraulichkeit">8.2 Betrieb und Vertraulichkeit</h3>
+<p>Portabilität ist keine Zugriffsbeschränkung. Nova Shell kann lokale Programme aufrufen und mit konfigurierten Diensten kommunizieren. Wer einen Betrieb ohne Netz nachweisen will, muss die Verbindung in der Testumgebung unterbinden. Für die Weitergabe an Dritte eignet sich die unveränderte Release-ZIP. Eine benutzte Kopie kann Trainingsdaten, Protokolle, Dialoge, Dateiinhalte und Zugangsdaten enthalten.</p>
+<h2 id="9-schlussfolgerung">9. Schlussfolgerung</h2>
+<p>R2 bringt eine lokale Rechenumgebung und einen übertragbaren Wissensbestand in denselben Programmordner. Der praktisch wichtigste Unterschied zeigt sich bei der Wiederholung eines Versuchs. Eine leere Kopie prüft das Verhalten des ausgelieferten Systems. Eine Kopie mit gesicherter Historie prüft, wie frühere Ereignisse die nächste Entscheidung beeinflussen.</p>
+<p>Der ALS-Versuch zeigt, warum beides benötigt wird. Eine Rückmeldung kann korrekt gespeichert und gefunden werden, während im Dialog eine andere Quelle Vorrang erhält. Für die Bewertung eines kontinuierlich lernenden Systems sind deshalb auch die Auswahl der Evidenz und ihre Wirkung auf die Antwort zu dokumentieren.</p>
+<h2 id="10-technische-quellen">10. Technische Quellen</h2>
 <ul>
-<li>interaktive CLI</li>
-<li>Shell-Pipelines</li>
-<li>NovaScript- und Legacy-Befehle</li>
-<li>Nova Language (<code>ns.run</code>, <code>ns.graph</code>, <code>ns.exec</code>)</li>
-<li>HTML-Wiki-Build und lokales Doku-Serving</li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/portable_data.py">Portable Speicherverwaltung</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/START.cmd">Windows-Startskript</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova_shell.py#L3152-L3438">Atheria-Suche und Berechnung der Ähnlichkeit</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova_shell.py#L4000-L4035">Lokale Antwortauswahl im Atheria-Provider</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L853-L905">ALS-Metriken</a>, <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L1349-L1455">Zyklus</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L1794-L2004">Dialog mit Feedback</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/tests/test_nova_shell.py#L2450-L2498">Testdaten für wiederholte Signale</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/tests/test_nova_shell.py#L2637-L2649">isolierter Feedback-Test</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/OFFLINE-PACKAGES.txt">Paketstände</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/OFFLINE-LICENSES.txt">Lizenzhinweise der mitgelieferten Komponenten</a></li>
 </ul>
-<p>Sie ist nicht nur Bedienoberflaeche, sondern Einstieg in dieselbe Runtime.</p>
-<h3 id="4-2-language-and-graph-layer">4.2 Language and Graph Layer</h3>
-<p>Die Nova Language wird ueber Parser, AST und Graph-Compiler verarbeitet:</p>
-<ul>
-<li><code>NovaParser</code></li>
-<li>typisierte AST-Knoten</li>
-<li>Graph-Kompilierung in DAG-Strukturen</li>
-<li>deklarative Tools und Runtime-Knoten</li>
-</ul>
-<p>Dadurch wird aus einer <code>.ns</code>-Datei kein loses Skript, sondern ein ausfuehrbarer Systemgraph.</p>
-<h3 id="4-3-execution-and-backend-layer">4.3 Execution and Backend Layer</h3>
-<p>Nova-shell orchestriert mehrere Ausfuehrungsziele:</p>
-<ul>
-<li><code>py</code> und <code>python</code></li>
-<li><code>cpp</code></li>
-<li><code>gpu</code></li>
-<li><code>wasm</code></li>
-<li><code>sys</code></li>
-<li><code>remote</code></li>
-<li>Mesh-Dispatch</li>
-</ul>
-<p>Hinzu kommen native Executor-Daemons, isolierte Jobausfuehrung, Timeout-, Cancel- und Restart-Pfade.</p>
-<h3 id="4-4-ai-and-knowledge-layer">4.4 AI and Knowledge Layer</h3>
-<p>Diese Schicht umfasst:</p>
-<ul>
-<li>Agent Runtime</li>
-<li>Provider-Adapter</li>
-<li>Prompt- und Eval-Registry</li>
-<li>Tool-Sandboxing</li>
-<li>lokales und verteiltes Memory</li>
-<li>Atheria als Wissens-, Trainings- und Embedding-Schicht</li>
-<li>Mycelia-Co-Evolution fuer populationsbasierte Optimierung</li>
-</ul>
-<p>Wirtschaftlich relevant ist diese Schicht vor allem dann, wenn Wissen, Reviews, Reports und Agentenpfade nicht als isolierte Einzellösungen betrieben werden sollen.</p>
-<h3 id="4-5-control-and-mesh-layer">4.5 Control and Mesh Layer</h3>
-<p>Diese Ebene umfasst:</p>
-<ul>
-<li>Event-Bus</li>
-<li>Queueing und Scheduling</li>
-<li>Control Plane</li>
-<li>Konsens- und Replikationspfade</li>
-<li>Mesh-Worker</li>
-<li>Federated Learning Mesh</li>
-<li>Service-Fabric und Traffic Plane</li>
-</ul>
-<p>Die Folge ist, dass Compute, Agenten, Wissen und Services nicht in getrennten Werkzeugketten orchestriert werden muessen. Genau darin liegt ein grosser Teil des Produktivitaetsgewinns.</p>
-<h3 id="4-6-operations-security-and-release-layer">4.6 Operations, Security and Release Layer</h3>
-<p>Nova-shell enthaelt:</p>
-<ul>
-<li>PKI-, Trust- und mTLS-Onboarding</li>
-<li>Policies, Namespace- und Quota-Enforcement</li>
-<li>Telemetrie, Traces, Alerts, Statusoberflaechen</li>
-<li>Backups, Replay und Recovery</li>
-<li>Windows-MSI, Standalone, Wheel, SBOM und Checksums</li>
-</ul>
-<p>Diese Schicht ist wirtschaftlich entscheidend, weil sie Nova-shell von einer reinen Technikdemo in Richtung eines betreibbaren Systems verschiebt.</p>
-<h2 id="5-wichtige-systemkomponenten">5. Wichtige Systemkomponenten</h2>
-<h3 id="5-1-nova-language">5.1 Nova Language</h3>
-<p>Nova Language ist die deklarative Systemsprache von Nova-shell. Sie modelliert:</p>
-<ul>
-<li><code>system</code></li>
-<li><code>state</code></li>
-<li><code>dataset</code></li>
-<li><code>agent</code></li>
-<li><code>tool</code></li>
-<li><code>flow</code></li>
-<li><code>event</code></li>
-<li><code>service</code></li>
-<li><code>package</code></li>
-</ul>
-<p>Neuere Erweiterungen umfassen ausserdem deklarative Blob-Ausfuehrung ueber:</p>
-<ul>
-<li><code>blob.verify</code></li>
-<li><code>blob.unpack</code></li>
-<li><code>blob.exec</code></li>
-</ul>
-<p>Nova-shell wird dadurch programmierbar, ohne dass jede Systemfunktion auf Shell-Skripting reduziert bleibt.</p>
-<h3 id="5-2-atheria">5.2 Atheria</h3>
-<p>Atheria ist die lokale Knowledge- und Lernschicht von Nova-shell. Sie dient unter anderem fuer:</p>
-<ul>
-<li>Dokument- und Dateitraining</li>
-<li>Embeddings und Suchpfade</li>
-<li>lokale AI-gestuetzte Analyse</li>
-<li>Invarianten und Trendwissen</li>
-<li>Verbindung von Laufzeitbeobachtung und Wissensraum</li>
-</ul>
-<p>Atheria ist im aktuellen Nova-shell-Stand der wichtigste Hebel fuer lokale Wissensnutzung, wiederverwendbare Analyse und projektnahe AI-Unterstuetzung.</p>
-<p>Neu hinzugekommen ist mit dem <code>Atheria Continuous Evolution &amp; Live Stream</code>-Modell (ALS) eine resident laufende Betriebsform fuer Atheria. Damit arbeitet Atheria nicht mehr nur als punktuell gestartete Analyse- oder Report-Engine, sondern als kontinuierliche Erkenntnisinstanz mit:</p>
-<ul>
-<li>dauerhaftem Feed- und Signal-Ingest</li>
-<li>Resonanzbewertung pro Ereignis</li>
-<li>Triggern bei beschleunigten Trend- oder Anomalielagen</li>
-<li>kontinuierlicher Fortschreibung von Lens-Lineage und Aion-Chronik</li>
-<li>dialogischer Sprachschicht als primaerem kognitiven Ausgangskanal</li>
-</ul>
-<p>ALS ist strategisch wichtig, weil es Atheria von einer lokalen Wissensbibliothek in Richtung einer laufenden epistemischen Infrastruktur verschiebt.</p>
-<h3 id="5-3-agent-runtime">5.3 Agent Runtime</h3>
-<p>Die Agent Runtime fuehrt Aufgaben mit Modell-, Tool- und Memory-Kontext aus. Dabei unterstuetzt sie:</p>
-<ul>
-<li>lokale Modelle</li>
-<li>OpenAI-kompatible Provider</li>
-<li>LM Studio</li>
-<li>Ollama</li>
-<li>Atheria-zentrierte lokale Review- und Analysepfade</li>
-</ul>
-<p>Agenten koennen sowohl ad hoc angesprochen als auch in Graphen, Watches und Projektmonitoren eingebettet werden.</p>
-<h3 id="5-4-blob-seeds">5.4 Blob Seeds</h3>
-<p>Mit dem NS-Blob-Generator koennen Logikbausteine als verifizierbare, komprimierte Seeds verpackt werden:</p>
-<ul>
-<li><code>blob pack</code></li>
-<li><code>blob verify</code></li>
-<li><code>blob unpack</code></li>
-<li><code>blob exec</code></li>
-<li><code>blob mesh-run</code></li>
-</ul>
-<p>Diese Funktion ist besonders wichtig fuer:</p>
-<ul>
-<li>verifizierbaren Logiktransport</li>
-<li>mobile Ausfuehrung im Mesh</li>
-<li>Integritaetspruefung vor Rehydrierung</li>
-<li>ressourcenschonende Vorhaltung von Logikbausteinen</li>
-</ul>
-<p>Blob-Seeds sind damit eine Infrastrukturtechnik fuer portable, sichere Runtime-Module.</p>
-<h3 id="5-5-predictive-engine-shifting">5.5 Predictive Engine Shifting</h3>
-<p>NovaSynth ist in Nova-shell inzwischen mehr als ein lokaler Heuristikhelfer. Mit der Predictive-Engine-Shifting-Schicht kann das System Telemetrie und Laufzeitsignale nutzen, um Ausfuehrungspfade proaktiv zu verschieben.</p>
-<p>Relevante Befehle:</p>
-<ul>
-<li><code>synth forecast</code></li>
-<li><code>synth shift suggest &lt;code&gt;</code></li>
-<li><code>synth shift run &lt;code&gt;</code></li>
-</ul>
-<p>Ziel ist nicht bloss &quot;Autotuning&quot;, sondern die vorausschauende Wahl des geeigneten Ausfuehrungspfads zwischen Python, C++, GPU und Mesh. Wirtschaftlich ist das vor allem dort interessant, wo Laufzeitkosten, Reaktionszeiten oder Ressourcenauslastung relevant sind.</p>
-<h3 id="5-6-zero-copy-federated-learning-mesh">5.6 Zero-Copy Federated Learning Mesh</h3>
-<p>Nova-shell kombiniert NovaZero/Fabric-Pfade, Mesh und Atheria zu einem verteilten Wissens- und Invariantenmodell:</p>
-<ul>
-<li>signierte Invariant-Updates</li>
-<li>Broadcast im Mesh</li>
-<li>same-host zero-copy Handles</li>
-<li>Chronik- und Integritaetsbezug</li>
-</ul>
-<p>Relevante Befehle:</p>
-<ul>
-<li><code>mesh federated status</code></li>
-<li><code>mesh federated publish</code></li>
-<li><code>mesh federated history</code></li>
-<li><code>mesh federated chronik-latest</code></li>
-</ul>
-<p>Damit wird Nova-shell zu einer Plattform fuer kollaborative Wissens- und Lernprozesse ueber mehrere Knoten, ohne dass jede Wissensaktualisierung als klassischer schwergewichtiger Modelltransport organisiert werden muss.</p>
-<h3 id="5-7-mycelia-atheria-co-evolution">5.7 Mycelia-Atheria Co-Evolution</h3>
-<p>Die Co-Evolution-Schicht fuehrt populationsbasierte Optimierung mit Atheria-Metriken, Tool-Erfolg und Forecast-Signalen zusammen.</p>
-<p>Relevante Befehle:</p>
-<ul>
-<li><code>mycelia coevolve run</code></li>
-<li><code>mycelia coevolve status</code></li>
-</ul>
-<p>Diese Schicht ist noch kein allgemeines Ersatzmodell fuer Data Science oder AutoML, aber sie zeigt einen wirtschaftlich interessanten Pfad fuer Teams, die experimentelle Optimierung nicht in separaten Forschungsartefakten, sondern direkt in ihrer Laufzeitumgebung verankern wollen.</p>
-<h2 id="6-operatives-laufzeitmodell">6. Operatives Laufzeitmodell</h2>
-<p>Nova-shell arbeitet heute in mehreren Betriebsmodi:</p>
-<h3 id="6-1-interaktive-shell">6.1 Interaktive Shell</h3>
-<p>Direkte Ausfuehrung lokaler Befehle, Pipelines und Analysepfade.</p>
-<h3 id="6-2-deklarative-runtime">6.2 Deklarative Runtime</h3>
-<p><code>ns.run</code>, <code>ns.exec</code> und <code>ns.graph</code> fuehren deklarative Programme aus oder zeigen deren Ausfuehrungsgraph.</p>
-<h3 id="6-3-event-und-watch-betrieb">6.3 Event- und Watch-Betrieb</h3>
-<p>Watch- und Projektmonitor-Pfade reagieren auf Dateisystemereignisse, aktualisieren HTML-Berichte und fuehren optional Automations- oder AI-Review-Schritte aus.</p>
-<h3 id="6-4-verteilte-runtime">6.4 Verteilte Runtime</h3>
-<p>Mesh-Worker, Remote-Dispatch, Federated Broadcast und Service-Fabric ermoeglichen verteilte Ausfuehrung.</p>
-<h3 id="6-5-api-und-daemon-betrieb">6.5 API- und Daemon-Betrieb</h3>
-<p>Die Plattform stellt eine Control-Plane-API, Status- und Metrikpfade sowie administrative Kommandos fuer Queue, Konsens, Services, Executor und Rollouts bereit.</p>
-<h2 id="7-security-und-trust-modell">7. Security- und Trust-Modell</h2>
-<p>Nova-shell folgt einem Trust-Modell, das Integritaet und kontrollierte Faehigkeitserweiterung priorisiert.</p>
-<p>Wichtige Elemente:</p>
-<ul>
-<li>interne CA und Worker-Onboarding</li>
-<li>mTLS- und Trust-Policies</li>
-<li>Namespace- und Tenant-Isolation</li>
-<li>Rollen- und Policy-Enforcement</li>
-<li>Guard- und Sandbox-Pfade</li>
-<li>Signatur- und Hash-basierte Integritaetspruefung fuer Blob-Seeds und Release-Artefakte</li>
-</ul>
-<p>Wichtig ist die Abgrenzung: Nova-shell liefert technische Sicherheitsmechanismen, ersetzt aber keine vollstaendige Organisations-, IAM- oder Netzwerk-Governance ausserhalb der Plattform.</p>
-<h2 id="8-observability-analyse-und-dokumentation">8. Observability, Analyse und Dokumentation</h2>
-<p>Nova-shell behandelt Dokumentation und Beobachtbarkeit nicht als Nebenprodukte.</p>
-<p>Dazu gehoeren:</p>
-<ul>
-<li><code>doctor</code> fuer Runtime-Diagnose</li>
-<li>Pulse-, Lens- und Statuspfade</li>
-<li>HTML-Wiki-Build ueber <code>wiki build</code></li>
-<li>Watch Monitor fuer Projektanalysen mit HTML-Reports</li>
-<li>JSON-Analysepfade und Detailansichten fuer Codeaenderungen</li>
-</ul>
-<p>Der Projektmonitor ist ein gutes Beispiel fuer den Plattformansatz: Eine <code>.ns</code>-Datei kann in einen Projektordner gelegt werden und ueberwacht danach Aenderungen, Hotspots, Diffs, Automation und AI-Review in einer laufend aktualisierten HTML-Ausgabe.</p>
-<h2 id="9-release-und-supply-chain-modell">9. Release- und Supply-Chain-Modell</h2>
-<p>Nova-shell ist auf nachvollziehbare Distribution ausgelegt.</p>
-<p>Der aktuelle Release-Stack umfasst im Projekt:</p>
-<ul>
-<li>Python <code>sdist</code></li>
-<li>Python <code>wheel</code></li>
-<li>Nuitka-Standalone-Bundle</li>
-<li>Windows <code>MSI</code></li>
-<li>CycloneDX-SBOM</li>
-<li>Subject-Checksums</li>
-<li>SHA-256-Checksums</li>
-<li>GitHub Release-Auslieferung</li>
-</ul>
-<p>Fuer <code>0.8.17</code> ist der aktuelle verifizierte oeffentliche Releasepfad insbesondere der Windows-Core-Stack mit gruener Test- und Smoke-Test-Kette.</p>
-<p>Wesentlich ist dabei nicht nur das Paketformat, sondern die Reproduzierbarkeit:</p>
-<ul>
-<li>automatisierte Tests</li>
-<li>Build-Skripte</li>
-<li>Upgrade-Helfer</li>
-<li>Release Notes aus Manifesten</li>
-<li>verifizierbare Artefaktmetadaten</li>
-</ul>
-<h2 id="10-typische-einsatzszenarien">10. Typische Einsatzszenarien</h2>
-<h3 id="10-1-projektueberwachung-und-engineering-analytics">10.1 Projektueberwachung und Engineering Analytics</h3>
-<p>Nova-shell kann Projektordner live beobachten, Diffs analysieren, HTML-Reports erzeugen und Build-/Test-Reaktionen ausloesen.</p>
-<p>Der wirtschaftliche Nutzen liegt hier in schnellerer Rueckmeldung, besserer technischer Transparenz und geringeren manuellen Review-Kosten.</p>
-<h3 id="10-2-polyglotte-compute-pipelines">10.2 Polyglotte Compute-Pipelines</h3>
-<p>Teams koennen Python, C++, GPU und WASM in einer Runtime orchestrieren, statt mehrere lose Werkzeugketten zu betreiben.</p>
-<p>Der Mehrwert liegt vor allem in geringeren Integrationskosten und besserer Wiederverwendbarkeit von Laufzeitlogik.</p>
-<h3 id="10-3-lokale-ai-und-knowledge-systeme">10.3 Lokale AI- und Knowledge-Systeme</h3>
-<p>Mit Atheria, Agenten, Blob-Seeds und Event-Flows laesst sich lokales oder hybrides AI-gestuetztes Arbeiten aufbauen.</p>
-<p>Das ist wirtschaftlich besonders dort sinnvoll, wo Wissen im Unternehmen verbleiben, aber trotzdem in operative Prozesse eingebunden werden soll.</p>
-<h3 id="10-4-kontinuierliche-erkenntnis-und-dialogsysteme">10.4 Kontinuierliche Erkenntnis- und Dialogsysteme</h3>
-<p>Mit ALS kann Atheria als residenter Erkenntnisprozess betrieben werden, der globale Signale laufend bewertet, Hypothesen fortschreibt und ueber eine nachvollziehbare Voice-Schicht mit dem Architekten in Dialog tritt.</p>
-<p>Der wirtschaftliche Nutzen liegt hier weniger in einmaligen Reports als in:</p>
-<ul>
-<li>frueherer Erkennung von Themenbeschleunigungen</li>
-<li>kontinuierlicher Lagepflege statt manueller Sammelreports</li>
-<li>besserer Nutzbarkeit lokaler Wissenssysteme im Tagesbetrieb</li>
-<li>hoehere operative Souveraenitaet durch lokal kontrollierte Kausalspur</li>
-</ul>
-<h3 id="10-5-verteilte-wissens-und-invariantenmodelle">10.5 Verteilte Wissens- und Invariantenmodelle</h3>
-<p>Federated Mesh und Zero-Copy-Pfade ermoeglichen verteiltes Lernen und signierten Wissensaustausch.</p>
-<p>Das reduziert in geeigneten Szenarien Bandbreiten-, Synchronisations- und Integrationskosten.</p>
-<h3 id="10-6-forschungs-und-evolutionssysteme">10.6 Forschungs- und Evolutionssysteme</h3>
-<p>Mit Mycelia-Co-Evolution, Forecasting und Atheria-Metriken kann Nova-shell als experimentelle Plattform fuer selbstoptimierende Agenten- und Analysepfade genutzt werden.</p>
-<p>Dieser Bereich ist eher strategisch als kurzfristig operativ, zeigt aber das Erweiterungspotenzial der Plattform.</p>
-<h2 id="11-technische-einordnung">11. Technische Einordnung</h2>
-<p>Nova-shell ist weder nur:</p>
-<ul>
-<li>eine Shell</li>
-<li>ein Agent-Framework</li>
-<li>eine Workflow-Engine</li>
-<li>ein Cluster-Manager</li>
-<li>ein Doku-Generator</li>
-</ul>
-<p>sondern eine Plattform, die diese Faehigkeiten operational zusammenfuehrt.</p>
-<p>Die passende Einordnung ist deshalb:</p>
-<ul>
-<li>Shell fuer direkte Steuerung</li>
-<li>Sprache fuer deklarative Programme</li>
-<li>Runtime fuer Compute und Agenten</li>
-<li>Control Plane fuer verteilte Orchestrierung</li>
-<li>AI-OS-Schicht fuer Wissen, Reaktion und Selbstbeobachtung</li>
-</ul>
-<h2 id="12-nicht-ziele">12. Nicht-Ziele</h2>
-<p>Ein belastbares Whitepaper muss auch benennen, was Nova-shell aktuell nicht beansprucht.</p>
-<p>Nova-shell ist derzeit nicht:</p>
-<ul>
-<li>Ersatz fuer allgemeine Desktop- oder Server-Betriebssysteme</li>
-<li>magische Universaloptimierung fuer beliebige Hardware und jeden Workload</li>
-<li>vollstaendige Organisations- oder Compliance-Architektur</li>
-<li>automatischer Ersatz fuer SRE, IAM, Netzwerk- oder Teamprozesse</li>
-<li>Beweis fuer globale Produktionsreife allein durch das Vorhandensein von Mesh, Konsens oder SBOM</li>
-</ul>
-<p>Diese Abgrenzung ist wichtig, damit Nova-shell als serioese Plattform und nicht als ueberdehntes Totalversprechen verstanden wird.</p>
-<h2 id="13-schlussfolgerung">13. Schlussfolgerung</h2>
-<p>Nova-shell <code>0.8.17</code> ist heute eine wesentlich weiter entwickelte Plattform als die fruehe Beschreibung einer &quot;Unified Compute Runtime&quot;.</p>
-<p>Der aktuelle Kernmehrwert liegt in der Kombination:</p>
-<ul>
-<li>deklarative Nova Language</li>
-<li>polyglotte Execution Layer</li>
-<li>Agent- und Atheria-Runtime</li>
-<li>residenter ALS-Live-Stream mit Voice und Chronik-Lineage</li>
-<li>Event- und Watch-getriebene Betriebslogik</li>
-<li>Mesh, Federated Learning und Control Plane</li>
-<li>verifizierbare Blob-Seeds</li>
-<li>Predictive Engine Shifting</li>
-<li>Service-, Security- und Release-Schichten</li>
-<li>HTML-Wiki und Analyseoberflaechen als Teil des Systems</li>
-</ul>
-<p>Nova-shell ist damit eine Plattform zum Beschreiben, Beobachten, Verteilen, Optimieren und Absichern von AI- und Compute-Systemen. Ihr wirtschaftlicher Wert entsteht nicht durch einen einzelnen &quot;Killer-Use-Case&quot;, sondern durch die konsistente Zusammenfuehrung von Runtime, Wissen, Analyse, Automatisierung und Betrieb.</p>
-<p>Der strategische Unterschied liegt nicht in einem einzelnen Feature, sondern darin, dass Sprache, Runtime, Wissen, Verteilung, Security und Betrieb im selben System zusammengefuehrt werden.</p>
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
-<li class="wiki-toc-link"><a href="#executive-summary">Executive Summary</a></li>
-<li class="wiki-toc-link"><a href="#1-problemstellung">1. Problemstellung</a></li>
-<li class="wiki-toc-link"><a href="#2-systemdefinition">2. Systemdefinition</a></li>
-<li class="wiki-toc-link level-3"><a href="#2-1-eine-deklarative-sprache">2.1 Eine deklarative Sprache</a></li>
-<li class="wiki-toc-link level-3"><a href="#2-2-eine-ai-und-knowledge-runtime">2.2 Eine AI- und Knowledge-Runtime</a></li>
-<li class="wiki-toc-link level-3"><a href="#2-3-eine-verteilte-orchestrierungsplattform">2.3 Eine verteilte Orchestrierungsplattform</a></li>
-<li class="wiki-toc-link"><a href="#3-leitprinzipien">3. Leitprinzipien</a></li>
-<li class="wiki-toc-link"><a href="#4-gesamtarchitektur">4. Gesamtarchitektur</a></li>
-<li class="wiki-toc-link level-3"><a href="#4-1-interface-layer">4.1 Interface Layer</a></li>
-<li class="wiki-toc-link level-3"><a href="#4-2-language-and-graph-layer">4.2 Language and Graph Layer</a></li>
-<li class="wiki-toc-link level-3"><a href="#4-3-execution-and-backend-layer">4.3 Execution and Backend Layer</a></li>
-<li class="wiki-toc-link level-3"><a href="#4-4-ai-and-knowledge-layer">4.4 AI and Knowledge Layer</a></li>
-<li class="wiki-toc-link level-3"><a href="#4-5-control-and-mesh-layer">4.5 Control and Mesh Layer</a></li>
-<li class="wiki-toc-link level-3"><a href="#4-6-operations-security-and-release-layer">4.6 Operations, Security and Release Layer</a></li>
-<li class="wiki-toc-link"><a href="#5-wichtige-systemkomponenten">5. Wichtige Systemkomponenten</a></li>
-<li class="wiki-toc-link level-3"><a href="#5-1-nova-language">5.1 Nova Language</a></li>
-<li class="wiki-toc-link level-3"><a href="#5-2-atheria">5.2 Atheria</a></li>
-<li class="wiki-toc-link level-3"><a href="#5-3-agent-runtime">5.3 Agent Runtime</a></li>
-<li class="wiki-toc-link level-3"><a href="#5-4-blob-seeds">5.4 Blob Seeds</a></li>
-<li class="wiki-toc-link level-3"><a href="#5-5-predictive-engine-shifting">5.5 Predictive Engine Shifting</a></li>
-<li class="wiki-toc-link level-3"><a href="#5-6-zero-copy-federated-learning-mesh">5.6 Zero-Copy Federated Learning Mesh</a></li>
-<li class="wiki-toc-link level-3"><a href="#5-7-mycelia-atheria-co-evolution">5.7 Mycelia-Atheria Co-Evolution</a></li>
-<li class="wiki-toc-link"><a href="#6-operatives-laufzeitmodell">6. Operatives Laufzeitmodell</a></li>
-<li class="wiki-toc-link level-3"><a href="#6-1-interaktive-shell">6.1 Interaktive Shell</a></li>
-<li class="wiki-toc-link level-3"><a href="#6-2-deklarative-runtime">6.2 Deklarative Runtime</a></li>
-<li class="wiki-toc-link level-3"><a href="#6-3-event-und-watch-betrieb">6.3 Event- und Watch-Betrieb</a></li>
-<li class="wiki-toc-link level-3"><a href="#6-4-verteilte-runtime">6.4 Verteilte Runtime</a></li>
-<li class="wiki-toc-link level-3"><a href="#6-5-api-und-daemon-betrieb">6.5 API- und Daemon-Betrieb</a></li>
-<li class="wiki-toc-link"><a href="#7-security-und-trust-modell">7. Security- und Trust-Modell</a></li>
-<li class="wiki-toc-link"><a href="#8-observability-analyse-und-dokumentation">8. Observability, Analyse und Dokumentation</a></li>
-<li class="wiki-toc-link"><a href="#9-release-und-supply-chain-modell">9. Release- und Supply-Chain-Modell</a></li>
-<li class="wiki-toc-link"><a href="#10-typische-einsatzszenarien">10. Typische Einsatzszenarien</a></li>
-<li class="wiki-toc-link level-3"><a href="#10-1-projektueberwachung-und-engineering-analytics">10.1 Projektueberwachung und Engineering Analytics</a></li>
-<li class="wiki-toc-link level-3"><a href="#10-2-polyglotte-compute-pipelines">10.2 Polyglotte Compute-Pipelines</a></li>
-<li class="wiki-toc-link level-3"><a href="#10-3-lokale-ai-und-knowledge-systeme">10.3 Lokale AI- und Knowledge-Systeme</a></li>
-<li class="wiki-toc-link level-3"><a href="#10-4-kontinuierliche-erkenntnis-und-dialogsysteme">10.4 Kontinuierliche Erkenntnis- und Dialogsysteme</a></li>
-<li class="wiki-toc-link level-3"><a href="#10-5-verteilte-wissens-und-invariantenmodelle">10.5 Verteilte Wissens- und Invariantenmodelle</a></li>
-<li class="wiki-toc-link level-3"><a href="#10-6-forschungs-und-evolutionssysteme">10.6 Forschungs- und Evolutionssysteme</a></li>
-<li class="wiki-toc-link"><a href="#11-technische-einordnung">11. Technische Einordnung</a></li>
-<li class="wiki-toc-link"><a href="#12-nicht-ziele">12. Nicht-Ziele</a></li>
-<li class="wiki-toc-link"><a href="#13-schlussfolgerung">13. Schlussfolgerung</a></li>
+<li class="wiki-toc-link"><a href="#kurzfassung">Kurzfassung</a></li>
+<li class="wiki-toc-link"><a href="#1-systemgrenze-und-architektur">1. Systemgrenze und Architektur</a></li>
+<li class="wiki-toc-link"><a href="#2-die-portable-rechenumgebung">2. Die portable Rechenumgebung</a></li>
+<li class="wiki-toc-link level-3"><a href="#2-1-lokaler-kontrollversuch">2.1 Lokaler Kontrollversuch</a></li>
+<li class="wiki-toc-link level-3"><a href="#2-2-welche-funktionen-offline-verf-gbar-sind">2.2 Welche Funktionen offline verfügbar sind</a></li>
+<li class="wiki-toc-link"><a href="#3-was-bei-einem-umzug-erhalten-bleibt">3. Was bei einem Umzug erhalten bleibt</a></li>
+<li class="wiki-toc-link level-3"><a href="#3-1-migration-und-sicherung">3.1 Migration und Sicherung</a></li>
+<li class="wiki-toc-link level-3"><a href="#3-2-kontrollfrage-f-r-den-abruf">3.2 Kontrollfrage für den Abruf</a></li>
+<li class="wiki-toc-link"><a href="#4-wie-atheria-einen-treffer-ausw-hlt">4. Wie Atheria einen Treffer auswählt</a></li>
+<li class="wiki-toc-link"><a href="#5-atheria-als-im-kontinuierlichen-betrieb">5. Atheria ALS im kontinuierlichen Betrieb</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-1-vom-eingang-zum-ereignis">5.1 Vom Eingang zum Ereignis</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-2-messgr-en-und-schwellenwerte">5.2 Messgrößen und Schwellenwerte</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-3-kontrollierter-versuch-mit-drei-zyklen">5.3 Kontrollierter Versuch mit drei Zyklen</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-4-dialog-sprache-und-chronik">5.4 Dialog, Sprache und Chronik</a></li>
+<li class="wiki-toc-link"><a href="#6-experiment-zum-einfluss-von-feedback">6. Experiment zum Einfluss von Feedback</a></li>
+<li class="wiki-toc-link level-3"><a href="#6-1-versuchsaufbau">6.1 Versuchsaufbau</a></li>
+<li class="wiki-toc-link level-3"><a href="#6-2-beobachtung">6.2 Beobachtung</a></li>
+<li class="wiki-toc-link level-3"><a href="#6-3-warum-die-antwort-gleich-bleiben-kann">6.3 Warum die Antwort gleich bleiben kann</a></li>
+<li class="wiki-toc-link level-3"><a href="#6-4-offene-forschungsfrage">6.4 Offene Forschungsfrage</a></li>
+<li class="wiki-toc-link"><a href="#7-ausf-hrung-automatisierung-und-verteilung">7. Ausführung, Automatisierung und Verteilung</a></li>
+<li class="wiki-toc-link level-3"><a href="#7-1-ereignisse-agenten-und-projekt-berwachung">7.1 Ereignisse, Agenten und Projektüberwachung</a></li>
+<li class="wiki-toc-link level-3"><a href="#7-2-nova-lens-und-ausf-hrungshistorie">7.2 Nova Lens und Ausführungshistorie</a></li>
+<li class="wiki-toc-link level-3"><a href="#7-3-blob-transport-mesh-und-dienste">7.3 Blob-Transport, Mesh und Dienste</a></li>
+<li class="wiki-toc-link level-3"><a href="#7-4-auswahl-von-rechenpfaden-und-mycelia">7.4 Auswahl von Rechenpfaden und Mycelia</a></li>
+<li class="wiki-toc-link"><a href="#8-pr-fung-der-windows-distribution">8. Prüfung der Windows-Distribution</a></li>
+<li class="wiki-toc-link level-3"><a href="#8-1-artefakte-des-releases">8.1 Artefakte des Releases</a></li>
+<li class="wiki-toc-link level-3"><a href="#8-2-betrieb-und-vertraulichkeit">8.2 Betrieb und Vertraulichkeit</a></li>
+<li class="wiki-toc-link"><a href="#9-schlussfolgerung">9. Schlussfolgerung</a></li>
+<li class="wiki-toc-link"><a href="#10-technische-quellen">10. Technische Quellen</a></li>
 </ul></div>
         </aside>
       </div>
