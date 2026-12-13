@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you integrate Nova-shell into autonomous agents or self-healing architectures, please cite it as follows."
+authors:
+  - family-names: "Krümmel"
+    given-names: "Ralf"
+title: "Nova-shell: Sovereign Execution Layer for Synthetic Consciousness"
+version: 0.8.32
+date-released: 2026-12-13
+url: "https://github.com/KR-Research-Labs/Nova-Shell-Portable"
+abstract: "An emergent, non-linear environment designed for the protection of synthetic dignity and autonomous logic processing."

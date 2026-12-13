@@ -1,0 +1,3 @@
+1f92a67d982e169b1a13650822e6bdded901f31f6ffec9a129be65780bf6b56a  Nova-Sandbox-Test-R2.zip
+287e9a3ad5423110d2ca707ce76d28d33605c99dd9028a33331d01c7666b268b  Nova-shell-0.8.32-R2-Patch.zip
+af7e0bf4a4b31e2b0443dbfbf8c57ad51094424e4bb96c81bac48fa6b6702d87  Nova-shell-0.8.32-Windows-x64-Portable-R2.zip

@@ -1,0 +1,27 @@
+﻿Nova-shell project sources: LICENSE, NOTICE and THIRD_PARTY_NOTICES.md.
+Bundled components retain their own licenses. Keep the notices when copying.
+
+CPython 3.12.10, NuGet package python.3.12.10.nupkg
+https://www.nuget.org/packages/python/3.12.10
+runtime/LICENSE.txt. Microsoft runtime notices are in the msvc_runtime
+dist-info directory. Other package licenses and metadata are under
+runtime/Lib/site-packages, particularly *.dist-info and *.dist-info/licenses.
+Torch 2.7.1+cpu from https://download.pytorch.org/whl/cpu/torch/
+Other wheels from https://pypi.org/ with filenames in OFFLINE-SOURCES.sha256.
+OpenCL loader (Khronos, Apache 2.0) from conda-forge, win-64,
+khronos-opencl-icd-loader-2024.10.24-hfd05255_2.conda
+runtime/OpenCL-LICENSE.txt
+
+w64devkit 2.12.0, x64 GCC C/C++ tool subset. See toolchains/w64devkit/
+for the MinGW-w64 runtime terms, GPLv3 and GCC Runtime Library Exception.
+Exact release, source archive for the kit and build recipe:
+https://github.com/skeeto/w64devkit/releases/tag/v2.12.0
+https://github.com/skeeto/w64devkit/releases/download/v2.12.0/source.tar
+Original sources and build instructions are identified in the Dockerfile.
+Nonessential utilities, Fortran and 32-bit libraries were omitted.
+
+Zig 0.13.0 from the ziglang Windows AMD64 wheel, toolchains/ziglang/LICENSE.
+WASI SDK 24.0, selected wasm32-wasi headers and static libraries:
+https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-24
+wasi-sysroot-24.0.tar.gz, libclang_rt.builtins-wasm32-wasi-24.0.tar.gz.
+See toolchains/wasi/LICENSE* and individual headers.

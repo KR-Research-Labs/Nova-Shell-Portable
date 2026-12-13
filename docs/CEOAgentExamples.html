@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Nova-shell wiki builder">
+  <title>CEO Agent Examples | Nova-shell Wiki</title>
+  <link rel="stylesheet" href="assets/wiki.css">
+</head>
+<body>
+  <div class="wiki-shell">
+    <aside class="wiki-sidebar" data-sidebar>
+      <div class="wiki-brand">
+        <a href="Home.html">Nova-shell Wiki</a>
+        <p>HTML documentation for the Nova-shell platform.</p>
+      </div>
+      <label class="wiki-search">
+        <span>Search</span>
+        <input type="search" placeholder="Find pages, classes, methods..." data-wiki-search>
+      </label>
+      <div class="wiki-search-results" data-search-results></div>
+      <nav class="wiki-nav">
+        <section class="wiki-nav-section">
+<h2>Einstieg</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Installation.html" href="Installation.html">Installation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ProgrammingWithNovaShell.html" href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsCreate.html" href="nsCreate.html">nsCreate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsReference.html" href="nsReference.html">nsReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsPatterns.html" href="nsPatterns.html">nsPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSemantics.html" href="NovaSemantics.html">NovaSemantics</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Nutzung</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaCLI.html" href="NovaCLI.html">NovaCLI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ProgrammingWithNovaShell.html" href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ShellCommandReference.html" href="ShellCommandReference.html">ShellCommandReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLens.html" href="NovaLens.html">NovaLens</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensForDevelopers.html" href="LensForDevelopers.html">LensForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensTroubleshooting.html" href="LensTroubleshooting.html">LensTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensRecipes.html" href="LensRecipes.html">LensRecipes</a></li>
+<li><a class="wiki-nav-link" data-nav-href="APIReference.html" href="APIReference.html">APIReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_index.html" href="examples_index.html">examples_index</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples.html" href="examples.html">examples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_quickstart.html" href="examples_quickstart.html">examples_quickstart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_by_level.html" href="examples_by_level.html">examples_by_level</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_matrix.html" href="examples_matrix.html">examples_matrix</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ExamplesAndRecipes.html" href="ExamplesAndRecipes.html">ExamplesAndRecipes</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link active" data-nav-href="CEOAgentExamples.html" href="CEOAgentExamples.html">CEOAgentExamples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgents.html" href="StandaloneSkillAgents.html">StandaloneSkillAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgentsForDevelopers.html" href="StandaloneSkillAgentsForDevelopers.html">StandaloneSkillAgentsForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NSBlobGenerator.html" href="NSBlobGenerator.html">NSBlobGenerator</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSynthPredictiveEngineShifting.html" href="NovaSynthPredictiveEngineShifting.html">NovaSynthPredictiveEngineShifting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ZeroCopyFederatedLearningMesh.html" href="ZeroCopyFederatedLearningMesh.html">ZeroCopyFederatedLearningMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="MyceliaAtheriaCoEvolution.html" href="MyceliaAtheriaCoEvolution.html">MyceliaAtheriaCoEvolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaContinuousEvolutionAndLiveStream.html" href="AtheriaContinuousEvolutionAndLiveStream.html">AtheriaContinuousEvolutionAndLiveStream</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaVoice.html" href="AtheriaVoice.html">AtheriaVoice</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaALSForDevelopers.html" href="AtheriaALSForDevelopers.html">AtheriaALSForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitor.html" href="WatchMonitor.html">WatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemGuardMonitor.html" href="SystemGuardMonitor.html">SystemGuardMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorQuickStart.html" href="WatchMonitorQuickStart.html">WatchMonitorQuickStart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorReportReference.html" href="WatchMonitorReportReference.html">WatchMonitorReportReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorAutomationAndAI.html" href="WatchMonitorAutomationAndAI.html">WatchMonitorAutomationAndAI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorTroubleshooting.html" href="WatchMonitorTroubleshooting.html">WatchMonitorTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Tutorials.html" href="Tutorials.html">Tutorials</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialTechnologyRadar.html" href="TutorialTechnologyRadar.html">TutorialTechnologyRadar</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialMultiAgentCluster.html" href="TutorialMultiAgentCluster.html">TutorialMultiAgentCluster</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialLMStudioIntegration.html" href="TutorialLMStudioIntegration.html">TutorialLMStudioIntegration</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialBlobSeeds.html" href="TutorialBlobSeeds.html">TutorialBlobSeeds</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialPredictiveFederatedCoevolution.html" href="TutorialPredictiveFederatedCoevolution.html">TutorialPredictiveFederatedCoevolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialAtheriaALS.html" href="TutorialAtheriaALS.html">TutorialAtheriaALS</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialProjectWatchMonitor.html" href="TutorialProjectWatchMonitor.html">TutorialProjectWatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialStandaloneSkillAgents.html" href="TutorialStandaloneSkillAgents.html">TutorialStandaloneSkillAgents</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Architektur</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Architecture.html" href="Architecture.html">Architecture</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemOverview.html" href="SystemOverview.html">SystemOverview</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ComponentModel.html" href="ComponentModel.html">ComponentModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ExecutionModel.html" href="ExecutionModel.html">ExecutionModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DataFlow.html" href="DataFlow.html">DataFlow</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLanguage.html" href="NovaLanguage.html">NovaLanguage</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsCreate.html" href="nsCreate.html">nsCreate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsReference.html" href="nsReference.html">nsReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsPatterns.html" href="nsPatterns.html">nsPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaDecisionSystem.html" href="NovaDecisionSystem.html">NovaDecisionSystem</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSemantics.html" href="NovaSemantics.html">NovaSemantics</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaRuntime.html" href="NovaRuntime.html">NovaRuntime</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLens.html" href="NovaLens.html">NovaLens</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaGraphEngine.html" href="NovaGraphEngine.html">NovaGraphEngine</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaPlanner.html" href="NovaPlanner.html">NovaPlanner</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ParserAndASTReference.html" href="ParserAndASTReference.html">ParserAndASTReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="RuntimeMethodReference.html" href="RuntimeMethodReference.html">RuntimeMethodReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ClassReference.html" href="ClassReference.html">ClassReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="CodeReferenceIndex.html" href="CodeReferenceIndex.html">CodeReferenceIndex</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensForDevelopers.html" href="LensForDevelopers.html">LensForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensRecipes.html" href="LensRecipes.html">LensRecipes</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Plattformfunktionen</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="NovaAgents.html" href="NovaAgents.html">NovaAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link active" data-nav-href="CEOAgentExamples.html" href="CEOAgentExamples.html">CEOAgentExamples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgents.html" href="StandaloneSkillAgents.html">StandaloneSkillAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgentsForDevelopers.html" href="StandaloneSkillAgentsForDevelopers.html">StandaloneSkillAgentsForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaMesh.html" href="NovaMesh.html">NovaMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NSBlobGenerator.html" href="NSBlobGenerator.html">NSBlobGenerator</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSynthPredictiveEngineShifting.html" href="NovaSynthPredictiveEngineShifting.html">NovaSynthPredictiveEngineShifting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ZeroCopyFederatedLearningMesh.html" href="ZeroCopyFederatedLearningMesh.html">ZeroCopyFederatedLearningMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="MyceliaAtheriaCoEvolution.html" href="MyceliaAtheriaCoEvolution.html">MyceliaAtheriaCoEvolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaContinuousEvolutionAndLiveStream.html" href="AtheriaContinuousEvolutionAndLiveStream.html">AtheriaContinuousEvolutionAndLiveStream</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaVoice.html" href="AtheriaVoice.html">AtheriaVoice</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaALSForDevelopers.html" href="AtheriaALSForDevelopers.html">AtheriaALSForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSensors.html" href="NovaSensors.html">NovaSensors</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaMemory.html" href="NovaMemory.html">NovaMemory</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaTools.html" href="NovaTools.html">NovaTools</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Entwicklung und Betrieb</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="DevelopmentGuide.html" href="DevelopmentGuide.html">DevelopmentGuide</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PageTemplate.html" href="PageTemplate.html">PageTemplate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="RepositoryStructure.html" href="RepositoryStructure.html">RepositoryStructure</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Testing.html" href="Testing.html">Testing</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">BuildAndRelease</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitor.html" href="WatchMonitor.html">WatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemGuardMonitor.html" href="SystemGuardMonitor.html">SystemGuardMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorReportReference.html" href="WatchMonitorReportReference.html">WatchMonitorReportReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorAutomationAndAI.html" href="WatchMonitorAutomationAndAI.html">WatchMonitorAutomationAndAI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SecurityModel.html" href="SecurityModel.html">SecurityModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PerformanceAndScaling.html" href="PerformanceAndScaling.html">PerformanceAndScaling</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Troubleshooting.html" href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensTroubleshooting.html" href="LensTroubleshooting.html">LensTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Roadmap.html" href="Roadmap.html">Roadmap</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Contributing.html" href="Contributing.html">Contributing</a></li>
+<li><a class="wiki-nav-link" data-nav-href="License.html" href="License.html">License</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Theorie</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Research.html" href="Research.html">Research</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AIOSConcept.html" href="AIOSConcept.html">AIOSConcept</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Whitepaper.html" href="Whitepaper.html">Whitepaper</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Was-es-Ist.html" href="Was-es-Ist.html">Was-es-Ist</a></li>
+<li><a class="wiki-nav-link" data-nav-href="wirtschaftlicher_nutzen.html" href="wirtschaftlicher_nutzen.html">wirtschaftlicher_nutzen</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AgentSystems.html" href="AgentSystems.html">AgentSystems</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Glossary.html" href="Glossary.html">Glossary</a></li>
+<li><a class="wiki-nav-link" data-nav-href="FAQ.html" href="FAQ.html">FAQ</a></li>
+</ul></section>
+      </nav>
+    </aside>
+    <main class="wiki-main">
+      <header class="wiki-header">
+        <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
+        <div class="wiki-header-copy">
+          <span class="wiki-kicker">Nova-shell Documentation</span>
+          <h1>CEO Agent Examples</h1>
+          <p>Source: CEOAgentExamples.md</p>
+        </div>
+      </header>
+      <div class="wiki-layout">
+        <article class="wiki-article">
+          <h1 id="ceo-agent-examples">CEO Agent Examples</h1>
+<h2 id="zweck">Zweck</h2>
+<p>Diese Seite beschreibt den Ordner <code>examples/CEO_ns</code>.</p>
+<p>Der Ordner enthaelt inzwischen nicht mehr nur ein loses Agentenbeispiel, sondern ein kleines CEO-orientiertes Operating System fuer Nova-shell:</p>
+<ul>
+<li>klar getrennte Rollen-Agenten fuer interaktive Arbeit</li>
+<li>ein deterministisches CEO-Decision-System als <code>.ns</code>-Flow</li>
+<li>eine kontinuierliche Laufzeit fuer wiederholte CEO-Zyklen</li>
+<li>persistente Reports und Statusartefakte</li>
+</ul>
+<p>Wichtig:</p>
+<blockquote><p>Der eigentliche &quot;CEO&quot; ist hier nicht ein einzelner Agent, sondern das zusammengesetzte Decision System aus Signalen, Governance, gewichteter Entscheidungslogik, Execution und Feedback.</p></blockquote>
+<h2 id="was-jetzt-real-implementiert-ist">Was jetzt real implementiert ist</h2>
+<p>Der aktuelle Stand deckt die wesentlichen Bausteine eines operativen Steuerungssystems ab:</p>
+<ul>
+<li><code>Domain Model</code></li>
+<li><code>Signal-System</code></li>
+<li><code>Strategy</code>, <code>Risk</code>, <code>Capital</code>, <code>Operations</code></li>
+<li><code>Consensus</code> mit gewichteter Entscheidung</li>
+<li><code>Execution</code></li>
+<li><code>Memory</code> und <code>Feedback</code></li>
+<li><code>Governance / Policy</code></li>
+<li><code>Continuous Operation</code></li>
+</ul>
+<p>Das ist kein Chatbot und auch kein reines Vorschlagssystem. Der Lifecycle verarbeitet strukturierte Eingaben, trifft eine regelgebundene Entscheidung und schreibt daraus verbindliche Runtime-Artefakte.</p>
+<h2 id="explizite-muster-in-diesem-ordner">Explizite Muster in diesem Ordner</h2>
+<p>Der Ordner zeigt weiterhin drei Architekturpattern:</p>
+<ul>
+<li><code>Agent Bundle Pattern</code></li>
+<li><code>Flow Pattern</code></li>
+<li><code>Lifecycle Pattern</code></li>
+</ul>
+<p>Zusaetzlich ist er jetzt ein konkretes Beispiel fuer ein <code>Decision System Pattern</code>.</p>
+<h2 id="enthaltene-dateien">Enthaltene Dateien</h2>
+<h3 id="rollen-agenten">Rollen-Agenten</h3>
+<ul>
+<li><code>examples/CEO_ns/CEO_Core.ns</code></li>
+<li><code>examples/CEO_ns/StrategyAgent.ns</code></li>
+<li><code>examples/CEO_ns/RiskAgent.ns</code></li>
+<li><code>examples/CEO_ns/CapitalAgent.ns</code></li>
+<li><code>examples/CEO_ns/OperationsAgent.ns</code></li>
+<li><code>examples/CEO_ns/ConsensusLayer.ns</code></li>
+<li><code>examples/CEO_ns/NarrativeAgent.ns</code></li>
+<li><code>examples/CEO_ns/ExecutionDispatcher.ns</code></li>
+</ul>
+<h3 id="operativer-lifecycle">Operativer Lifecycle</h3>
+<ul>
+<li><code>examples/CEO_ns/CEO_Lifecycle.ns</code></li>
+<li><code>examples/CEO_ns/ceo_runtime_helper.py</code></li>
+<li><code>examples/CEO_ns/ceo_continuous_runtime.py</code></li>
+</ul>
+<h3 id="beispieldaten">Beispieldaten</h3>
+<ul>
+<li><code>examples/CEO_ns/internal_telemetry.json</code></li>
+<li><code>examples/CEO_ns/external_market_signals.json</code></li>
+<li><code>examples/CEO_ns/event_signals.json</code></li>
+<li><code>examples/CEO_ns/policy_overrides.json</code></li>
+</ul>
+<h2 id="domain-model">Domain Model</h2>
+<p>Der CEO-Lifecycle arbeitet mit einem strukturierten Zustandsmodell. Die Runtime fuehrt unter anderem diese Bereiche:</p>
+<ul>
+<li><code>capital</code></li>
+<li><code>liquidity</code></li>
+<li><code>burn_rate</code></li>
+<li><code>allocations</code></li>
+<li><code>operations</code></li>
+<li><code>capacity</code></li>
+<li><code>utilization</code></li>
+<li><code>bottlenecks</code></li>
+<li><code>strategy</code></li>
+<li><code>active_initiatives</code></li>
+<li><code>priorities</code></li>
+<li><code>horizon</code></li>
+<li><code>risk</code></li>
+<li><code>exposure</code></li>
+<li><code>volatility</code></li>
+<li><code>critical_flags</code></li>
+<li><code>market</code></li>
+<li><code>demand</code></li>
+<li><code>signals</code></li>
+<li><code>opportunities</code></li>
+<li><code>policy</code></li>
+<li><code>decisions_history</code></li>
+<li><code>execution_log</code></li>
+</ul>
+<p>Damit arbeitet der Lifecycle nicht nur mit Text, sondern mit einem expliziten Realitaetsmodell.</p>
+<h2 id="signal-system">Signal-System</h2>
+<p>Das Input-System ist bewusst signalorientiert. Aktuell kommen die Daten aus drei Quellen:</p>
+<ul>
+<li>interne Telemetrie</li>
+<li>externe Marktsignale</li>
+<li>Event-Signale</li>
+</ul>
+<p>Alle Quellen werden in ein gemeinsames Signalformat normalisiert:</p>
+<pre><code class="language-text">signal:
+  signal_id
+  type
+  severity
+  domain
+  source
+  title
+  summary
+  metrics
+  payload
+  timestamp</code></pre>
+<p>Dadurch koennen spaeter weitere Quellen hinzukommen, ohne die Entscheidungslogik neu schreiben zu muessen.</p>
+<h2 id="agent-bundle-pattern">Agent Bundle Pattern</h2>
+<p>Die Einzeldateien wie <code>StrategyAgent.ns</code> oder <code>OperationsAgent.ns</code> sind interaktive Agent-Bundles:</p>
+<ul>
+<li>eine Datei</li>
+<li>eine Rolle</li>
+<li>nach <code>ns.run</code> direkt per <code>agent run</code> nutzbar</li>
+</ul>
+<p>Das ist sinnvoll fuer:</p>
+<ul>
+<li>Exploration</li>
+<li>manuelle Gegenpruefung</li>
+<li>prototypische Diskussionen</li>
+<li>isolierte Rollen-Reviews</li>
+</ul>
+<p>Beispiel:</p>
+<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+ns.run .\examples\CEO_ns\OperationsAgent.ns
+agent run OperationsAgent &quot;GPU-Auslastung steigt ueber 87 Prozent, Partnerdruck nimmt zu.&quot;</code></pre>
+<h2 id="flow-pattern">Flow Pattern</h2>
+<p><code>CEO_Lifecycle.ns</code> ist der operative Flow.</p>
+<p>Er bildet die Kette</p>
+<pre><code class="language-text">input -&gt; transform -&gt; merge -&gt; decide -&gt; act -&gt; feedback</code></pre>
+<p>mit echten Zwischenartefakten ab:</p>
+<ul>
+<li><code>domain_state</code></li>
+<li><code>governed_state</code></li>
+<li><code>unified_signals</code></li>
+<li><code>strategy_packet</code></li>
+<li><code>risk_packet</code></li>
+<li><code>capital_packet</code></li>
+<li><code>operations_packet</code></li>
+<li><code>decision_packet</code></li>
+<li><code>execution_plan</code></li>
+<li><code>outcome_packet</code></li>
+<li><code>final_state</code></li>
+<li><code>ceo_report</code></li>
+<li><code>artifact_paths</code></li>
+</ul>
+<p>Damit ist die Kette nicht implizit, sondern im Runtime-Output und Graph nachvollziehbar.</p>
+<h2 id="lifecycle-pattern">Lifecycle Pattern</h2>
+<p>Der CEO-Flow endet nicht bei Analyse, sondern fuehrt eine komplette Lifecycle-Schleife aus:</p>
+<ol>
+<li>Signale laden und normalisieren</li>
+<li>Domain State aktualisieren</li>
+<li>Optionen generieren</li>
+<li>Risiko, Kapital und Operations bewerten</li>
+<li>Konsens und Entscheidung bilden</li>
+<li>Execution-Plan erzeugen</li>
+<li>State fortschreiben</li>
+<li>Outcome bewerten</li>
+<li>Feedback in den State zurueckschreiben</li>
+<li>Events emittieren</li>
+<li>Reports und Artefakte persistieren</li>
+</ol>
+<p>Genau dadurch wird aus einem Beispiel ein operatives Decision System.</p>
+<h2 id="entscheidungslogik">Entscheidungslogik</h2>
+<p>Die Entscheidung wird nicht einem LLM ueberlassen. Der CEO-Kern nutzt eine gewichtete Bewertungslogik.</p>
+<p>Aktuell:</p>
+<pre><code class="language-text">score =
+  (expected_gain * 0.4)
+  + (capital_feasibility * 0.2)
+  - (risk_score * 0.3)
+  + (operational_fit * 0.1)</code></pre>
+<p>Governance blockiert Optionen zusaetzlich, wenn:</p>
+<ul>
+<li>die Aktion verboten ist</li>
+<li>die Risikoschwelle ueberschritten wird</li>
+<li>die Kapitalgrenze ueberschritten wird</li>
+<li>der Kapitalplan nicht tragfaehig ist</li>
+</ul>
+<p>Damit bleibt die Struktur deterministisch, auch wenn Einzelagenten spaeter generativ erweitert werden.</p>
+<h2 id="governance-und-policies">Governance und Policies</h2>
+<p>Die Policy-Datei steuert die harten Grenzen:</p>
+<ul>
+<li><code>max_risk</code></li>
+<li><code>capital_limit</code></li>
+<li><code>minimum_runway_months</code></li>
+<li><code>forbidden_actions</code></li>
+</ul>
+<p>Diese Werte werden vor dem eigentlichen Zyklus in den State gemischt und anschliessend im <code>ConsensusLayer</code> erzwungen.</p>
+<h2 id="memory-und-feedback">Memory und Feedback</h2>
+<p>Nach jeder Entscheidung werden Laufzeitdaten fortgeschrieben:</p>
+<ul>
+<li><code>decisions_history</code></li>
+<li><code>execution_log</code></li>
+<li><code>last_decision</code></li>
+<li><code>last_execution</code></li>
+<li><code>last_outcome</code></li>
+</ul>
+<p>Der Outcome-Pfad ist:</p>
+<pre><code class="language-text">execution -&gt; outcome -&gt; feedback_update -&gt; final_state</code></pre>
+<p>Damit verbessert sich der Zustand des Systems ueber mehrere Zyklen hinweg, statt bei jedem Lauf bei Null zu beginnen.</p>
+<h2 id="event-system">Event-System</h2>
+<p>Der Lifecycle emittiert benannte Events:</p>
+<ul>
+<li><code>event.market.change</code></li>
+<li><code>event.capacity.limit</code></li>
+<li><code>event.capital.alert</code></li>
+<li><code>event.decision.made</code></li>
+<li><code>event.execution.done</code></li>
+<li><code>ceo_cycle_ready</code></li>
+</ul>
+<p>Zusatzlich sind Trigger auf:</p>
+<ul>
+<li><code>board.review</code></li>
+<li><code>ceo.tick</code></li>
+<li><code>event.market.change</code></li>
+</ul>
+<p>Damit kann das System sowohl manuell als auch eventgetrieben laufen.</p>
+<h2 id="continuous-operation">Continuous Operation</h2>
+<p>Die kontinuierliche Laufzeit liegt in:</p>
+<ul>
+<li><code>examples/CEO_ns/ceo_continuous_runtime.py</code></li>
+</ul>
+<p>Der Runner laedt <code>CEO_Lifecycle.ns</code>, emittiert <code>ceo.tick</code> und schreibt einen kompakten Laufzeitstatus nach:</p>
+<ul>
+<li><code>examples/CEO_ns/.nova_ceo/continuous_status.json</code></li>
+</ul>
+<p>Relevante Umgebungsvariablen:</p>
+<ul>
+<li><code>NOVA_CEO_ONESHOT</code></li>
+<li><code>NOVA_CEO_INTERVAL</code></li>
+</ul>
+<p>Beispiel:</p>
+<pre><code class="language-powershell">cd .\examples\CEO_ns
+$env:NOVA_CEO_ONESHOT = &quot;1&quot;
+python .\ceo_continuous_runtime.py</code></pre>
+<h2 id="persistente-artefakte">Persistente Artefakte</h2>
+<p>Jeder CEO-Zyklus schreibt unter <code>examples/CEO_ns/.nova_ceo/</code>:</p>
+<ul>
+<li><code>ceo_report.json</code></li>
+<li><code>ceo_report.html</code></li>
+<li><code>latest_execution.json</code></li>
+<li><code>ceo_state.json</code></li>
+<li><code>decision_history.jsonl</code></li>
+<li><code>continuous_status.json</code> bei Nutzung des Continuous-Runners</li>
+</ul>
+<p>Das sind keine bloessen Debug-Ausgaben, sondern die nachvollziehbare Ausfuehrungsspur des Systems.</p>
+<h2 id="schnellstart">Schnellstart</h2>
+<h3 id="1-gesamten-ceo-zyklus-ausfuehren">1. Gesamten CEO-Zyklus ausfuehren</h3>
+<pre><code class="language-powershell">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<p>Erwartung:</p>
+<ul>
+<li><code>flow: ceo_lifecycle</code></li>
+<li><code>context.outputs.decision_packet</code></li>
+<li><code>context.outputs.execution_plan</code></li>
+<li><code>context.outputs.final_state</code></li>
+<li><code>context.outputs.artifact_paths</code></li>
+</ul>
+<h3 id="2-html-report-ansehen">2. HTML-Report ansehen</h3>
+<p>Nach dem Lauf liegt der Report hier:</p>
+<pre><code class="language-text">examples/CEO_ns/.nova_ceo/ceo_report.html</code></pre>
+<h3 id="3-graph-rendern">3. Graph rendern</h3>
+<pre><code class="language-powershell">ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<p>Das ist der schnellste Weg, um die Struktur als gerichteten Ausfuehrungsgraphen zu verstehen.</p>
+<h3 id="4-einzelne-rolle-interaktiv-nutzen">4. Einzelne Rolle interaktiv nutzen</h3>
+<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;
+ns.run .\examples\CEO_ns\RiskAgent.ns
+agent run RiskAgent &quot;Ein Partner fordert Kapital, waehrend die Kapazitaet knapp wird.&quot;</code></pre>
+<h2 id="wichtiger-laufzeitunterschied">Wichtiger Laufzeitunterschied</h2>
+<p>Die Einzel-Agenten sind fuer interaktive Nutzung mit einem generativen Modell gedacht, typischerweise <code>LM Studio</code>.</p>
+<p>Der eigentliche CEO-Lifecycle arbeitet aktuell anders:</p>
+<ul>
+<li>die Rollenlogik fuer den Lifecycle ist in <code>ceo_runtime_helper.py</code> deterministisch modelliert</li>
+<li>dadurch bleibt der Flow testbar, reproduzierbar und governance-faehig</li>
+<li>generative Agenten koennen darum herum genutzt werden, sind aber nicht der</li>
+<p>harte Entscheidungskern</p>
+</ul>
+<p>Das ist absichtlich so. Die Entscheidung soll strukturell belastbar sein und nicht am freien Modelltext haengen.</p>
+<h2 id="typische-kommandos">Typische Kommandos</h2>
+<p>Lifecycle ausfuehren:</p>
+<pre><code class="language-powershell">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<p>Eventgetrieben erneut triggern:</p>
+<pre><code class="language-powershell">ns.run .\examples\CEO_ns\CEO_Lifecycle.ns
+event emit board.review &quot;quarterly-board-cycle&quot;</code></pre>
+<p>Graph ansehen:</p>
+<pre><code class="language-powershell">ns.graph .\examples\CEO_ns\CEO_Lifecycle.ns</code></pre>
+<p>Agentenbundle laden:</p>
+<pre><code class="language-powershell">ns.run .\examples\CEO_ns\StrategyAgent.ns
+agent list</code></pre>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="agent-run-liefert-keine-brauchbare-antwort"><code>agent run</code> liefert keine brauchbare Antwort</h3>
+<p>Dann ist meistens kein generativer Provider aktiv.</p>
+<p>Setze vorher:</p>
+<pre><code class="language-powershell">ai use lmstudio &lt;modellname&gt;</code></pre>
+<h3 id="ceo-lifecycle-ns-soll-ohne-externes-modell-laufen"><code>CEO_Lifecycle.ns</code> soll ohne externes Modell laufen</h3>
+<p>Das ist bereits der Standard. Der Lifecycle verwendet fuer seinen harten Entscheidungspfad keine freien Modellantworten.</p>
+<h3 id="ich-will-den-kontinuierlichen-modus-testen">Ich will den kontinuierlichen Modus testen</h3>
+<p>Nutze:</p>
+<pre><code class="language-powershell">cd .\examples\CEO_ns
+$env:NOVA_CEO_ONESHOT = &quot;1&quot;
+python .\ceo_continuous_runtime.py</code></pre>
+<p>Danach pruefen:</p>
+<pre><code class="language-text">examples/CEO_ns/.nova_ceo/continuous_status.json</code></pre>
+<h2 id="verwandte-seiten">Verwandte Seiten</h2>
+<ul>
+<li><a href="NovaDecisionSystem.html">NovaDecisionSystem</a></li>
+<li><a href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a href="NovaAgents.html">NovaAgents</a></li>
+<li><a href="ExamplesAndRecipes.html">ExamplesAndRecipes</a></li>
+<li><a href="NovaCLI.html">NovaCLI</a></li>
+<li><a href="nsReference.html">nsReference</a></li>
+<li><a href="nsPatterns.html">nsPatterns</a></li>
+</ul>
+        </article>
+        <aside class="wiki-toc">
+          <div class="wiki-toc-card"><h2>On this page</h2><ul>
+<li class="wiki-toc-link"><a href="#zweck">Zweck</a></li>
+<li class="wiki-toc-link"><a href="#was-jetzt-real-implementiert-ist">Was jetzt real implementiert ist</a></li>
+<li class="wiki-toc-link"><a href="#explizite-muster-in-diesem-ordner">Explizite Muster in diesem Ordner</a></li>
+<li class="wiki-toc-link"><a href="#enthaltene-dateien">Enthaltene Dateien</a></li>
+<li class="wiki-toc-link level-3"><a href="#rollen-agenten">Rollen-Agenten</a></li>
+<li class="wiki-toc-link level-3"><a href="#operativer-lifecycle">Operativer Lifecycle</a></li>
+<li class="wiki-toc-link level-3"><a href="#beispieldaten">Beispieldaten</a></li>
+<li class="wiki-toc-link"><a href="#domain-model">Domain Model</a></li>
+<li class="wiki-toc-link"><a href="#signal-system">Signal-System</a></li>
+<li class="wiki-toc-link"><a href="#agent-bundle-pattern">Agent Bundle Pattern</a></li>
+<li class="wiki-toc-link"><a href="#flow-pattern">Flow Pattern</a></li>
+<li class="wiki-toc-link"><a href="#lifecycle-pattern">Lifecycle Pattern</a></li>
+<li class="wiki-toc-link"><a href="#entscheidungslogik">Entscheidungslogik</a></li>
+<li class="wiki-toc-link"><a href="#governance-und-policies">Governance und Policies</a></li>
+<li class="wiki-toc-link"><a href="#memory-und-feedback">Memory und Feedback</a></li>
+<li class="wiki-toc-link"><a href="#event-system">Event-System</a></li>
+<li class="wiki-toc-link"><a href="#continuous-operation">Continuous Operation</a></li>
+<li class="wiki-toc-link"><a href="#persistente-artefakte">Persistente Artefakte</a></li>
+<li class="wiki-toc-link"><a href="#schnellstart">Schnellstart</a></li>
+<li class="wiki-toc-link level-3"><a href="#1-gesamten-ceo-zyklus-ausfuehren">1. Gesamten CEO-Zyklus ausfuehren</a></li>
+<li class="wiki-toc-link level-3"><a href="#2-html-report-ansehen">2. HTML-Report ansehen</a></li>
+<li class="wiki-toc-link level-3"><a href="#3-graph-rendern">3. Graph rendern</a></li>
+<li class="wiki-toc-link level-3"><a href="#4-einzelne-rolle-interaktiv-nutzen">4. Einzelne Rolle interaktiv nutzen</a></li>
+<li class="wiki-toc-link"><a href="#wichtiger-laufzeitunterschied">Wichtiger Laufzeitunterschied</a></li>
+<li class="wiki-toc-link"><a href="#typische-kommandos">Typische Kommandos</a></li>
+<li class="wiki-toc-link"><a href="#troubleshooting">Troubleshooting</a></li>
+<li class="wiki-toc-link level-3"><a href="#agent-run-liefert-keine-brauchbare-antwort">`agent run` liefert keine brauchbare Antwort</a></li>
+<li class="wiki-toc-link level-3"><a href="#ceo-lifecycle-ns-soll-ohne-externes-modell-laufen">`CEO_Lifecycle.ns` soll ohne externes Modell laufen</a></li>
+<li class="wiki-toc-link level-3"><a href="#ich-will-den-kontinuierlichen-modus-testen">Ich will den kontinuierlichen Modus testen</a></li>
+<li class="wiki-toc-link"><a href="#verwandte-seiten">Verwandte Seiten</a></li>
+</ul></div>
+        </aside>
+      </div>
+      <footer class="wiki-footer">
+        <p><a href="Home.html">Home</a> | <a href="QuickStart.html">QuickStart</a> | <a href="Architecture.html">Architecture</a> | <a href="NovaCLI.html">NovaCLI</a> | <a href="DevelopmentGuide.html">DevelopmentGuide</a> | <a href="FAQ.html">FAQ</a></p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    window.NOVA_WIKI = {
+      currentPage: "CEOAgentExamples.html",
+      searchIndex: "assets/search-index.json"
+    };
+  </script>
+  <script src="assets/wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Nova-shell wiki builder">
+  <title>examples_matrix | Nova-shell Wiki</title>
+  <link rel="stylesheet" href="assets/wiki.css">
+</head>
+<body>
+  <div class="wiki-shell">
+    <aside class="wiki-sidebar" data-sidebar>
+      <div class="wiki-brand">
+        <a href="Home.html">Nova-shell Wiki</a>
+        <p>HTML documentation for the Nova-shell platform.</p>
+      </div>
+      <label class="wiki-search">
+        <span>Search</span>
+        <input type="search" placeholder="Find pages, classes, methods..." data-wiki-search>
+      </label>
+      <div class="wiki-search-results" data-search-results></div>
+      <nav class="wiki-nav">
+        <section class="wiki-nav-section">
+<h2>Einstieg</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Installation.html" href="Installation.html">Installation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ProgrammingWithNovaShell.html" href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsCreate.html" href="nsCreate.html">nsCreate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsReference.html" href="nsReference.html">nsReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsPatterns.html" href="nsPatterns.html">nsPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSemantics.html" href="NovaSemantics.html">NovaSemantics</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Nutzung</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaCLI.html" href="NovaCLI.html">NovaCLI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ProgrammingWithNovaShell.html" href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ShellCommandReference.html" href="ShellCommandReference.html">ShellCommandReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLens.html" href="NovaLens.html">NovaLens</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensForDevelopers.html" href="LensForDevelopers.html">LensForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensTroubleshooting.html" href="LensTroubleshooting.html">LensTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensRecipes.html" href="LensRecipes.html">LensRecipes</a></li>
+<li><a class="wiki-nav-link" data-nav-href="APIReference.html" href="APIReference.html">APIReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_index.html" href="examples_index.html">examples_index</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples.html" href="examples.html">examples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_quickstart.html" href="examples_quickstart.html">examples_quickstart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_by_level.html" href="examples_by_level.html">examples_by_level</a></li>
+<li><a class="wiki-nav-link active" data-nav-href="examples_matrix.html" href="examples_matrix.html">examples_matrix</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ExamplesAndRecipes.html" href="ExamplesAndRecipes.html">ExamplesAndRecipes</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="CEOAgentExamples.html" href="CEOAgentExamples.html">CEOAgentExamples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgents.html" href="StandaloneSkillAgents.html">StandaloneSkillAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgentsForDevelopers.html" href="StandaloneSkillAgentsForDevelopers.html">StandaloneSkillAgentsForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NSBlobGenerator.html" href="NSBlobGenerator.html">NSBlobGenerator</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSynthPredictiveEngineShifting.html" href="NovaSynthPredictiveEngineShifting.html">NovaSynthPredictiveEngineShifting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ZeroCopyFederatedLearningMesh.html" href="ZeroCopyFederatedLearningMesh.html">ZeroCopyFederatedLearningMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="MyceliaAtheriaCoEvolution.html" href="MyceliaAtheriaCoEvolution.html">MyceliaAtheriaCoEvolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaContinuousEvolutionAndLiveStream.html" href="AtheriaContinuousEvolutionAndLiveStream.html">AtheriaContinuousEvolutionAndLiveStream</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaVoice.html" href="AtheriaVoice.html">AtheriaVoice</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaALSForDevelopers.html" href="AtheriaALSForDevelopers.html">AtheriaALSForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitor.html" href="WatchMonitor.html">WatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemGuardMonitor.html" href="SystemGuardMonitor.html">SystemGuardMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorQuickStart.html" href="WatchMonitorQuickStart.html">WatchMonitorQuickStart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorReportReference.html" href="WatchMonitorReportReference.html">WatchMonitorReportReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorAutomationAndAI.html" href="WatchMonitorAutomationAndAI.html">WatchMonitorAutomationAndAI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorTroubleshooting.html" href="WatchMonitorTroubleshooting.html">WatchMonitorTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Tutorials.html" href="Tutorials.html">Tutorials</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialTechnologyRadar.html" href="TutorialTechnologyRadar.html">TutorialTechnologyRadar</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialMultiAgentCluster.html" href="TutorialMultiAgentCluster.html">TutorialMultiAgentCluster</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialLMStudioIntegration.html" href="TutorialLMStudioIntegration.html">TutorialLMStudioIntegration</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialBlobSeeds.html" href="TutorialBlobSeeds.html">TutorialBlobSeeds</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialPredictiveFederatedCoevolution.html" href="TutorialPredictiveFederatedCoevolution.html">TutorialPredictiveFederatedCoevolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialAtheriaALS.html" href="TutorialAtheriaALS.html">TutorialAtheriaALS</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialProjectWatchMonitor.html" href="TutorialProjectWatchMonitor.html">TutorialProjectWatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialStandaloneSkillAgents.html" href="TutorialStandaloneSkillAgents.html">TutorialStandaloneSkillAgents</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Architektur</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Architecture.html" href="Architecture.html">Architecture</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemOverview.html" href="SystemOverview.html">SystemOverview</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ComponentModel.html" href="ComponentModel.html">ComponentModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ExecutionModel.html" href="ExecutionModel.html">ExecutionModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DataFlow.html" href="DataFlow.html">DataFlow</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLanguage.html" href="NovaLanguage.html">NovaLanguage</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsCreate.html" href="nsCreate.html">nsCreate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsReference.html" href="nsReference.html">nsReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsPatterns.html" href="nsPatterns.html">nsPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaDecisionSystem.html" href="NovaDecisionSystem.html">NovaDecisionSystem</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSemantics.html" href="NovaSemantics.html">NovaSemantics</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaRuntime.html" href="NovaRuntime.html">NovaRuntime</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLens.html" href="NovaLens.html">NovaLens</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaGraphEngine.html" href="NovaGraphEngine.html">NovaGraphEngine</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaPlanner.html" href="NovaPlanner.html">NovaPlanner</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ParserAndASTReference.html" href="ParserAndASTReference.html">ParserAndASTReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="RuntimeMethodReference.html" href="RuntimeMethodReference.html">RuntimeMethodReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ClassReference.html" href="ClassReference.html">ClassReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="CodeReferenceIndex.html" href="CodeReferenceIndex.html">CodeReferenceIndex</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensForDevelopers.html" href="LensForDevelopers.html">LensForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensRecipes.html" href="LensRecipes.html">LensRecipes</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Plattformfunktionen</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="NovaAgents.html" href="NovaAgents.html">NovaAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="CEOAgentExamples.html" href="CEOAgentExamples.html">CEOAgentExamples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgents.html" href="StandaloneSkillAgents.html">StandaloneSkillAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgentsForDevelopers.html" href="StandaloneSkillAgentsForDevelopers.html">StandaloneSkillAgentsForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaMesh.html" href="NovaMesh.html">NovaMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NSBlobGenerator.html" href="NSBlobGenerator.html">NSBlobGenerator</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSynthPredictiveEngineShifting.html" href="NovaSynthPredictiveEngineShifting.html">NovaSynthPredictiveEngineShifting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ZeroCopyFederatedLearningMesh.html" href="ZeroCopyFederatedLearningMesh.html">ZeroCopyFederatedLearningMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="MyceliaAtheriaCoEvolution.html" href="MyceliaAtheriaCoEvolution.html">MyceliaAtheriaCoEvolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaContinuousEvolutionAndLiveStream.html" href="AtheriaContinuousEvolutionAndLiveStream.html">AtheriaContinuousEvolutionAndLiveStream</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaVoice.html" href="AtheriaVoice.html">AtheriaVoice</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaALSForDevelopers.html" href="AtheriaALSForDevelopers.html">AtheriaALSForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSensors.html" href="NovaSensors.html">NovaSensors</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaMemory.html" href="NovaMemory.html">NovaMemory</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaTools.html" href="NovaTools.html">NovaTools</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Entwicklung und Betrieb</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="DevelopmentGuide.html" href="DevelopmentGuide.html">DevelopmentGuide</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PageTemplate.html" href="PageTemplate.html">PageTemplate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="RepositoryStructure.html" href="RepositoryStructure.html">RepositoryStructure</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Testing.html" href="Testing.html">Testing</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">BuildAndRelease</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitor.html" href="WatchMonitor.html">WatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemGuardMonitor.html" href="SystemGuardMonitor.html">SystemGuardMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorReportReference.html" href="WatchMonitorReportReference.html">WatchMonitorReportReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorAutomationAndAI.html" href="WatchMonitorAutomationAndAI.html">WatchMonitorAutomationAndAI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SecurityModel.html" href="SecurityModel.html">SecurityModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PerformanceAndScaling.html" href="PerformanceAndScaling.html">PerformanceAndScaling</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Troubleshooting.html" href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensTroubleshooting.html" href="LensTroubleshooting.html">LensTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Roadmap.html" href="Roadmap.html">Roadmap</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Contributing.html" href="Contributing.html">Contributing</a></li>
+<li><a class="wiki-nav-link" data-nav-href="License.html" href="License.html">License</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Theorie</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Research.html" href="Research.html">Research</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AIOSConcept.html" href="AIOSConcept.html">AIOSConcept</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Whitepaper.html" href="Whitepaper.html">Whitepaper</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Was-es-Ist.html" href="Was-es-Ist.html">Was-es-Ist</a></li>
+<li><a class="wiki-nav-link" data-nav-href="wirtschaftlicher_nutzen.html" href="wirtschaftlicher_nutzen.html">wirtschaftlicher_nutzen</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AgentSystems.html" href="AgentSystems.html">AgentSystems</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Glossary.html" href="Glossary.html">Glossary</a></li>
+<li><a class="wiki-nav-link" data-nav-href="FAQ.html" href="FAQ.html">FAQ</a></li>
+</ul></section>
+      </nav>
+    </aside>
+    <main class="wiki-main">
+      <header class="wiki-header">
+        <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
+        <div class="wiki-header-copy">
+          <span class="wiki-kicker">Nova-shell Documentation</span>
+          <h1>examples_matrix</h1>
+          <p>Source: examples_matrix.md</p>
+        </div>
+      </header>
+      <div class="wiki-layout">
+        <article class="wiki-article">
+          <h1 id="examples-matrix">examples_matrix</h1>
+<p>Diese Seite fasst die vorhandenen Beispiele aus <a href="../examples/">`examples/`</a> als schnelle Vergleichsmatrix zusammen. Sie beantwortet auf einen Blick:</p>
+<ul>
+<li>zu welcher Kategorie ein Beispiel gehoert</li>
+<li>ob ein aktiver AI-Provider sinnvoll oder noetig ist</li>
+<li>ob Mesh-, Cluster- oder Plattformfunktionen beteiligt sind</li>
+<li>ob direkt sichtbare Reports oder Artefakte entstehen</li>
+<li>ob das Beispiel ein guter Einstieg ist</li>
+</ul>
+<p>Verwandte Seiten:</p>
+<ul>
+<li><a href="examples_index.html">`examples_index.md`</a></li>
+<p>Zentrales Portal fuer alle Example-Seiten.</p>
+<li><a href="examples.html">`examples.md`</a></li>
+<p>Vollstaendige dateiweise Referenz.</p>
+<li><a href="examples_quickstart.html">`examples_quickstart.md`</a></li>
+<p>Copy-Paste-Kommandos.</p>
+<li><a href="examples_by_level.html">`examples_by_level.md`</a></li>
+<p>Sortierung nach Lernstufe.</p>
+</ul>
+<h2 id="legende">Legende</h2>
+<ul>
+<li><code>AI</code></li>
+<p><code>ja</code> bedeutet: ein aktiver AI-Provider ist praktisch noetig oder stark empfohlen. <code>optional</code> bedeutet: das Beispiel kann strukturell auch ohne aktiven Provider gelesen werden, wird aber erst mit Modell wirklich interessant. <code>nein</code> bedeutet: kein aktiver AI-Provider ist fuer den Kernnutzen noetig.</p>
+<li><code>Mesh</code></li>
+<p><code>ja</code> bedeutet: Mesh-, Cluster- oder verteilte Plattformkonzepte sind zentral. <code>optional</code> bedeutet: das Beispiel kann lokal gelesen oder teilweise genutzt werden, modelliert aber Mesh-/Plattform-Aspekte.</p>
+<li><code>Report/Artefakte</code></li>
+<p>Nennt das sichtbare Hauptergebnis.</p>
+<li><code>Einstieg</code></li>
+<p><code>ja</code> bedeutet: guter Startpunkt fuer neue Nutzer.</p>
+</ul>
+<h2 id="hauptbeispiele">Hauptbeispiele</h2>
+<table><thead><tr>
+<th>Datei</th>
+<th>Kategorie</th>
+<th>AI</th>
+<th>Mesh</th>
+<th>Report/Artefakte</th>
+<th>Einstieg</th>
+<th>Kurzbild</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../examples/blob_runtime.ns">`examples/blob_runtime.ns`</a></td>
+<td>Blob</td>
+<td>nein</td>
+<td>nein</td>
+<td>Verifikation und Unpack-Resultat</td>
+<td>ja</td>
+<td>Kleinster Einstieg in Blob-Seeds</td>
+</tr>
+<tr>
+<td><a href="../examples/file_extension_scan.ns">`examples/file_extension_scan.ns`</a></td>
+<td>Lokaler Flow</td>
+<td>nein</td>
+<td>nein</td>
+<td>JSON-Report im Log</td>
+<td>ja</td>
+<td>Dateiscanner nach Endung</td>
+</tr>
+<tr>
+<td><a href="../examples/file_extension_scan_advanced.ns">`examples/file_extension_scan_advanced.ns`</a></td>
+<td>Lokaler Report</td>
+<td>ja</td>
+<td>nein</td>
+<td>JSON, Summary, HTML-Datei</td>
+<td>ja</td>
+<td>Rekursiver Scan mit Agentenbewertung</td>
+</tr>
+<tr>
+<td><a href="../examples/decision_lifecycle_template.ns">`examples/decision_lifecycle_template.ns`</a></td>
+<td>Lifecycle</td>
+<td>ja</td>
+<td>nein</td>
+<td>Aktionstext und State</td>
+<td>ja</td>
+<td>Generische Entscheidungsvorlage</td>
+</tr>
+<tr>
+<td><a href="../examples/market_radar.ns">`examples/market_radar.ns`</a></td>
+<td>Radar/Signals</td>
+<td>ja</td>
+<td>nein</td>
+<td>Briefing und Embeddings</td>
+<td>ja</td>
+<td>RSS- und Marktbeobachtung</td>
+</tr>
+<tr>
+<td><a href="../examples/federated_swarm_memory.ns">`examples/federated_swarm_memory.ns`</a></td>
+<td>Memory</td>
+<td>ja</td>
+<td>optional</td>
+<td>Invariant-Summary im State</td>
+<td>ja</td>
+<td>Federated-Swarm-Summary</td>
+</tr>
+<tr>
+<td><a href="../examples/mycelia_coevolution_lab.ns">`examples/mycelia_coevolution_lab.ns`</a></td>
+<td>Experiment</td>
+<td>ja</td>
+<td>nein</td>
+<td>Population-Signal im State</td>
+<td>nein</td>
+<td>Kleines Coevolution-Lab</td>
+</tr>
+<tr>
+<td><a href="../examples/control_plane_runtime.ns">`examples/control_plane_runtime.ns`</a></td>
+<td>Plattform</td>
+<td>nein</td>
+<td>optional</td>
+<td>State und Event</td>
+<td>nein</td>
+<td>Scheduler- und Control-Plane-Logik</td>
+</tr>
+<tr>
+<td><a href="../examples/distributed_pipeline.ns">`examples/distributed_pipeline.ns`</a></td>
+<td>Mesh-Pipeline</td>
+<td>ja</td>
+<td>ja</td>
+<td>Triage-Report</td>
+<td>nein</td>
+<td>Incident-Pipeline ueber Mesh</td>
+</tr>
+<tr>
+<td><a href="../examples/advanced_agent_fabric.ns">`examples/advanced_agent_fabric.ns`</a></td>
+<td>Fabric/Services</td>
+<td>optional</td>
+<td>optional</td>
+<td>Service- und Agentenstatus</td>
+<td>nein</td>
+<td>Produktionsnahe Gesamt-Fabric</td>
+</tr>
+<tr>
+<td><a href="../examples/ai_os_cluster.ns">`examples/ai_os_cluster.ns`</a></td>
+<td>KI-Betriebssystem</td>
+<td>ja</td>
+<td>ja</td>
+<td>Action-Plan und Events</td>
+<td>nein</td>
+<td>Mesh-Orchestrator mit Signalsystem</td>
+</tr>
+<tr>
+<td><a href="../examples/consensus_fabric_cluster.ns">`examples/consensus_fabric_cluster.ns`</a></td>
+<td>Cluster</td>
+<td>optional</td>
+<td>ja</td>
+<td>State und Service-Status</td>
+<td>nein</td>
+<td>Konsens, Trust und Service-Fabric</td>
+</tr>
+<tr>
+<td><a href="../examples/replicated_control_plane.ns">`examples/replicated_control_plane.ns`</a></td>
+<td>Replication</td>
+<td>nein</td>
+<td>ja</td>
+<td>Replizierter State und Event</td>
+<td>nein</td>
+<td>Multi-Node-Sync-Muster</td>
+</tr>
+<tr>
+<td><a href="../examples/secure_multi_tenant.ns">`examples/secure_multi_tenant.ns`</a></td>
+<td>Security</td>
+<td>nein</td>
+<td>ja</td>
+<td>Gesicherter Compute-State</td>
+<td>nein</td>
+<td>Rollen, TLS, Tenant-Isolation</td>
+</tr>
+<tr>
+<td><a href="../examples/service_package_platform.ns">`examples/service_package_platform.ns`</a></td>
+<td>Deployment</td>
+<td>nein</td>
+<td>optional</td>
+<td>Package-/Service-Status</td>
+<td>nein</td>
+<td>Package- und Service-Modell</td>
+</tr>
+<tr>
+<td><a href="../examples/nova_project_monitor.ns">`examples/nova_project_monitor.ns`</a></td>
+<td>Monitoring</td>
+<td>optional</td>
+<td>nein</td>
+<td>Projektmonitor-Report</td>
+<td>nein</td>
+<td>In echte Projekte kopierbarer Monitor</td>
+</tr>
+<tr>
+<td><a href="../examples/nova_system_guard.ns">`examples/nova_system_guard.ns`</a></td>
+<td>Guard</td>
+<td>optional</td>
+<td>nein</td>
+<td>Guard-Report</td>
+<td>nein</td>
+<td>Windows-Integritaetsmonitor</td>
+</tr>
+<tr>
+<td><a href="../examples/composition_patterns_agents.ns">`examples/composition_patterns_agents.ns`</a></td>
+<td>Agentenbundle</td>
+<td>ja</td>
+<td>nein</td>
+<td>Geladene Spezialagenten</td>
+<td>nein</td>
+<td>UI-/Composition-Regelkatalog</td>
+</tr>
+<tr>
+<td><a href="../examples/react_best_practices_agents.ns">`examples/react_best_practices_agents.ns`</a></td>
+<td>Agentenbundle</td>
+<td>ja</td>
+<td>nein</td>
+<td>Geladene Spezialagenten</td>
+<td>nein</td>
+<td>React-Best-Practice-Katalog</td>
+</tr>
+<tr>
+<td><a href="../examples/react_native_skills_agents.ns">`examples/react_native_skills_agents.ns`</a></td>
+<td>Agentenbundle</td>
+<td>ja</td>
+<td>nein</td>
+<td>Geladene Spezialagenten</td>
+<td>nein</td>
+<td>React-Native-/Expo-Katalog</td>
+</tr>
+</tbody></table>
+<h2 id="beispiel-suiten">Beispiel-Suiten</h2>
+<table><thead><tr>
+<th>Ordner/Datei</th>
+<th>Kategorie</th>
+<th>AI</th>
+<th>Mesh</th>
+<th>Report/Artefakte</th>
+<th>Einstieg</th>
+<th>Kurzbild</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../examples/CEO_ns/CEO_Core.ns">`examples/CEO_ns/CEO_Core.ns`</a></td>
+<td>Router-Agent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Routing-Empfehlung</td>
+<td>nein</td>
+<td>Einstieg in die CEO-Suite</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/StrategyAgent.ns">`examples/CEO_ns/StrategyAgent.ns`</a></td>
+<td>Rollenagent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Vorschlag mit Score</td>
+<td>ja</td>
+<td>Strategischer Einzelagent</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/RiskAgent.ns">`examples/CEO_ns/RiskAgent.ns`</a></td>
+<td>Rollenagent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Risikoformat mit Empfehlung</td>
+<td>ja</td>
+<td>Risikobewertung fuer Entscheidungen</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/CapitalAgent.ns">`examples/CEO_ns/CapitalAgent.ns`</a></td>
+<td>Rollenagent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Freigabe-/Kapitalantwort</td>
+<td>nein</td>
+<td>Kapital- und Liquiditaetspruefung</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/OperationsAgent.ns">`examples/CEO_ns/OperationsAgent.ns`</a></td>
+<td>Rollenagent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Operational-Fit und Bottleneck</td>
+<td>ja</td>
+<td>Operative Umsetzbarkeit</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/ConsensusLayer.ns">`examples/CEO_ns/ConsensusLayer.ns`</a></td>
+<td>Rollenagent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Endentscheidung</td>
+<td>nein</td>
+<td>Vereint mehrere Perspektiven</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/NarrativeAgent.ns">`examples/CEO_ns/NarrativeAgent.ns`</a></td>
+<td>Rollenagent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Board-Narrativ</td>
+<td>nein</td>
+<td>Management-Narrativ</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/ExecutionDispatcher.ns">`examples/CEO_ns/ExecutionDispatcher.ns`</a></td>
+<td>Rollenagent</td>
+<td>ja</td>
+<td>nein</td>
+<td>Operativer Dispatch</td>
+<td>nein</td>
+<td>Uebersetzt Entscheidung in Aktion</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/CEO_Lifecycle.ns">`examples/CEO_ns/CEO_Lifecycle.ns`</a></td>
+<td>Lifecycle-Suite</td>
+<td>ja</td>
+<td>nein</td>
+<td><code>.nova_ceo</code>, Report, State, Verlauf</td>
+<td>ja</td>
+<td>Voller Executive-Cycle</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/ceo_continuous_runtime.py">`examples/CEO_ns/ceo_continuous_runtime.py`</a></td>
+<td>Kontinuierlicher Runner</td>
+<td>nein</td>
+<td>nein</td>
+<td><code>continuous_status.json</code></td>
+<td>nein</td>
+<td>Periodischer CEO-Lauf</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/Code_Improve_Lifecycle.ns">`examples/code_improvement_ns/Code_Improve_Lifecycle.ns`</a></td>
+<td>Code-Lifecycle</td>
+<td>ja</td>
+<td>nein</td>
+<td>Verbessertes Zielartefakt und Report</td>
+<td>ja</td>
+<td>Selbstverbesserung fuer Code</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/code_improve_runtime_helper.py">`examples/code_improvement_ns/code_improve_runtime_helper.py`</a></td>
+<td>Helper</td>
+<td>nein</td>
+<td>nein</td>
+<td>Hilfslogik</td>
+<td>nein</td>
+<td>Parsing, Auswahl, Persistenz</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/README.html">`examples/code_improvement_ns/README.md`</a></td>
+<td>Doku</td>
+<td>nein</td>
+<td>nein</td>
+<td>Kurzanleitung</td>
+<td>nein</td>
+<td>Einstieg in die Suite</td>
+</tr>
+</tbody></table>
+<h2 id="daten-request-und-helper-dateien">Daten-, Request- und Helper-Dateien</h2>
+<table><thead><tr>
+<th>Datei</th>
+<th>Typ</th>
+<th>Direkt nutzbar</th>
+<th>Wofuer gedacht</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../examples/blob_runtime_seed.nsblob.json">`examples/blob_runtime_seed.nsblob.json`</a></td>
+<td>Seed-Artefakt</td>
+<td>ja, ueber <code>blob.*</code></td>
+<td>Blob- und Seed-Demo</td>
+</tr>
+<tr>
+<td><a href="../examples/items.csv">`examples/items.csv`</a></td>
+<td>CSV</td>
+<td>ja</td>
+<td>Kleine Datenpipeline-Demo</td>
+</tr>
+<tr>
+<td><a href="../examples/items_large.csv">`examples/items_large.csv`</a></td>
+<td>CSV</td>
+<td>ja</td>
+<td>Groessere Datenpipeline-Demo</td>
+</tr>
+<tr>
+<td><a href="../examples/nova_project_monitor_helper.py">`examples/nova_project_monitor_helper.py`</a></td>
+<td>Helper</td>
+<td>indirekt</td>
+<td>Python-Logik fuer Projektmonitor</td>
+</tr>
+<tr>
+<td><a href="../examples/nova_system_guard_helper.py">`examples/nova_system_guard_helper.py`</a></td>
+<td>Helper</td>
+<td>indirekt</td>
+<td>Python-Logik fuer System Guard</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/internal_telemetry.json">`examples/CEO_ns/internal_telemetry.json`</a></td>
+<td>Dataset</td>
+<td>indirekt</td>
+<td>Interne Betriebssignale fuer CEO-Lifecycle</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/external_market_signals.json">`examples/CEO_ns/external_market_signals.json`</a></td>
+<td>Dataset</td>
+<td>indirekt</td>
+<td>Marktsignale fuer CEO-Lifecycle</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/event_signals.json">`examples/CEO_ns/event_signals.json`</a></td>
+<td>Dataset</td>
+<td>indirekt</td>
+<td>Event-Signale fuer CEO-Lifecycle</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/policy_overrides.json">`examples/CEO_ns/policy_overrides.json`</a></td>
+<td>Dataset</td>
+<td>indirekt</td>
+<td>Governance-Overrides</td>
+</tr>
+<tr>
+<td><a href="../examples/CEO_ns/ceo_runtime_helper.py">`examples/CEO_ns/ceo_runtime_helper.py`</a></td>
+<td>Helper</td>
+<td>indirekt</td>
+<td>Signal-, State- und Reportlogik</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/code_improvement_request.json">`examples/code_improvement_ns/code_improvement_request.json`</a></td>
+<td>Request</td>
+<td>ja, indirekt</td>
+<td>Standardlauf fuer Einzeldatei</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/code_improvement_project_request.json">`examples/code_improvement_ns/code_improvement_project_request.json`</a></td>
+<td>Request</td>
+<td>ja, indirekt</td>
+<td>Projektmodus fuer mehrere Dateien</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/sample_target.py">`examples/code_improvement_ns/sample_target.py`</a></td>
+<td>Beispielcode</td>
+<td>indirekt</td>
+<td>Ziel fuer Einzeldatei-Verbesserung</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/demo_project/clean_numbers.py">`examples/code_improvement_ns/demo_project/clean_numbers.py`</a></td>
+<td>Beispielcode</td>
+<td>indirekt</td>
+<td>Demo-Projektdatei fuer Projektmodus</td>
+</tr>
+<tr>
+<td><a href="../examples/code_improvement_ns/demo_project/reporting.py">`examples/code_improvement_ns/demo_project/reporting.py`</a></td>
+<td>Beispielcode</td>
+<td>indirekt</td>
+<td>Zweite Demo-Projektdatei</td>
+</tr>
+</tbody></table>
+<h2 id="beste-startpunkte-nach-ziel">Beste Startpunkte nach Ziel</h2>
+<table><thead><tr>
+<th>Ziel</th>
+<th>Bester Start</th>
+</tr></thead><tbody>
+<tr>
+<td>Ich will sofort etwas sehen</td>
+<td><a href="../examples/file_extension_scan.ns">`examples/file_extension_scan.ns`</a></td>
+</tr>
+<tr>
+<td>Ich will einen HTML-Report sehen</td>
+<td><a href="../examples/file_extension_scan_advanced.ns">`examples/file_extension_scan_advanced.ns`</a></td>
+</tr>
+<tr>
+<td>Ich will Blob-Seeds verstehen</td>
+<td><a href="../examples/blob_runtime.ns">`examples/blob_runtime.ns`</a></td>
+</tr>
+<tr>
+<td>Ich will Agenten-Lifecycles lernen</td>
+<td><a href="../examples/decision_lifecycle_template.ns">`examples/decision_lifecycle_template.ns`</a></td>
+</tr>
+<tr>
+<td>Ich will eine komplette Management-Suite sehen</td>
+<td><a href="../examples/CEO_ns/CEO_Lifecycle.ns">`examples/CEO_ns/CEO_Lifecycle.ns`</a></td>
+</tr>
+<tr>
+<td>Ich will Nova-shell fuer Codeverbesserung nutzen</td>
+<td><a href="../examples/code_improvement_ns/Code_Improve_Lifecycle.ns">`examples/code_improvement_ns/Code_Improve_Lifecycle.ns`</a></td>
+</tr>
+<tr>
+<td>Ich will Cluster- und Plattformkonzepte lesen</td>
+<td><a href="../examples/control_plane_runtime.ns">`examples/control_plane_runtime.ns`</a></td>
+</tr>
+<tr>
+<td>Ich will einen grossen Agentenkatalog laden</td>
+<td><a href="../examples/react_best_practices_agents.ns">`examples/react_best_practices_agents.ns`</a></td>
+</tr>
+</tbody></table>
+<h2 id="hinweis-zur-interpretation">Hinweis zur Interpretation</h2>
+<p>Diese Matrix bewertet nicht, welches Beispiel das &quot;beste&quot; ist, sondern welches fuer einen bestimmten Lern- oder Einsatzfall am passendsten ist. Die Einordnung <code>Einstieg: ja</code> ist absichtlich streng: Sie markiert nur Beispiele, die ohne viel Vorwissen schnell einen verstaendlichen Nutzen zeigen.</p>
+        </article>
+        <aside class="wiki-toc">
+          <div class="wiki-toc-card"><h2>On this page</h2><ul>
+<li class="wiki-toc-link"><a href="#legende">Legende</a></li>
+<li class="wiki-toc-link"><a href="#hauptbeispiele">Hauptbeispiele</a></li>
+<li class="wiki-toc-link"><a href="#beispiel-suiten">Beispiel-Suiten</a></li>
+<li class="wiki-toc-link"><a href="#daten-request-und-helper-dateien">Daten-, Request- und Helper-Dateien</a></li>
+<li class="wiki-toc-link"><a href="#beste-startpunkte-nach-ziel">Beste Startpunkte nach Ziel</a></li>
+<li class="wiki-toc-link"><a href="#hinweis-zur-interpretation">Hinweis zur Interpretation</a></li>
+</ul></div>
+        </aside>
+      </div>
+      <footer class="wiki-footer">
+        <p><a href="Home.html">Home</a> | <a href="QuickStart.html">QuickStart</a> | <a href="Architecture.html">Architecture</a> | <a href="NovaCLI.html">NovaCLI</a> | <a href="DevelopmentGuide.html">DevelopmentGuide</a> | <a href="FAQ.html">FAQ</a></p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    window.NOVA_WIKI = {
+      currentPage: "examples_matrix.html",
+      searchIndex: "assets/search-index.json"
+    };
+  </script>
+  <script src="assets/wiki.js" defer></script>
+</body>
+</html>
