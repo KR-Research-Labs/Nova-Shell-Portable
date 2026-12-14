@@ -2,7 +2,7 @@
 
 Die Dateilinks öffnen die Version auf GitHub und benötigen Internet. Offline findest du dieselben Dateien im entpackten Ordner unter `examples`. Die Pfade gelten ab dem Ordner mit `START.cmd`.
 
-[Windows-ZIP herunterladen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
+[Windows-ZIP herunterladen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-shell-0.8.32-Windows-x64-Portable-R12.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
 
 Entpacke die Windows-ZIP und öffne `START.cmd` per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie `doctor`, `py`, `atheria` und `ns.graph` gibst du in Nova Shell ein. PowerShell-Beispiele mit `.\START.cmd` starten im entpackten Ordner.
 

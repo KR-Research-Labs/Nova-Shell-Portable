@@ -1,5 +1,7 @@
 # Research
 
+[Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md) · [Dimensionsanalyse](./PortableR12.md) · [Potenzgruppen](./PortableR11.md)
+
 ## Zweck
 
 Diese Seite buendelt die forschungsnahen Themen von Nova-shell.

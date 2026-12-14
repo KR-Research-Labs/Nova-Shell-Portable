@@ -1,10 +1,14 @@
 # Schnellstart für Windows x64
 
-**Portable R10** · [Hypothesen, Gegenproben und Rechenwege](./PortableR10.md). Forschungszwischenstand für Windows x64.
+[Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md) · [Dimensionsanalyse](./PortableR12.md) · [Potenzgruppen](./PortableR11.md)
 
-[Windows-ZIP R10](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
+[Windows-ZIP R12](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-shell-0.8.32-Windows-x64-Portable-R12.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
 
-## Modellprüfung mit R10
+## Neue Versuche in R12
+
+Mit `atheria dimension` prüfst du eine Gleichung. Die automatische Suche mit `--target` filtert Dimensionskonflikte. Für den Einstieg die Befehle in `R12-Test/Hubwerk.txt` über `paste` einlesen. Die Ergebnisse von R11 lassen sich mit `R11-Test/01-Mix.txt` und anschließend `02-Pruefung.txt` wiederholen.
+
+## Modellprüfung seit R10
 
 [Modellwahl, Grenzen und Befehlsdateien](./PortableR10.md) · [Download und Prüfstand](./BuildAndRelease.md)
 

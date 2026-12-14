@@ -1,19 +1,23 @@
-# Nova Shell Portable 0.8.32 R10
+# Nova Shell Portable 0.8.32 R12
 
 **Eine lokale Laufzeit für Berechnungen, persistentes Wissen und kontinuierliche Signalauswertung**
 
 Ralf Krümmel · KR Research Labs · 14. Dezember 2026  
-Windows x64 · Release `v0.8.32-r10` · Dokumentationsstand R10
+Windows x64 · Release `v0.8.32-r12` · Dokumentationsstand R12
 
-[Projekt](https://github.com/KR-Research-Labs/Nova-Shell-Portable) · [Release mit Prüfsummen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10) · [Installation](https://kr-research-labs.github.io/Nova-Shell-Portable/Installation.html) · [ALS-Tutorial](https://kr-research-labs.github.io/Nova-Shell-Portable/TutorialAtheriaALS.html)
+[Projekt](https://github.com/KR-Research-Labs/Nova-Shell-Portable) · [Release mit Prüfsummen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r12) · [Installation](https://kr-research-labs.github.io/Nova-Shell-Portable/Installation.html) · [ALS-Tutorial](https://kr-research-labs.github.io/Nova-Shell-Portable/TutorialAtheriaALS.html)
+
+## Ergebnisse bis R12
+
+R11 trennt gemischte Potenzgesetze. R12 überprüft bekannte Dimensionen in der symbolischen Suche. Der [Forschungsbericht R9 bis R12](https://kr-research-labs.github.io/Nova-Shell-Portable/ForschungsberichtR9R12.html) beschreibt die Gegenproben, die Grenzen der Zuordnung bei Messrauschen und die Reproduktion mit den mitgelieferten Daten.
 
 ## Forschungszwischenstand R10
 
 R10 untersucht exakte Beziehungen und statistische Kandidaten getrennt. Für jede Entdeckung speichert Nova Shell die Trainingsobjekte und ihre Messwerte. Neue Beobachtungen prüft die Laufzeit gegen die gespeicherte Basis. Bei einer gezielten Suche reserviert sie vor der Modellwahl eine interne Prüfmenge. Umkehrungen derselben Formel können als getrennte Kandidaten erscheinen. Ein statistischer Zusammenhang allein belegt keine Kausalität.
 
-Die Linux-Prüfung umfasste 112 Tests und 200 zusätzliche synthetische Fälle. Bei 39 von 40 Geradenpaaren waren alle zurückgehaltenen Messpunkte mit mindestens einer Gruppe vereinbar. Im verbleibenden Fall blieb eine Beobachtung offen. Ein nativer Windows-Test von R10 steht aus.
+Die Linux-Prüfung umfasste 112 Tests und 200 zusätzliche synthetische Fälle. Bei 39 von 40 Geradenpaaren waren alle zurückgehaltenen Messpunkte mit mindestens einer Gruppe vereinbar. Im verbleibenden Fall blieb eine Beobachtung offen. Für R10 liegen Windows-Einzelversuche vor.
 
-[Methoden und Grenzen](https://kr-research-labs.github.io/Nova-Shell-Portable/PortableR10.html) · [Aktuelles Testprotokoll](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt)
+[Methoden und Grenzen](https://kr-research-labs.github.io/Nova-Shell-Portable/PortableR10.html) · [Testprotokoll R10](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt)
 
 ## Kurzfassung der Ausgangsversion R2
 

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Nova-shell wiki builder">
+  <title>Vom Gegenbeispiel zur Dimensionsprüfung | Nova-shell Wiki</title>
+  <link rel="stylesheet" href="assets/wiki.css">
+</head>
+<body>
+  <div class="wiki-shell">
+    <aside class="wiki-sidebar" data-sidebar>
+      <div class="wiki-brand">
+        <a href="Home.html">Nova-shell Wiki</a>
+        <p>HTML documentation for the Nova-shell platform.</p>
+      </div>
+      <label class="wiki-search">
+        <span>Search</span>
+        <input type="search" placeholder="Find pages, classes, methods..." data-wiki-search>
+      </label>
+      <div class="wiki-search-results" data-search-results></div>
+      <nav class="wiki-nav">
+        <section class="wiki-nav-section">
+<h2>Einstieg</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link active" data-nav-href="ForschungsberichtR9R12.html" href="ForschungsberichtR9R12.html">Forschungsbericht R9 bis R12</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR12.html" href="PortableR12.html">R12 · Dimensionsanalyse</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR11.html" href="PortableR11.html">R11 · Potenzgruppen</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR10.html" href="PortableR10.html">Forschung mit R10</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">Release und Prüfsummen</a></li>
+<li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Installation.html" href="Installation.html">Installation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ProgrammingWithNovaShell.html" href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsCreate.html" href="nsCreate.html">nsCreate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsReference.html" href="nsReference.html">nsReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsPatterns.html" href="nsPatterns.html">nsPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSemantics.html" href="NovaSemantics.html">NovaSemantics</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Nutzung</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaCLI.html" href="NovaCLI.html">NovaCLI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ProgrammingWithNovaShell.html" href="ProgrammingWithNovaShell.html">ProgrammingWithNovaShell</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ShellCommandReference.html" href="ShellCommandReference.html">ShellCommandReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLens.html" href="NovaLens.html">NovaLens</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensForDevelopers.html" href="LensForDevelopers.html">LensForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensTroubleshooting.html" href="LensTroubleshooting.html">LensTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensRecipes.html" href="LensRecipes.html">LensRecipes</a></li>
+<li><a class="wiki-nav-link" data-nav-href="APIReference.html" href="APIReference.html">APIReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_index.html" href="examples_index.html">examples_index</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples.html" href="examples.html">examples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_quickstart.html" href="examples_quickstart.html">examples_quickstart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_by_level.html" href="examples_by_level.html">examples_by_level</a></li>
+<li><a class="wiki-nav-link" data-nav-href="examples_matrix.html" href="examples_matrix.html">examples_matrix</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ExamplesAndRecipes.html" href="ExamplesAndRecipes.html">ExamplesAndRecipes</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="CEOAgentExamples.html" href="CEOAgentExamples.html">CEOAgentExamples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgents.html" href="StandaloneSkillAgents.html">StandaloneSkillAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgentsForDevelopers.html" href="StandaloneSkillAgentsForDevelopers.html">StandaloneSkillAgentsForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NSBlobGenerator.html" href="NSBlobGenerator.html">NSBlobGenerator</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSynthPredictiveEngineShifting.html" href="NovaSynthPredictiveEngineShifting.html">NovaSynthPredictiveEngineShifting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ZeroCopyFederatedLearningMesh.html" href="ZeroCopyFederatedLearningMesh.html">ZeroCopyFederatedLearningMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="MyceliaAtheriaCoEvolution.html" href="MyceliaAtheriaCoEvolution.html">MyceliaAtheriaCoEvolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaContinuousEvolutionAndLiveStream.html" href="AtheriaContinuousEvolutionAndLiveStream.html">AtheriaContinuousEvolutionAndLiveStream</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaVoice.html" href="AtheriaVoice.html">AtheriaVoice</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaALSForDevelopers.html" href="AtheriaALSForDevelopers.html">AtheriaALSForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitor.html" href="WatchMonitor.html">WatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemGuardMonitor.html" href="SystemGuardMonitor.html">SystemGuardMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorQuickStart.html" href="WatchMonitorQuickStart.html">WatchMonitorQuickStart</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorReportReference.html" href="WatchMonitorReportReference.html">WatchMonitorReportReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorAutomationAndAI.html" href="WatchMonitorAutomationAndAI.html">WatchMonitorAutomationAndAI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorTroubleshooting.html" href="WatchMonitorTroubleshooting.html">WatchMonitorTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Tutorials.html" href="Tutorials.html">Tutorials</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialTechnologyRadar.html" href="TutorialTechnologyRadar.html">TutorialTechnologyRadar</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialMultiAgentCluster.html" href="TutorialMultiAgentCluster.html">TutorialMultiAgentCluster</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialLMStudioIntegration.html" href="TutorialLMStudioIntegration.html">TutorialLMStudioIntegration</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialBlobSeeds.html" href="TutorialBlobSeeds.html">TutorialBlobSeeds</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialPredictiveFederatedCoevolution.html" href="TutorialPredictiveFederatedCoevolution.html">TutorialPredictiveFederatedCoevolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialAtheriaALS.html" href="TutorialAtheriaALS.html">TutorialAtheriaALS</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialProjectWatchMonitor.html" href="TutorialProjectWatchMonitor.html">TutorialProjectWatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="TutorialStandaloneSkillAgents.html" href="TutorialStandaloneSkillAgents.html">TutorialStandaloneSkillAgents</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Architektur</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Architecture.html" href="Architecture.html">Architecture</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemOverview.html" href="SystemOverview.html">SystemOverview</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ComponentModel.html" href="ComponentModel.html">ComponentModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ExecutionModel.html" href="ExecutionModel.html">ExecutionModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DataFlow.html" href="DataFlow.html">DataFlow</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLanguage.html" href="NovaLanguage.html">NovaLanguage</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsCreate.html" href="nsCreate.html">nsCreate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsReference.html" href="nsReference.html">nsReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="nsPatterns.html" href="nsPatterns.html">nsPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaDecisionSystem.html" href="NovaDecisionSystem.html">NovaDecisionSystem</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSemantics.html" href="NovaSemantics.html">NovaSemantics</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaRuntime.html" href="NovaRuntime.html">NovaRuntime</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaLens.html" href="NovaLens.html">NovaLens</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaGraphEngine.html" href="NovaGraphEngine.html">NovaGraphEngine</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaPlanner.html" href="NovaPlanner.html">NovaPlanner</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ParserAndASTReference.html" href="ParserAndASTReference.html">ParserAndASTReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="RuntimeMethodReference.html" href="RuntimeMethodReference.html">RuntimeMethodReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ClassReference.html" href="ClassReference.html">ClassReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="CodeReferenceIndex.html" href="CodeReferenceIndex.html">CodeReferenceIndex</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensForDevelopers.html" href="LensForDevelopers.html">LensForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensRecipes.html" href="LensRecipes.html">LensRecipes</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Plattformfunktionen</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="NovaAgents.html" href="NovaAgents.html">NovaAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="DecisionPatterns.html" href="DecisionPatterns.html">DecisionPatterns</a></li>
+<li><a class="wiki-nav-link" data-nav-href="CEOAgentExamples.html" href="CEOAgentExamples.html">CEOAgentExamples</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgents.html" href="StandaloneSkillAgents.html">StandaloneSkillAgents</a></li>
+<li><a class="wiki-nav-link" data-nav-href="StandaloneSkillAgentsForDevelopers.html" href="StandaloneSkillAgentsForDevelopers.html">StandaloneSkillAgentsForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaMesh.html" href="NovaMesh.html">NovaMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NSBlobGenerator.html" href="NSBlobGenerator.html">NSBlobGenerator</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSynthPredictiveEngineShifting.html" href="NovaSynthPredictiveEngineShifting.html">NovaSynthPredictiveEngineShifting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ZeroCopyFederatedLearningMesh.html" href="ZeroCopyFederatedLearningMesh.html">ZeroCopyFederatedLearningMesh</a></li>
+<li><a class="wiki-nav-link" data-nav-href="MyceliaAtheriaCoEvolution.html" href="MyceliaAtheriaCoEvolution.html">MyceliaAtheriaCoEvolution</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaContinuousEvolutionAndLiveStream.html" href="AtheriaContinuousEvolutionAndLiveStream.html">AtheriaContinuousEvolutionAndLiveStream</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaVoice.html" href="AtheriaVoice.html">AtheriaVoice</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AtheriaALSForDevelopers.html" href="AtheriaALSForDevelopers.html">AtheriaALSForDevelopers</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaSensors.html" href="NovaSensors.html">NovaSensors</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaMemory.html" href="NovaMemory.html">NovaMemory</a></li>
+<li><a class="wiki-nav-link" data-nav-href="NovaTools.html" href="NovaTools.html">NovaTools</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Entwicklung und Betrieb</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="DevelopmentGuide.html" href="DevelopmentGuide.html">DevelopmentGuide</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PageTemplate.html" href="PageTemplate.html">PageTemplate</a></li>
+<li><a class="wiki-nav-link" data-nav-href="RepositoryStructure.html" href="RepositoryStructure.html">RepositoryStructure</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Testing.html" href="Testing.html">Testing</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">BuildAndRelease</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitor.html" href="WatchMonitor.html">WatchMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SystemGuardMonitor.html" href="SystemGuardMonitor.html">SystemGuardMonitor</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorReportReference.html" href="WatchMonitorReportReference.html">WatchMonitorReportReference</a></li>
+<li><a class="wiki-nav-link" data-nav-href="WatchMonitorAutomationAndAI.html" href="WatchMonitorAutomationAndAI.html">WatchMonitorAutomationAndAI</a></li>
+<li><a class="wiki-nav-link" data-nav-href="SecurityModel.html" href="SecurityModel.html">SecurityModel</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PerformanceAndScaling.html" href="PerformanceAndScaling.html">PerformanceAndScaling</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Troubleshooting.html" href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="LensTroubleshooting.html" href="LensTroubleshooting.html">LensTroubleshooting</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Roadmap.html" href="Roadmap.html">Roadmap</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Contributing.html" href="Contributing.html">Contributing</a></li>
+<li><a class="wiki-nav-link" data-nav-href="License.html" href="License.html">License</a></li>
+</ul></section>
+<section class="wiki-nav-section">
+<h2>Theorie</h2>
+<ul>
+<li><a class="wiki-nav-link" data-nav-href="Research.html" href="Research.html">Research</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AIOSConcept.html" href="AIOSConcept.html">AIOSConcept</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Whitepaper.html" href="Whitepaper.html">Whitepaper</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Was-es-Ist.html" href="Was-es-Ist.html">Was-es-Ist</a></li>
+<li><a class="wiki-nav-link" data-nav-href="wirtschaftlicher_nutzen.html" href="wirtschaftlicher_nutzen.html">wirtschaftlicher_nutzen</a></li>
+<li><a class="wiki-nav-link" data-nav-href="AgentSystems.html" href="AgentSystems.html">AgentSystems</a></li>
+<li><a class="wiki-nav-link" data-nav-href="Glossary.html" href="Glossary.html">Glossary</a></li>
+<li><a class="wiki-nav-link" data-nav-href="FAQ.html" href="FAQ.html">FAQ</a></li>
+</ul></section>
+      </nav>
+    </aside>
+    <main class="wiki-main">
+      <header class="wiki-header">
+        <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
+        <div class="wiki-header-copy">
+          <span class="wiki-kicker">Nova-shell Documentation</span>
+          <h1>Vom Gegenbeispiel zur Dimensionsprüfung</h1>
+          <p>Source: ForschungsberichtR9R12.md</p>
+        </div>
+      </header>
+      <div class="wiki-layout">
+        <article class="wiki-article">
+          <h1 id="vom-gegenbeispiel-zur-dimensionspr-fung">Vom Gegenbeispiel zur Dimensionsprüfung</h1>
+<p>Wissenschaftlicher Projektbericht zu Nova Shell Portable 0.8.32, R9 bis R12 · KR Research Labs · 14. Dezember 2026</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r12/Research-R9-R12">Versuchsdaten und Skripte</a> · <a href="BuildAndRelease.html">Software und Prüfsummen</a> · <a href="PortableR12.html">R12-Anleitung</a></p>
+<h2 id="kurzfassung">Kurzfassung</h2>
+<p>Kann eine lokale Shell aus tabellarischen Beobachtungen prüfbare Zusammenhänge ableiten und erkennen, wo diese scheitern? Vier Entwicklungsstufen beantworten verschiedene Teile dieser Frage. R9 trennt durch eine gezielte Gegenprobe drei zunächst gleich gut passende Hypothesen. R10 schätzt aus 18 Mondbahnen einen Exponenten von 1,49924 und erreicht bei fünf weiteren Monden einen mittleren absoluten prozentualen Fehler von 0,1722 %. R11 trennt zwei Bahnsysteme und rekonstruiert drei synthetische Kennlinien. R12 verwirft bei der symbolischen Suche Rechenschritte, die bekannte Dimensionen verletzen.</p>
+<p>Der stärkste Einwand gegen eine allgemeine Erfolgsquote kommt aus einer zusätzlichen Rauschstudie. Bei einer logarithmischen Standardabweichung von 0,006 gelang die vollständige Dreiteilung in 200 von 200 Läufen. Bei 0,020 gelang sie in 9 von 200. Die Einteilung ist empfindlicher als der einzelne erfolgreiche Blindversuch vermuten lässt. Die Ergebnisse beziehen sich auf die dokumentierten Daten, Suchräume und Toleranzen.</p>
+<h2 id="1-fragestellungen-und-versuchsdesign">1. Fragestellungen und Versuchsdesign</h2>
+<table><thead><tr>
+<th>Revision</th>
+<th>Prüfbare Frage</th>
+<th>Erfolgskriterium</th>
+</tr></thead><tbody>
+<tr>
+<td>R9 und R9a</td>
+<td>Reicht eine neue Beobachtung, um konkurrierende exakte Modelle zu trennen?</td>
+<td>Widersprochene Gleichungen werden ausgewiesen, die Ausgangsdaten bleiben überprüfbar.</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Sagt ein ausgewähltes Modell neue Zielwerte voraus?</td>
+<td>Fehler und Intervallabdeckung werden auf zurückgehaltenen Zeilen gemessen.</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Lassen sich gemischte Potenzfunktionen ohne bereitgestellte Klassenlabels rekonstruieren?</td>
+<td>Die geschätzten Mengen entsprechen den Referenzmengen bis auf ihre Reihenfolge.</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Kann die Suche physikalisch unzulässige Zwischenterme erkennen?</td>
+<td>Bekannte Dimensionskonflikte werden ausgeschlossen. Unbekannte Einheiten bleiben offen.</td>
+</tr>
+</tbody></table>
+<p>Atheria erfasst Objekte und Eigenschaften. Die über Atheria und Mycelia erreichbare Auswertung verwendet denselben mathematischen Code. Zwei Befehlsnamen liefern deshalb keine zwei unabhängigen Bestätigungen. Für diese Versuche war kein Sprachmodell erforderlich. Die Versuchsplanung gab die Spalten, Objektklassen und zulässigen Funktionsfamilien vor.</p>
+<p>Wir unterscheiden drei Arten von Evidenz. Erstens prüfen automatisierte Tests das erwartete Verhalten des Programms. Zweitens vergleichen Modellversuche Vorhersagen oder Zuordnungen mit zuvor getrennten Daten. Drittens untersucht die Rauschstudie die Empfindlichkeit gegenüber einer kontrollierten Störung. Diese Fallzahlen haben verschiedene Nenner und werden nicht zu einer Gesamtgenauigkeit addiert.</p>
+<h2 id="2-r9-und-r9a-hypothesen-durch-gegenbeispiele-trennen">2. R9 und R9a – Hypothesen durch Gegenbeispiele trennen</h2>
+<p>Im Webstuhlversuch wurden Längen in Meter und Leistungen in Watt umgerechnet. S bezeichnet die Spulenzahl, G den Garnverbrauch in Metern und P die Leistung in Watt. Der vierte Webstuhl kam erst nach dem Speichern der drei Ausgangsobjekte hinzu.</p>
+<table><thead><tr>
+<th>Objekt</th>
+<th>S</th>
+<th>G in m</th>
+<th>P in W</th>
+<th>Rolle</th>
+</tr></thead><tbody>
+<tr>
+<td>Atlas</td>
+<td>24</td>
+<td>1.200</td>
+<td>4.000</td>
+<td>Anpassung</td>
+</tr>
+<tr>
+<td>Meridian</td>
+<td>48</td>
+<td>2.400</td>
+<td>6.500</td>
+<td>Anpassung</td>
+</tr>
+<tr>
+<td>Phoenix</td>
+<td>72</td>
+<td>3.600</td>
+<td>9.000</td>
+<td>Anpassung</td>
+</tr>
+<tr>
+<td>Titan</td>
+<td>100</td>
+<td>4.200</td>
+<td>10.250</td>
+<td>Gegenprobe</td>
+</tr>
+</tbody></table>
+<p>Auf den ersten drei Zeilen gilt G = 50 S. Daher erzeugen beide linearen Leistungsmodelle genau dieselben Zahlen. Ein Korrelationskoeffizient von 1 löst diese Mehrdeutigkeit nicht auf. Titan durchbricht die Kopplung der Eingaben.</p>
+<table><thead><tr>
+<th>Hypothese</th>
+<th>Erwartung für Titan</th>
+<th>Beobachtung</th>
+<th>Befund</th>
+</tr></thead><tbody>
+<tr>
+<td>G / S = 50</td>
+<td>50 m je Spule</td>
+<td>42 m je Spule</td>
+<td>widerlegt</td>
+</tr>
+<tr>
+<td>P = (625/6) S + 1.500</td>
+<td>11.916,67 W</td>
+<td>10.250 W</td>
+<td>widerlegt</td>
+</tr>
+<tr>
+<td>P = (25/12) G + 1.500</td>
+<td>10.250 W</td>
+<td>10.250 W</td>
+<td>vereinbar</td>
+</tr>
+</tbody></table>
+<p>Beim zweiten Modell beträgt das Residuum Beobachtung minus Vorhersage −1.666,67 W. Der in R9 ausgegebene Wert −500/3 ist der am Prüfpunkt implizierte Achsenabschnitt P − (625/6) S. Erst nach Abzug der erwarteten 1.500 W erhält man das Residuum. Diese Unterscheidung ist für die Auswertung alter Protokolle wichtig.</p>
+<p>Das verbleibende Modell besteht eine gezielte Gegenprobe. Ein kausaler Einfluss des Garnverbrauchs folgt daraus nicht. Ein weiterer Versuch müsste S und G unabhängig variieren. R9a korrigierte außerdem das Einfügen gemischter Befehlsfolgen. Nach dem Neustart blieben im Windows-Versuch 19 Fakten und die gespeicherte Basis verfügbar.</p>
+<h2 id="3-r10-auswahl-unsicherheit-und-vorhersage">3. R10 – Auswahl, Unsicherheit und Vorhersage</h2>
+<p>Die automatische Suche bewertet Modellfamilien durch vierfache Kreuzvalidierung. Die gezielte symbolische Suche mit <code>--target</code> teilt die Daten zusätzlich vorab in Entwicklungs- und Prüfzeilen auf. Die Entwicklungsdaten bestimmen die Kandidaten. Der interne Prüfsatz kann das ausgewählte Modell zurückweisen. Ein erneuter Versuch nach Einsicht in diese Ergebnisse ist methodisch von einer neuen externen Prüfung zu trennen.</p>
+<p>Die Implementierung berechnet bedingte t-Intervalle aus der gewählten Regressionsmatrix. Ein Intervall für den geschätzten Mittelwert und ein Intervall für eine neue Beobachtung beantworten unterschiedliche Fragen. Bei logarithmierter Zielgröße erfolgt die Rücktransformation der Grenzen. Modellwahl, Abhängigkeiten zwischen Zeilen und mögliche systematische Messfehler bleiben zusätzliche Unsicherheiten. Das robuste MAD-Band hat keine garantierte Abdeckung von 95 %.</p>
+<h3 id="3-1-symbolische-formel-und-absichtliche-st-rung">3.1 Symbolische Formel und absichtliche Störung</h3>
+<p>Für die bekannte Testfunktion fand die Suche <code>Z = 8 + 2 * (P * (Q + R))</code>. Die vier neuen Beobachtungen prüften die gespeicherte Gleichung ohne erneute Anpassung.</p>
+<table><thead><tr>
+<th>Objekt</th>
+<th>Prognose</th>
+<th>Beobachtung</th>
+<th>Residuum</th>
+</tr></thead><tbody>
+<tr>
+<td>Nr32</td>
+<td>5.030</td>
+<td>5.030</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Nr33</td>
+<td>6.488</td>
+<td>6.488</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Nr34</td>
+<td>1.256</td>
+<td>1.256</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Nr35</td>
+<td>2.998</td>
+<td>3.148</td>
+<td>+150</td>
+</tr>
+</tbody></table>
+<p>Bei Nr35 ergibt sich 8 + 2 × 23 × (20 + 45) = 2.998. Die Abweichung wurde erkannt. Die extrem engen Intervalle der anderen Zeilen spiegeln die fast fehlerfreie synthetische Konstruktion wider. Sie messen keine reale Gerätepräzision.</p>
+<p>Der historische R10-Belastungstest umfasste 200 Fälle in fünf Serien. Bei den 40 Geradenmischungen lagen die geschätzten Parameter innerhalb der vorgegebenen Toleranzen. In 39 Fällen ließen sich alle zurückgehaltenen Punkte einer oder mehreren Geraden zuordnen. Beim Startwert 1306 blieb Punkt 55 offen. Die vollständige Abdeckung ist damit ein strengeres Kriterium als die Parameterprüfung.</p>
+<h3 id="3-2-versuch-e-mit-saturnmonden">3.2 Versuch E mit Saturnmonden</h3>
+<p>Die Shell erhielt neutrale Kennungen, die große Halbachse X in km und die Periode Y in Tagen. Die Daten stammen aus mittleren Bahnelementen von JPL. Der Versuchsplan kannte die theoretische Beziehung. R10 wählte aus dem implementierten Suchraum die Funktion <code>Y = 1,190744741 × 10⁻⁸ × X^1,499244273</code>. Das bedingte 95-%-Intervall für den Exponenten reicht von 1,497229 bis 1,501260 und enthält 1,5.</p>
+<table><thead><tr>
+<th>Prüfobjekt</th>
+<th>JPL in Tagen</th>
+<th>Modell in Tagen</th>
+<th>Absoluter relativer Fehler</th>
+</tr></thead><tbody>
+<tr>
+<td>Enceladus</td>
+<td>1,370218</td>
+<td>1,373138</td>
+<td>0,2131 %</td>
+</tr>
+<tr>
+<td>Rhea</td>
+<td>4,517503</td>
+<td>4,512919</td>
+<td>0,1015 %</td>
+</tr>
+<tr>
+<td>Titan</td>
+<td>15,945448</td>
+<td>15,913732</td>
+<td>0,1989 %</td>
+</tr>
+<tr>
+<td>Iapetus</td>
+<td>79,331002</td>
+<td>79,132231</td>
+<td>0,2506 %</td>
+</tr>
+<tr>
+<td>Aegaeon</td>
+<td>0,808115</td>
+<td>0,808897</td>
+<td>0,0967 %</td>
+</tr>
+</tbody></table>
+<p>Der Mittelwert von 100 × |Prognose − Beobachtung| / Beobachtung beträgt 0,1722 %. Alle fünf Werte lagen im jeweiligen Vorhersageintervall. Iapetus liegt außerhalb des Trainingsbereichs. Der absolute Fehler beträgt dort etwa 4 Stunden und 46 Minuten. Nach Entfernen von Hyperion aus dem Training stieg der mittlere Fehler bei denselben fünf Prüfmonden auf 0,3150 %. Damit beeinflusst ein einzelner großer Bahnradius die Extrapolation merklich.</p>
+<p>Anschließend wurde die Zweikörpernäherung <code>GM = 4π² X³ / (86400 Y)²</code> von Hand vorgegeben. Gegen den DE440-Wert von 37.940.584,8418 km³/s² für das Saturnsystem lag das geometrische Mittel der 18 Schätzungen um 0,1609 % höher. Die mittlere absolute Einzelabweichung betrug 0,4250 %. Die beiden Teilmengen SAT441 und SAT415 zeigten unterschiedliche Vorzeichen (+0,4350 % und −0,1125 %). Fehler heben sich teilweise auf. Unterschiedliche Monde, ähnliche Bahnen, Rundungen und die vereinfachte Dynamik verhindern eine eindeutige Ursachenzuordnung. JPL-Bahnelemente sind bereits modellierte Größen.</p>
+<h2 id="4-r11-gemeinsame-und-getrennte-potenzgesetze">4. R11 – Gemeinsame und getrennte Potenzgesetze</h2>
+<p>Die Suche verwendet <code>ln(Y) = ln(c) + p ln(X)</code> für positive Messpaare. Sie bildet aus Punktpaaren Kandidaten, ordnet Punkte nach logarithmischem Abstand zu und schätzt die Geraden erneut. Bei ähnlichen Fehlern bevorzugt sie gemeinsame Steigungen. Die Suche unterstützt zwei bis fünf Gruppen. Sie verlangt mindestens fünf Punkte und vier unterschiedliche X-Werte je Gruppe, überlappende X-Bereiche und eine ausreichende Trennung. Das feste Zuordnungsband beträgt 0,035 im natürlichen Logarithmus. Die Prüfung einzelner ausgelassener Punkte hält die Gruppeneinteilung fest.</p>
+<h3 id="4-1-versuch-f-mit-zwei-planetensystemen">4.1 Versuch F mit zwei Planetensystemen</h3>
+<p>R10 trennte die ursprünglichen Messpaare nicht. Nach manueller Transformation mit dem Exponenten 1,5 gelang die Trennung. R11 erhielt die 16 ursprünglichen Zahlenpaare und schätzte einen gemeinsamen Exponenten von 1,500736676. Der relative Abstand zu 1,5 beträgt 0,0491 %.</p>
+<table><thead><tr>
+<th>Gruppe</th>
+<th>Vorfaktor für km und Tage</th>
+<th>Referenzzuordnung</th>
+<th>Neue passende Paare</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>6,3871500 × 10⁻⁹</td>
+<td>8 von 8 Jupiter</td>
+<td>Himalia, Elara</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1,1672611 × 10⁻⁸</td>
+<td>8 von 8 Saturn</td>
+<td>Methone, Phoebe</td>
+</tr>
+</tbody></table>
+<p>Himalia, Elara und Phoebe lagen außerhalb des jeweiligen X-Bereichs. Ein künstliches Paar (400.000, 30) blieb außerhalb beider Gruppen. Die Namen der Planeten wurden erst beim Abgleich ergänzt. Für die Zuweisung eines neuen Paares waren beide Koordinaten bekannt. Die Aufgabe war damit eine Klassifikation anhand von X und Y. Eine Prognose von Y allein aus X würde zusätzlich die Gruppe oder mehrere mögliche Zielwerte erfordern.</p>
+<h3 id="4-2-versuch-g-mit-drei-synthetischen-kennlinien">4.2 Versuch G mit drei synthetischen Kennlinien</h3>
+<p>Drei idealisierte Audiokompressoren oberhalb ihrer jeweiligen Schwelle wurden durch <code>Y = c X^p exp(ε)</code> simuliert. ε ist normalverteilt mit Mittelwert null und Standardabweichung 0,006. Die Shell erhielt keine Gerätenamen. Die Auflösung war vor der Windows-Auswertung durch SHA-256 festgelegt. Die Versuchsplanung selbst kannte die Parameter. Die Daten stammen aus einer Modellfamilie, die R11 ausdrücklich unterstützt.</p>
+<table><thead><tr>
+<th>Gruppe</th>
+<th>c vorgegeben</th>
+<th>c geschätzt</th>
+<th>p vorgegeben</th>
+<th>p geschätzt</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>0,65</td>
+<td>0,646956</td>
+<td>0,28</td>
+<td>0,281405</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1,60</td>
+<td>1,603498</td>
+<td>0,62</td>
+<td>0,616736</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4,10</td>
+<td>4,095898</td>
+<td>0,93</td>
+<td>0,932813</td>
+</tr>
+</tbody></table>
+<p>Alle sechs relativen Parameterfehler lagen unter 0,53 %. In der Anpassung wurden 36 reguläre Punkte richtig gruppiert und die Nummern 06, 11 und 18 ausgesondert. In der späteren Gegenprobe passten zwölf neue Punkte zur vorgesehenen Gruppe. Die Nummern 41 und 43 wurden abgewiesen. Nummer 46 war eine Extrapolation. Die Windows- und Linux-Zuordnungen stimmten überein. Geringe Unterschiede der letzten Gleitkommastellen beeinflussten diese Entscheidungen nicht.</p>
+<p>Die Auflösung liegt in <code>Research-R9-R12/R11-G-Aufloesung.json</code>. SHA-256 der Originalbytes vor einer etwaigen Zeilenumwandlung durch Git:</p>
+<pre><code class="language-text">b7ee1fe24f3aa3a978448dd143649be42338f6b2e61100342ff9ed0ade24d542</code></pre>
+<p>Der Befund umfasst 39 Anpassungsentscheidungen und 14 neue Entscheidungen. Eine Aussage über 53 unabhängige Vorhersagen wäre falsch. Aus dem Kurvenverlauf allein lässt sich auch der Anwendungsbereich nicht erschließen. Dieselbe mathematische Form kann in mehreren Fachgebieten auftreten.</p>
+<h2 id="5-r12-dimensionspr-fung-w-hrend-der-suche">5. R12 – Dimensionsprüfung während der Suche</h2>
+<p>R12 zerlegt bekannte Einheiten in Exponenten der SI-Basisgrößen und eine zusätzliche Datenachse für Bytes. Ein Produkt addiert die Dimensionsvektoren, ein Quotient subtrahiert sie. Bei einer Potenz werden die Einträge mit dem Exponenten multipliziert. Summen und Differenzen erfordern gleiche Dimensionen. Die symbolische Suche prüft außerdem, ob die Skalen der Operanden vor der Addition zusammenpassen. Unbekannte Einheiten führen zu einer offenen Bewertung.</p>
+<p>Die Dimensionsprüfung einer eingegebenen Gleichung und die Beurteilung einer Regression unterscheiden sich. Die geschriebene Gleichung Arbeit = Leistung scheitert. Ein Faktor der Dimension Zeit kann sie ergänzen. Ein frei geschätzter Koeffizient darf dagegen selbst Einheiten tragen. Bei Y = c X^p gilt für seine Dimension [c] = [Y] / [X]^p. Ein solcher Koeffizient allein beweist weder einen Mechanismus noch die Richtigkeit seines Werts.</p>
+<h3 id="5-1-hubwerk-und-elektrischer-pr-fstand">5.1 Hubwerk und elektrischer Prüfstand</h3>
+<table><thead><tr>
+<th>Ausdruck</th>
+<th>Ergebnis</th>
+<th>Begründung</th>
+</tr></thead><tbody>
+<tr>
+<td>Arbeit = Kraft × Hub</td>
+<td>verträglich</td>
+<td>Newton mal Meter ergibt Joule.</td>
+</tr>
+<tr>
+<td>Leistung = Arbeit / Zeit</td>
+<td>verträglich</td>
+<td>Joule pro Sekunde ergibt Watt.</td>
+</tr>
+<tr>
+<td>Arbeit = Leistung + Zeit</td>
+<td>Konflikt</td>
+<td>Watt und Sekunde können nicht addiert werden.</td>
+</tr>
+<tr>
+<td>Arbeit = Leistung</td>
+<td>Konflikt</td>
+<td>Der rechte Ausdruck braucht den Faktor Zeit.</td>
+</tr>
+<tr>
+<td>Hub = sqrt(Hub^2)</td>
+<td>dimensionsverträglich</td>
+<td>Die Prüfung entscheidet nicht über das Vorzeichen.</td>
+</tr>
+<tr>
+<td>P = U × I</td>
+<td>verträglich</td>
+<td>Volt mal Ampere ergibt Watt.</td>
+</tr>
+<tr>
+<td>P = U + I</td>
+<td>Konflikt</td>
+<td>Spannung und Strom haben verschiedene Dimensionen.</td>
+</tr>
+</tbody></table>
+<p>Für den idealisierten elektrischen Prüfstand enthielten 30 Zeilen Spannung, Strom und deren Produkt. Die interne Aufteilung verwendete 24 Entwicklungs- und sechs Prüfzeilen. Die symbolische Suche fand <code>P = −7,25 × 10⁻¹⁴ + 1 × (U × I)</code>. Der protokollierte Holdout-Fehler betrug 6,44 × 10⁻¹⁶. Der kleine Achsenabschnitt ist mit numerischer Rundung vereinbar. Der Generator enthielt keine Messstreuung.</p>
+<p>Die Suche verwarf 168 Rechenschritte einschließlich mehrfach untersuchter Varianten. Diese Zahl zählt weder verschiedene Naturgesetze noch nachweislich falsche Endmodelle. Ein Vergleich desselben Prüfstands mit und ohne Filter wäre erforderlich, um eine Verbesserung der Vorhersagegüte oder Laufzeit zu quantifizieren.</p>
+<h3 id="5-2-plattformvergleich-mit-dem-windows-protokoll">5.2 Plattformvergleich mit dem Windows-Protokoll</h3>
+<p>Die beiden R12-Befehlsdateien wurden zusätzlich unter Windows ausgeführt. Alle sieben unterschiedlichen Dimensionsabfragen lieferten die erwartete Entscheidung. Die Zusammenfassung der Zielsuche enthält dieselben Prüfobjekte 29, 03, 19, 27, 25 und 20 in derselben Reihenfolge. Wiederholte Eingaben wurden nur einmal gezählt.</p>
+<table><thead><tr>
+<th>Kennzahl</th>
+<th>Linux</th>
+<th>Windows</th>
+</tr></thead><tbody>
+<tr>
+<td>Beobachtungen</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Verworfene Operationen</td>
+<td>168</td>
+<td>168</td>
+</tr>
+<tr>
+<td>Betrachtete Ausdrucksbäume</td>
+<td>38</td>
+<td>38</td>
+</tr>
+<tr>
+<td>Anpassungsversuche</td>
+<td>23</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Faktor vor U × I</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Achsenabschnitt in W</td>
+<td>−7,25 × 10⁻¹⁴</td>
+<td>+6,49 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td>Holdout-Fehler</td>
+<td>6,44 × 10⁻¹⁶</td>
+<td>7,95 × 10⁻¹⁶</td>
+</tr>
+</tbody></table>
+<p>Beide Läufe meldeten <code>holdout_passed</code>. Das Vorzeichen des nahezu verschwindenden Achsenabschnitts wechselt. Für diesen Datensatz sind die Resultate numerisch konsistent, aber nicht bitidentisch. Die Datei Windows-R12.json enthält die extrahierten Funktionsausgaben ohne lokale Pfade. Beide Betriebssysteme verwendeten denselben Datensatz. Dies prüft die Reproduzierbarkeit der Berechnung, nicht die Übertragung auf reale Geräte.</p>
+<h3 id="5-3-grenzen-der-interpretation">5.3 Grenzen der Interpretation</h3>
+<p>Auch eine falsche Gleichung wie Arbeit = 2 × Kraft × Hub besteht dieselbe Dimensionsprüfung. Ohne Einheiten bleiben die anonymisierten Reihen E bis G fachlich mehrdeutig. Die Dimensionsanalyse kann diese fehlenden Angaben nicht nachträglich erzeugen. Für logarithmische und exponentielle Modelle mit Einheiten sind geeignete Referenzgrößen erforderlich. Celsius und Fahrenheit mit verschobenem Nullpunkt sind vom linearen Umrechnungsverfahren ausgeschlossen.</p>
+<h2 id="6-neue-sensitivit-tsstudie-mit-3-200-simulationen">6. Neue Sensitivitätsstudie mit 3.200 Simulationen</h2>
+<p>Wie zuverlässig bleibt die vollständige Trennung bei zunehmendem Rauschen? Diese ergänzende Auswertung verwendet die in R12 enthaltene Potenzgruppensuche direkt. Sie prüft den Algorithmus getrennt von Shell, Speicher und Eingabeverarbeitung.</p>
+<p>Pro Stufe wurden 200 Dreigruppenreihen und 200 Kontrollen mit nur einer Gruppe erzeugt. Jede Reihe enthält 36 Messpaare. Für die Mischungen wurden je zwölf geometrisch verteilte X-Werte von 1 bis 10 mit den drei Parametersätzen aus Versuch G kombiniert. Die Kontrolle verwendet den ersten Parametersatz und 36 verschiedene X-Werte. Es gibt keine zusätzlich eingesetzten Fremdpunkte. Die Seeds 0 bis 199 werden je Stufe erneut verwendet. Dadurch sind die Stufen paarweise vergleichbar und statistisch voneinander abhängig.</p>
+<p>Eine Rekonstruktion zählt nur dann als vollständig, wenn alle drei Mengen von Zeilenindizes exakt stimmen. Ihre Reihenfolge spielt keine Rolle. „Abweichend“ umfasst auch Modelle mit ausgelassenen Punkten. „Kein Modell“ bedeutet, dass die Suche keine unterstützte Mischung ausgab. σ beschreibt die Standardabweichung des additiven Fehlers in ln(Y).</p>
+<table><thead><tr>
+<th>σ</th>
+<th>Vollständig</th>
+<th>Abweichend</th>
+<th>Kein Modell</th>
+<th>Vollständig in %</th>
+<th>Falsche Aufteilung der Kontrolle</th>
+</tr></thead><tbody>
+<tr>
+<td>0</td>
+<td>200</td>
+<td>0</td>
+<td>0</td>
+<td>100</td>
+<td>0/200</td>
+</tr>
+<tr>
+<td>0,006</td>
+<td>200</td>
+<td>0</td>
+<td>0</td>
+<td>100</td>
+<td>0/200</td>
+</tr>
+<tr>
+<td>0,010</td>
+<td>194</td>
+<td>6</td>
+<td>0</td>
+<td>97</td>
+<td>0/200</td>
+</tr>
+<tr>
+<td>0,015</td>
+<td>112</td>
+<td>88</td>
+<td>0</td>
+<td>56</td>
+<td>0/200</td>
+</tr>
+<tr>
+<td>0,020</td>
+<td>9</td>
+<td>177</td>
+<td>14</td>
+<td>4,5</td>
+<td>0/200</td>
+</tr>
+<tr>
+<td>0,030</td>
+<td>0</td>
+<td>31</td>
+<td>169</td>
+<td>0</td>
+<td>0/200</td>
+</tr>
+<tr>
+<td>0,050</td>
+<td>0</td>
+<td>0</td>
+<td>200</td>
+<td>0</td>
+<td>0/200</td>
+</tr>
+<tr>
+<td>0,100</td>
+<td>0</td>
+<td>0</td>
+<td>200</td>
+<td>0</td>
+<td>0/200</td>
+</tr>
+</tbody></table>
+<p>Bei σ = 0,020 meldet die Suche in 186 von 200 Fällen noch ein Modell. Nur neun rekonstruieren die gesamte Einteilung. Ein einzelner ausgelassener Punkt reicht aus, um dieses strenge Kriterium zu verfehlen. Daraus lässt sich keine Fehlerquote pro Punkt ableiten. Das feste Zuordnungsband bietet eine plausible Erklärung für den Rückgang, sein isolierter Einfluss wurde nicht untersucht.</p>
+<p>Keine der 1.600 Einzelgruppen wurde aufgeteilt. Die Kontrollen decken nur eine Kurvenform und einen festgelegten X-Bereich ab. Das Ergebnis erlaubt keine Garantie für andere Daten. Ein Folgetest sollte Grenzwerte vorab festschreiben, die Abstände der Kurven variieren und Verwechslungen getrennt von Enthaltungen zählen.</p>
+<h2 id="7-reproduktion-und-softwarestand">7. Reproduktion und Softwarestand</h2>
+<table><thead><tr>
+<th>Stand</th>
+<th>Nachweis</th>
+<th>Reichweite</th>
+</tr></thead><tbody>
+<tr>
+<td>R9a</td>
+<td>Webstuhlprotokoll nach Neustart unter Windows</td>
+<td>Persistenz und Gegenprobe</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>112 Linux-Tests, 200 zusätzliche synthetische Fälle</td>
+<td>Modellwahl und Fehlerkontrollen</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>119 Linux-Tests, 250 zusätzliche Läufe, Windows-Protokolle F und G</td>
+<td>Zuordnung und plattformübergreifender Vergleich</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>126 Linux-Tests, Wiederholung der 250 Läufe, neue Rauschstudie</td>
+<td>Dimensionsprüfung und Regressionsschutz</td>
+</tr>
+</tbody></table>
+<p>Die Testsuiten bauen aufeinander auf. Die 17 Zielprüfungen von R10 sind bereits im jeweiligen Gesamtumfang enthalten. Die 250 Zusatzläufe umfassen 50 Einzelgruppen und 200 Mischungen aus zwei bis fünf Gruppen mit gemeinsamem Exponenten 0,62. Bei σ = 0,006 bestanden sämtliche Zuordnungskriterien. Diese einfachen Serien unterscheiden sich vom Dreigruppenversuch mit getrennten Exponenten.</p>
+<p>Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert. Das Paket enthält Python 3.12.10 für Windows x64. Die ergänzende Studie lief unter Linux mit Python 3.12.16 und NumPy 2.3.5. Ein projekteigener Bericht mit deterministischen Tests ersetzt keine unabhängige Replikation.</p>
+<h3 id="schritte-f-r-die-wiederholung">Schritte für die Wiederholung</h3>
+<ol>
+<li>Die vollständige Windows-ZIP separat entpacken. In einem leeren Testprofil mit <code>START.cmd --check</code> beginnen. In der Shell die Revision mit <code>doctor json</code> kontrollieren.</li>
+<li>Für R9a die Datei <code>Research-R9-R12/R9a-Weberei.txt</code> verwenden. Bei R10 zuerst 03 und danach 04 im Ordner <code>R10-Test</code> einlesen. Versuch E verwendet E-01 und E-02 im Forschungsordner.</li>
+<li>Für F im Ordner <code>R11-Test</code> zuerst 01-Mix und dann 02-Pruefung ausführen. Für G die Dateien R11-G-01 und R11-G-02 im Forschungsordner nutzen. Den Schlüssel erst nach der Zuordnung öffnen.</li>
+<li>Für R12 die beiden Textdateien unter <code>R12-Test</code> getrennt über <code>paste</code> ausführen. Vor jeder neuen Versuchsreihe gleichnamige Einträge ausschließen. Nach Einlesen der Prüfpunkte die gespeicherte Basis mit <code>validate</code> prüfen. Ein erneutes <code>discover</code> würde die Prüfpunkte einbeziehen.</li>
+<li>Die folgende Sequenz in der Windows-Eingabeaufforderung im entpackten Ordner ausführen. Sie benötigt keine Netzverbindung. Die letzte Datei im Paket enthält die Vergleichswerte.</li>
+</ol>
+<pre><code class="language-text">runtime\python.exe Research-R9-R12\robustheit.py
+runtime\python.exe R11-Test\Stresstest.py
+type Research-R9-R12\robustheit.csv</code></pre>
+<p>Die mitgelieferten früheren Ergebnisse sind historische Vergleichswerte. Ein Durchlauf in R12 prüft die aktuelle Implementierung. Für eine versionsgetreue Reproduktion ist der jeweilige Originalstand erforderlich.</p>
+<h2 id="8-schlussfolgerung">8. Schlussfolgerung</h2>
+<p>Die stärkste Aussage betrifft die gezielte Falsifikation. Bei exakt gekoppelten Eingaben können mehrere Modelle gleich überzeugend erscheinen. Der vierte Webstuhl trennte sie durch eine gezielte Änderung. Ein ähnliches Prinzip gilt für die Rauschstudie. Ein erfolgreiches Beispiel mit sauberen Gruppen hätte die rasche Abnahme der vollständigen Zuordnung verborgen. Für den praktischen Einsatz sollten Anwender deshalb neue Messpunkte gezielt dort aufnehmen, wo sich konkurrierende Modelle unterscheiden, und die zulässige Messunsicherheit vor der Auswertung bestimmen.</p>
+<h2 id="quellen-und-artefakte">Quellen und Artefakte</h2>
+<ul>
+<li><a href="https://ssd.jpl.nasa.gov/sats/elem/">NASA/JPL – mittlere Bahnelemente der Monde</a>. Tabellen JUP365, JUP347, SAT441 und SAT415. Der Datenausschnitt mit der Zuordnung für E liegt in E-Auswertung.md.</li>
+<li><a href="https://ssd.jpl.nasa.gov/astro_par.html">NASA/JPL – Gravitationsparameter DE440</a>. Vergleichswert des Saturnsystems.</li>
+<li><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/">NASA – Grundlagen der Bahnbewegung</a>. Physikalischer Bezugsrahmen für E und F.</li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r12/nova">Quellcode der R12-Auswertung</a>. Maßgebend sind discovery.py, research.py, symbolic.py, power_groups.py und dimensions.py.</li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r12/Research-R9-R12">Reproduktionsmaterial</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10">R10-Release</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Tests.txt">R12-Testprotokoll</a></li>
+</ul>
+        </article>
+        <aside class="wiki-toc">
+          <div class="wiki-toc-card"><h2>On this page</h2><ul>
+<li class="wiki-toc-link"><a href="#kurzfassung">Kurzfassung</a></li>
+<li class="wiki-toc-link"><a href="#1-fragestellungen-und-versuchsdesign">1. Fragestellungen und Versuchsdesign</a></li>
+<li class="wiki-toc-link"><a href="#2-r9-und-r9a-hypothesen-durch-gegenbeispiele-trennen">2. R9 und R9a – Hypothesen durch Gegenbeispiele trennen</a></li>
+<li class="wiki-toc-link"><a href="#3-r10-auswahl-unsicherheit-und-vorhersage">3. R10 – Auswahl, Unsicherheit und Vorhersage</a></li>
+<li class="wiki-toc-link level-3"><a href="#3-1-symbolische-formel-und-absichtliche-st-rung">3.1 Symbolische Formel und absichtliche Störung</a></li>
+<li class="wiki-toc-link level-3"><a href="#3-2-versuch-e-mit-saturnmonden">3.2 Versuch E mit Saturnmonden</a></li>
+<li class="wiki-toc-link"><a href="#4-r11-gemeinsame-und-getrennte-potenzgesetze">4. R11 – Gemeinsame und getrennte Potenzgesetze</a></li>
+<li class="wiki-toc-link level-3"><a href="#4-1-versuch-f-mit-zwei-planetensystemen">4.1 Versuch F mit zwei Planetensystemen</a></li>
+<li class="wiki-toc-link level-3"><a href="#4-2-versuch-g-mit-drei-synthetischen-kennlinien">4.2 Versuch G mit drei synthetischen Kennlinien</a></li>
+<li class="wiki-toc-link"><a href="#5-r12-dimensionspr-fung-w-hrend-der-suche">5. R12 – Dimensionsprüfung während der Suche</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-1-hubwerk-und-elektrischer-pr-fstand">5.1 Hubwerk und elektrischer Prüfstand</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-2-plattformvergleich-mit-dem-windows-protokoll">5.2 Plattformvergleich mit dem Windows-Protokoll</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-3-grenzen-der-interpretation">5.3 Grenzen der Interpretation</a></li>
+<li class="wiki-toc-link"><a href="#6-neue-sensitivit-tsstudie-mit-3-200-simulationen">6. Neue Sensitivitätsstudie mit 3.200 Simulationen</a></li>
+<li class="wiki-toc-link"><a href="#7-reproduktion-und-softwarestand">7. Reproduktion und Softwarestand</a></li>
+<li class="wiki-toc-link level-3"><a href="#schritte-f-r-die-wiederholung">Schritte für die Wiederholung</a></li>
+<li class="wiki-toc-link"><a href="#8-schlussfolgerung">8. Schlussfolgerung</a></li>
+<li class="wiki-toc-link"><a href="#quellen-und-artefakte">Quellen und Artefakte</a></li>
+</ul></div>
+        </aside>
+      </div>
+      <footer class="wiki-footer">
+        <p><a href="ForschungsberichtR9R12.html">Forschungsbericht R9 bis R12</a> | <a href="Home.html">Home</a> | <a href="QuickStart.html">QuickStart</a> | <a href="Architecture.html">Architecture</a> | <a href="NovaCLI.html">NovaCLI</a> | <a href="DevelopmentGuide.html">DevelopmentGuide</a> | <a href="FAQ.html">FAQ</a></p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    window.NOVA_WIKI = {
+      currentPage: "ForschungsberichtR9R12.html",
+      searchIndex: "assets/search-index.json"
+    };
+  </script>
+  <script src="assets/wiki.js" defer></script>
+</body>
+</html>

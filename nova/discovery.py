@@ -154,7 +154,7 @@ def review(graph, base):
     return dict(group=base["group"], checks=results, independent_validation=False)
 
 
-def run(root, graph, action, noun, baseline=None, fields=None):
+def run(root, graph, action, noun, baseline=None, fields=None, *, power=False):
     """Store versioned, local, append-only snapshots separately from training."""
     db = root / "discovery.sqlite3"
     with closing(sqlite3.connect(db)) as conn, conn:
@@ -174,7 +174,9 @@ def run(root, graph, action, noun, baseline=None, fields=None):
         if action == "discover":
             report = generate(graph, noun)
             from .research import search, targeted
-            report["research"] = targeted(report, fields) if fields else search(report)
+            report["research"] = targeted(report, fields, power=power) if fields else search(report)
+            from .dimensions import annotate
+            annotate(report)
         elif action == "validate":
             row = conn.execute("""SELECT id,payload FROM runs WHERE category=? AND action='discover'
                              AND (? IS NULL OR id=?) ORDER BY id DESC LIMIT 1""",(key(noun),baseline,baseline)).fetchone()

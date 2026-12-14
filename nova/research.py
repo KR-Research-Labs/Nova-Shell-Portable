@@ -178,6 +178,16 @@ def search(base):
             values[label]=a
         except FAIL:
             report['excluded'].append(label)
+    from .power_groups import discover
+    report['power_search'] = ('active' if 10<=n<=1500 and len(values)<=8 else 'limit')
+    if report['power_search']=='active':
+        for first,second in combinations(sorted(values),2):
+            try:
+                mixture=discover(values[first],values[second],names)
+                if mixture:
+                    report['regimes'].append(dict(x=first,y=second,**mixture))
+            except FAIL:
+                report.setdefault('power_errors',[]).append([first,second])
     folds = np.random.default_rng(103).permutation(n)%4
     exact = {frozenset((m['x'],m['y'])) for m in base['models'] if m['status']=='candidate'}
     with np.errstate(all='raise',under='ignore'):
@@ -214,6 +224,7 @@ def search(base):
                     try:
                         group = populations(values[x],y,names)
                         if group:
+                            report['regimes']=[r for r in report['regimes'] if (r['x'],r['y'])!=(x,target) or r.get('count',2)>2]
                             report['regimes'].append(dict(x=x,y=target,**group))
                     except FAIL:
                         pass
@@ -314,6 +325,7 @@ def review_regimes(graph, base, names):
         labels=[group['x'],group['y']]
         measurements=base['measurements']
         passed, outside, missing, changed={},{},[],[]
+        ambiguous, extrapolated={},[]
         prior={key(v):v for v in base['entities']}
         changed.extend(prior[i] for i in prior.keys()-names.keys())
         for ident,name in sorted(names.items()):
@@ -324,6 +336,20 @@ def review_regimes(graph, base, names):
                     if any(Fraction(measurements[l]['values'][prior[ident]])!=v
                            for l,v in zip(labels,pair)):
                         changed.append(name)
+                    continue
+                if group.get('family')=='power_mixture':
+                    from .power_groups import classify
+                    a,b=map(float,pair)
+                    hits=classify(group,a,b)
+                    if len(hits)==1:
+                        passed[name]=hits[0]
+                        lo,hi=group['components'][hits[0]-1]['x_range']
+                        if not lo<=a<=hi:
+                            extrapolated.append(name)
+                    elif hits:
+                        ambiguous[name]=hits
+                    else:
+                        outside[name]=[a,b]
                     continue
                 if 'lines' in group:
                     from .symbolic import assign
@@ -342,7 +368,7 @@ def review_regimes(graph, base, names):
             except (Missing,*FAIL):
                 missing.append(name)
         checks.append(dict(x=group['x'],y=group['y'],matched=passed,outside=outside,
-                           unavailable=missing,changed=changed))
+                           unavailable=missing,changed=changed,ambiguous=ambiguous,extrapolated=extrapolated))
     return checks
 
 
@@ -355,6 +381,12 @@ def summary(run):
         view['exact']=[m['expression']+' -> '+m['value'] if m['operation']!='linear'
                        else m['expression'] for m in run['models'] if m['status']=='candidate']
         view['search']=research.get('status','legacy')
+        if 'dimensions' in run:
+            view['dimensions']=run['dimensions']
+            view['model_dimensions']=[m.get('dimensions') for m in research['models']]
+            view['exact_dimensions']=[{k:m[k] for k in ('expression','value_dimension','slope_dimension') if k in m} for m in run['models'] if m['status']=='candidate']
+        if 'rejected_operations' in research:
+            view['rejected_operations']=research['rejected_operations']
         if 'holdout' in research:
             view['audit']={k:research[k] for k in ('holdout','holdout_error','trees','attempts','holdout_assignments','unassigned') if k in research}
         view['fits']=[dict(formula=m['expression'],cv_rmse=round(m['cv_rmse'],8),
@@ -369,7 +401,7 @@ def summary(run):
     return view
 
 
-def targeted(base, fields):
+def targeted(base, fields, *, power=False):
     from .symbolic import study
     names = base['entities']
     data = base['measurements']
@@ -385,6 +417,14 @@ def targeted(base, fields):
     values = np.array([[float(Fraction(data[label]['values'][name])) for label in cols]
                        for name in names])
     try:
+        if power:
+            from .power_groups import discover
+            if len(cols)!=2 or not 10<=len(names)<=1500 or np.min(values)<=0:
+                raise ValueError("Potenzgruppen benötigen 10 bis 1500 positive Messpaare.")
+            model = discover(values[:,0],values[:,1],names)
+            return dict(status='exploratory' if model else 'no_supported_mixture',
+                        models=[], regimes=[dict(x=cols[0],y=target,**model)] if model else [],
+                        independent_validation=False)
         return study(values[:,:-1],values[:,-1],names,predictors,target,
                      [data[label]['unit'] for label in cols])
     except ArithmeticError as exc:

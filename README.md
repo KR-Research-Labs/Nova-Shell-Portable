@@ -1,16 +1,16 @@
 # Nova Shell Portable
 
-[Windows-ZIP R10](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip) · [Release](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10) · [Online-Wiki](https://kr-research-labs.github.io/Nova-Shell-Portable/)
+[Windows-ZIP R12](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-shell-0.8.32-Windows-x64-Portable-R12.zip) · [Release](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r12) · [Online-Wiki](https://kr-research-labs.github.io/Nova-Shell-Portable/)
 
-**Forschungszwischenstand.** R10 trennt exakte Gleichungen von statistischen Schätzungen. Prüfe neue Messwerte an einer gespeicherten Basis und lies das Ergebnis mit `atheria summary`. Der native Windows-Test steht noch aus.
+**Forschungszwischenstand R12** · Die lokale Formelsuche prüft Dimensionskonflikte. Die Populationserkennung aus R11 schätzt gemischte Potenzgesetze. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert.
 
-[R10 – Modellwahl, Unsicherheit und Gegenproben](WIKI/PortableR10.md) · Vier kopierbare Befehlsdateien stehen unter R10-Test.
+[Forschungsbericht R9 bis R12](WIKI/ForschungsberichtR9R12.md) · [Online lesen](https://kr-research-labs.github.io/Nova-Shell-Portable/ForschungsberichtR9R12.html) · [Versuchsdaten](Research-R9-R12) · [R12](WIKI/PortableR12.md) · [R11](WIKI/PortableR11.md)
 
-**Windows x64 · 0.8.32 R10 · Python 3.12.10 · PyTorch 2.7.1 CPU**
+**Windows x64 · 0.8.32 R12 · Python 3.12.10 · PyTorch 2.7.1 CPU**
 
 Nova Shell führt Python, C++20 und WebAssembly in einer lokalen Shell aus. Atheria speichert Fragen und Antworten im Programmordner und kann sie nach einem Neustart wieder abrufen.
 
-[R10-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2 bis R9a](START.md)
+[R12-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2 bis R11](START.md)
 
 ## Schnellstart
 
@@ -42,8 +42,8 @@ Alle Nova-Prozesse beenden und den vollständigen Ordner einschließlich `userda
 
 ## Offline-Test
 
-`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R10-Test prüft Atheria und Mycelia in temporären Testprofilen.
+`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R12-Test prüft Atheria und Mycelia in temporären Testprofilen.
 
-Die Linux-Prüfung umfasst 112 Tests einschließlich 17 Zielprüfungen. [Testprotokoll](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt). OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
+Die Linux-Prüfung umfasst 126 Tests einschließlich 17 Zielprüfungen. [Testprotokoll](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Tests.txt). OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
 
 [Startanleitung](START.md) · [Projektbeschreibung](UPSTREAM.md) · [Ursprungsprojekt](https://github.com/kruemmel-python/Nova-shell) · [Apache 2.0](LICENSE) · [Drittsoftware](OFFLINE-LICENSES.txt)

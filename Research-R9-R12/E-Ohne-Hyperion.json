@@ -1,0 +1,296 @@
+{
+  "models": [
+    {
+      "family": "power",
+      "selection_error": 0.002938065618619066,
+      "coefficients": [
+        -18.230799953074325,
+        1.4979865835035056
+      ],
+      "cv_rmse": 0.0023281488829064068,
+      "loss": "rmse_scaled",
+      "cv_error": 0.002938065618619066,
+      "uncertainty": {
+        "method": "conditional_t95",
+        "df": 15,
+        "critical": 2.132,
+        "sigma": 0.002329529111275366,
+        "gram_inverse": [
+          [
+            59.879061262599926,
+            -4.8866557730220475
+          ],
+          [
+            -4.8866557730220475,
+            0.39918605389897094
+          ]
+        ],
+        "coefficient_ci95": [
+          [
+            -18.26923193964694,
+            -18.19236796650171
+          ],
+          [
+            1.494848655156276,
+            1.501124511850735
+          ]
+        ]
+      },
+      "outliers": [],
+      "parameters": 2,
+      "target": "Y",
+      "inputs": [
+        "X"
+      ],
+      "n": 17,
+      "expression": "Y = 1.209105453e-08*X^1.497986584",
+      "ranges": [
+        [
+          133600.0
+        ],
+        [
+          377700.0
+        ]
+      ],
+      "units": [
+        "",
+        ""
+      ]
+    },
+    {
+      "family": "power",
+      "selection_error": 0.003159457086588241,
+      "coefficients": [
+        12.170203459402321,
+        0.667553054617001
+      ],
+      "cv_rmse": 283.39271361338234,
+      "loss": "rmse_scaled",
+      "cv_error": 0.003159457086588241,
+      "uncertainty": {
+        "method": "conditional_t95",
+        "df": 15,
+        "critical": 2.132,
+        "sigma": 0.001555095533299917,
+        "gram_inverse": [
+          [
+            0.060855509298832884,
+            -0.019012372493363003
+          ],
+          [
+            -0.019012372493363003,
+            0.1778906917961335
+          ]
+        ],
+        "coefficient_ci95": [
+          [
+            12.169385570670308,
+            12.171021348134335
+          ],
+          [
+            0.6661546885191798,
+            0.6689514207148222
+          ]
+        ]
+      },
+      "outliers": [],
+      "parameters": 2,
+      "target": "X",
+      "inputs": [
+        "Y"
+      ],
+      "n": 17,
+      "expression": "X = 192953.298*Y^0.6675530546",
+      "ranges": [
+        [
+          0.575051
+        ],
+        [
+          2.736916
+        ]
+      ],
+      "units": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "expression": "Y = 1.209105453e-08*X^1.497986584",
+      "family": "power",
+      "status": "within_band",
+      "passed": [
+        "R10ENr02",
+        "R10ENr05",
+        "R10ENr06",
+        "R10ENr08",
+        "R10ENr23"
+      ],
+      "outside": [],
+      "unavailable": [],
+      "changed": [],
+      "predictions": {
+        "R10ENr02": {
+          "predicted": 1.3727669006825505,
+          "actual": 1.370218,
+          "interval": [
+            1.3657434134107256,
+            1.3798265070181561
+          ],
+          "extrapolated": false,
+          "inside": true,
+          "fitted_ci95": [
+            1.371007670433946,
+            1.3745283883153652
+          ]
+        },
+        "R10ENr05": {
+          "predicted": 4.507197226619994,
+          "actual": 4.517503,
+          "interval": [
+            4.480723543589679,
+            4.533827325435922
+          ],
+          "extrapolated": true,
+          "inside": true,
+          "fitted_ci95": [
+            4.492940625545841,
+            4.5214990654774
+          ]
+        },
+        "R10ENr06": {
+          "predicted": 15.87676215818506,
+          "actual": 15.945448,
+          "interval": [
+            15.757222979475323,
+            15.99720819816504
+          ],
+          "extrapolated": true,
+          "inside": true,
+          "fitted_ci95": [
+            15.786574918008895,
+            15.967464629710197
+          ]
+        },
+        "R10ENr08": {
+          "predicted": 78.84224264531125,
+          "actual": 79.331002,
+          "interval": [
+            78.03554328587562,
+            79.65728133102193
+          ],
+          "extrapolated": true,
+          "inside": true,
+          "fitted_ci95": [
+            78.13539167075815,
+            79.55548813955052
+          ]
+        },
+        "R10ENr23": {
+          "predicted": 0.8090368050220954,
+          "actual": 0.808115,
+          "interval": [
+            0.8048777657159149,
+            0.8132173353032874
+          ],
+          "extrapolated": false,
+          "inside": true,
+          "fitted_ci95": [
+            0.8079232966881529,
+            0.8101518480324297
+          ]
+        }
+      },
+      "interval_method": "conditional_t95"
+    },
+    {
+      "expression": "X = 192953.298*Y^0.6675530546",
+      "family": "power",
+      "status": "within_band",
+      "passed": [
+        "R10ENr02",
+        "R10ENr05",
+        "R10ENr06",
+        "R10ENr08",
+        "R10ENr23"
+      ],
+      "outside": [],
+      "unavailable": [],
+      "changed": [],
+      "predictions": {
+        "R10ENr02": {
+          "predicted": 238103.93183825773,
+          "actual": 238400.0,
+          "interval": [
+            237290.06489179947,
+            238920.59021809034
+          ],
+          "extrapolated": false,
+          "inside": true,
+          "fitted_ci95": [
+            237900.40433409304,
+            238307.6334633747
+          ]
+        },
+        "R10ENr05": {
+          "predicted": 527997.2572976493,
+          "actual": 527200.0,
+          "interval": [
+            525924.1217505137,
+            530078.5649190806
+          ],
+          "extrapolated": true,
+          "inside": true,
+          "fitted_ci95": [
+            526880.2357791001,
+            529116.6469769079
+          ]
+        },
+        "R10ENr06": {
+          "predicted": 1225394.779593925,
+          "actual": 1221900.0,
+          "interval": [
+            1219222.601921476,
+            1231598.2032235605
+          ],
+          "extrapolated": true,
+          "inside": true,
+          "fitted_ci95": [
+            1220736.4731573225,
+            1230070.8620365162
+          ]
+        },
+        "R10ENr08": {
+          "predicted": 3576276.94157906,
+          "actual": 3561700.0,
+          "interval": [
+            3551781.5478130504,
+            3600941.2714994126
+          ],
+          "extrapolated": true,
+          "inside": true,
+          "fitted_ci95": [
+            3554810.9186588116,
+            3597872.588873307
+          ]
+        },
+        "R10ENr23": {
+          "predicted": 167373.09105732743,
+          "actual": 167500.0,
+          "interval": [
+            166798.18467709137,
+            167949.9789779902
+          ],
+          "extrapolated": false,
+          "inside": true,
+          "fitted_ci95": [
+            167219.1467219469,
+            167527.1771160624
+          ]
+        }
+      },
+      "interval_method": "conditional_t95"
+    }
+  ]
+}

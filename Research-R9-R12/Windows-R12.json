@@ -1,0 +1,149 @@
+{
+  "atheria dimension Hubwerk Arbeit = Kraft * Hub": {
+    "expression": "Arbeit = Kraft * Hub",
+    "target_dimension": "kg m^2 s^-2",
+    "units": {
+      "Arbeit": "J",
+      "Hub": "m",
+      "Kraft": "N",
+      "Leistung": "W",
+      "Zeit": "s"
+    },
+    "status": "compatible",
+    "rhs_dimension": "kg m^2 s^-2",
+    "required_factor": "1",
+    "skipped": {}
+  },
+  "mycelia dimension Hubwerk Leistung = Arbeit / Zeit": {
+    "expression": "Leistung = Arbeit / Zeit",
+    "target_dimension": "kg m^2 s^-3",
+    "units": {
+      "Arbeit": "J",
+      "Hub": "m",
+      "Kraft": "N",
+      "Leistung": "W",
+      "Zeit": "s"
+    },
+    "status": "compatible",
+    "rhs_dimension": "kg m^2 s^-3",
+    "required_factor": "1",
+    "skipped": {}
+  },
+  "atheria dimension Hubwerk Arbeit = Leistung + Zeit": {
+    "expression": "Arbeit = Leistung + Zeit",
+    "target_dimension": "kg m^2 s^-2",
+    "units": {
+      "Arbeit": "J",
+      "Hub": "m",
+      "Kraft": "N",
+      "Leistung": "W",
+      "Zeit": "s"
+    },
+    "status": "incompatible",
+    "reason": "kg m^2 s^-3 + s",
+    "skipped": {}
+  },
+  "atheria dimension Hubwerk Arbeit = Leistung": {
+    "expression": "Arbeit = Leistung",
+    "target_dimension": "kg m^2 s^-2",
+    "units": {
+      "Arbeit": "J",
+      "Hub": "m",
+      "Kraft": "N",
+      "Leistung": "W",
+      "Zeit": "s"
+    },
+    "status": "incompatible",
+    "rhs_dimension": "kg m^2 s^-3",
+    "required_factor": "s",
+    "skipped": {}
+  },
+  "atheria dimension Hubwerk Hub = sqrt(Hub^2)": {
+    "expression": "Hub = sqrt(Hub^2)",
+    "target_dimension": "m",
+    "units": {
+      "Arbeit": "J",
+      "Hub": "m",
+      "Kraft": "N",
+      "Leistung": "W",
+      "Zeit": "s"
+    },
+    "status": "compatible",
+    "rhs_dimension": "m",
+    "required_factor": "1",
+    "skipped": {}
+  },
+  "atheria summary Pruefstand": {
+    "id": 1,
+    "group": "Pruefstand",
+    "action": "discover",
+    "observations": 30,
+    "skipped": {},
+    "independent_validation": false,
+    "exact": [],
+    "search": "holdout_passed",
+    "dimensions": {
+      "I": "A",
+      "P": "kg m^2 s^-3",
+      "U": "kg m^2 s^-3 A^-1"
+    },
+    "model_dimensions": [
+      {
+        "status": "compatible",
+        "target_dimension": "kg m^2 s^-3",
+        "factor_dimensions": [
+          "1"
+        ],
+        "offset_dimension": "kg m^2 s^-3"
+      }
+    ],
+    "exact_dimensions": [],
+    "rejected_operations": 168,
+    "audit": {
+      "holdout": [
+        "PruefstandNr29",
+        "PruefstandNr03",
+        "PruefstandNr19",
+        "PruefstandNr27",
+        "PruefstandNr25",
+        "PruefstandNr20"
+      ],
+      "holdout_error": 7.95484968529389e-16,
+      "trees": 38,
+      "attempts": 23
+    },
+    "fits": [
+      {
+        "formula": "P = 6.492292708e-14 +1*(U * I)",
+        "cv_rmse": 0.0,
+        "outliers": []
+      }
+    ],
+    "regimes": []
+  },
+  "atheria dimension Pruefstand P = U * I": {
+    "expression": "P = U * I",
+    "target_dimension": "kg m^2 s^-3",
+    "units": {
+      "I": "A",
+      "P": "W",
+      "U": "V"
+    },
+    "status": "compatible",
+    "rhs_dimension": "kg m^2 s^-3",
+    "required_factor": "1",
+    "skipped": {}
+  },
+  "atheria dimension Pruefstand P = U + I": {
+    "expression": "P = U + I",
+    "target_dimension": "kg m^2 s^-3",
+    "units": {
+      "I": "A",
+      "P": "W",
+      "U": "V"
+    },
+    "status": "incompatible",
+    "reason": "kg m^2 s^-3 A^-1 + A",
+    "skipped": {}
+  }
+}

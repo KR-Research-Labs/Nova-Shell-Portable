@@ -47,7 +47,12 @@ def subject(text: str) -> str:
 
 
 def number(value: str):
-    m = re.fullmatch(r"(?:(um|etwa|circa|ca\.?|about|around|approx\.?)\s+)?([+-]?\d{1,15}(?:[.,]\d{1,15})?)\s*([^\d\s]*)", value.strip(), re.I)
+    m = re.fullmatch(r"(?:(um|etwa|circa|ca\.?|about|around|approx\.?)\s+)?([+-]?\d{1,15}(?:[.,]\d{1,24})?)\s*([^\d\s]*)", value.strip(), re.I)
+    if not m and '^' in value:
+        from .dimensions import parse
+        m=re.fullmatch(r"()([+-]?\d{1,15}(?:[.,]\d{1,24})?)\s*([^\s\d]\S*)",value.strip())
+        if m and not parse(m[3]):
+            return None
     if not m:
         return None
     return Decimal(m[2].replace(",", ".")), m[3], bool(m[1])

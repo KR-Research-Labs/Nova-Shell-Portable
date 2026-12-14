@@ -1,6 +1,12 @@
 # Nova Memory
 
-## Modellprüfung mit R10
+## Neue Versuche in R12
+
+[Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md) · [Dimensionsanalyse](./PortableR12.md) · [Potenzgruppen](./PortableR11.md)
+
+Mit `atheria dimension` prüfst du eine Gleichung. Die automatische Suche mit `--target` filtert Dimensionskonflikte. Für den Einstieg die Befehle in `R12-Test/Hubwerk.txt` über `paste` einlesen. Die Ergebnisse von R11 lassen sich mit `R11-Test/01-Mix.txt` und anschließend `02-Pruefung.txt` wiederholen.
+
+## Modellprüfung seit R10
 
 [Modellwahl, Grenzen und Befehlsdateien](./PortableR10.md) · [Download und Prüfstand](./BuildAndRelease.md)
 
@@ -8,7 +14,7 @@ Mit `atheria discover` speicherst du einen Ausgangslauf. Ergänze danach neue Ob
 
 Die Dateien im Ordner R10-Test bilden zwei getrennte Versuche. Verwende zuerst 01 und dann 02 für Messserie B oder zuerst 03 und dann 04 für die symbolische Suche. Öffne jede Textdatei einzeln, kopiere ihren Inhalt und tippe in Nova Shell `paste`. Kontrolliere die Vorschau und bestätige mit `alle`. Die Tests ergänzen dein Profil um synthetische Fakten.
 
-R10 speichert den Vektorindex unter `userdata\.nova_shell_memory\vector_memory.db`. Die Frage-Antwort-Einträge von Atheria liegen getrennt in `atheria_training.json` im selben Ordner. Daher kann `doctor` einen Atheria-Eintrag und zugleich null Memory-Einträge anzeigen.
+R12 speichert den Vektorindex unter `userdata\.nova_shell_memory\vector_memory.db`. Die Frage-Antwort-Einträge von Atheria liegen getrennt in `atheria_training.json` im selben Ordner. Daher kann `doctor` einen Atheria-Eintrag und zugleich null Memory-Einträge anzeigen.
 
 ## Zweck
 

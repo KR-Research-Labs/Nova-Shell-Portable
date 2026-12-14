@@ -1,0 +1,18 @@
+atheria train fact "R10ENr02" "Typ" "RealR10E"
+atheria train fact "R10ENr02" "X" "238400"
+atheria train fact "R10ENr02" "Y" "1.370218"
+atheria train fact "R10ENr05" "Typ" "RealR10E"
+atheria train fact "R10ENr05" "X" "527200"
+atheria train fact "R10ENr05" "Y" "4.517503"
+atheria train fact "R10ENr06" "Typ" "RealR10E"
+atheria train fact "R10ENr06" "X" "1221900"
+atheria train fact "R10ENr06" "Y" "15.945448"
+atheria train fact "R10ENr08" "Typ" "RealR10E"
+atheria train fact "R10ENr08" "X" "3561700"
+atheria train fact "R10ENr08" "Y" "79.331002"
+atheria train fact "R10ENr23" "Typ" "RealR10E"
+atheria train fact "R10ENr23" "X" "167500"
+atheria train fact "R10ENr23" "Y" "0.808115"
+mycelia validate RealR10E | py probeE = _
+atheria summary RealR10E
+py print([c['predictions'] for c in probeE['research_checks'] if c['expression'].startswith('Y =')])

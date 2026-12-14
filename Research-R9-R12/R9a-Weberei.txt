@@ -1,0 +1,25 @@
+﻿atheria train fact "Atlas" "Typ" "Webstuhl"
+atheria train fact "Atlas" "Spulen" "24"
+atheria train fact "Atlas" "Garnverbrauch" "1200 m"
+atheria train fact "Atlas" "Leistung" "4 kW"
+atheria train fact "Atlas" "Baujahr" "1998"
+atheria train fact "Meridian" "Typ" "Webstuhl"
+atheria train fact "Meridian" "Spulen" "48"
+atheria train fact "Meridian" "Garnverbrauch" "2.4 km"
+atheria train fact "Meridian" "Leistung" "6500 W"
+atheria train fact "Meridian" "Baujahr" "2010"
+atheria train fact "Phoenix" "Typ" "Webstuhl"
+atheria train fact "Phoenix" "Spulen" "72"
+atheria train fact "Phoenix" "Garnverbrauch" "3600 m"
+atheria train fact "Phoenix" "Leistung" "9 kW"
+atheria train fact "Phoenix" "Baujahr" "2024"
+atheria discover Webstuhl
+atheria train fact "Titan" "Typ" "Webstuhl"
+atheria train fact "Titan" "Spulen" "100"
+atheria train fact "Titan" "Garnverbrauch" "4200 m"
+atheria train fact "Titan" "Leistung" "10250 W"
+mycelia validate Webstuhl
+atheria chat Welcher Webstuhl hat die geringste Leistung pro Spule?
+atheria chat Wie viel Energie benötigen alle Webstühle zusammen in acht Stunden?
+atheria chat Wie viel Garn verbraucht Titan pro Spule?
+atheria derive Titan Leistung / Spulen

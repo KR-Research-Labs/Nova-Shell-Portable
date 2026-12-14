@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Nova-shell wiki builder">
-  <title>Nova Shell Portable 0.8.32 R10 für Windows x64 | Nova-shell Wiki</title>
+  <title>Nova Shell Portable 0.8.32 R12 für Windows x64 | Nova-shell Wiki</title>
   <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>
@@ -24,6 +24,9 @@
 <h2>Einstieg</h2>
 <ul>
 <li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="ForschungsberichtR9R12.html" href="ForschungsberichtR9R12.html">Forschungsbericht R9 bis R12</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR12.html" href="PortableR12.html">R12 · Dimensionsanalyse</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR11.html" href="PortableR11.html">R11 · Potenzgruppen</a></li>
 <li><a class="wiki-nav-link" data-nav-href="PortableR10.html" href="PortableR10.html">Forschung mit R10</a></li>
 <li><a class="wiki-nav-link active" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">Release und Prüfsummen</a></li>
 <li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
@@ -166,65 +169,66 @@
         <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
         <div class="wiki-header-copy">
           <span class="wiki-kicker">Nova-shell Documentation</span>
-          <h1>Nova Shell Portable 0.8.32 R10 für Windows x64</h1>
+          <h1>Nova Shell Portable 0.8.32 R12 für Windows x64</h1>
           <p>Source: BuildAndRelease.md</p>
         </div>
       </header>
       <div class="wiki-layout">
         <article class="wiki-article">
-          <h1 id="nova-shell-portable-0-8-32-r10-f-r-windows-x64">Nova Shell Portable 0.8.32 R10 für Windows x64</h1>
-<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10">Release auf GitHub</a> · <a href="Installation.html">Installation</a> · <a href="PortableR10.html">Forschung mit R10</a></p>
+          <h1 id="nova-shell-portable-0-8-32-r12-f-r-windows-x64">Nova Shell Portable 0.8.32 R12 für Windows x64</h1>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r12">Release auf GitHub</a> · <a href="Installation.html">Installation</a> · <a href="PortableR12.html">Dimensionsanalyse</a></p>
 <h2 id="downloads">Downloads</h2>
 <table><thead><tr>
 <th>Datei</th>
 <th>Verwendung</th>
 </tr></thead><tbody>
 <tr>
-<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip">Windows x64 Portable R10</a></td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-shell-0.8.32-Windows-x64-Portable-R12.zip">Windows x64 Portable R12</a></td>
 <td>Vollständiges Paket mit Python 3.12.10, Torch CPU, GCC und Zig/WASI</td>
 </tr>
 <tr>
-<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-Shell-R10-Sandbox.zip">Sandbox-Starter</a></td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-Shell-R12-Sandbox.zip">Sandbox-Starter</a></td>
 <td>Start mit oder ohne gemeinsame Zwischenablage</td>
 </tr>
 <tr>
-<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/SHA256SUMS-R10.txt">SHA256SUMS-R10.txt</a></td>
-<td>SHA-256 aller sieben Nutzdateien</td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/SHA256SUMS-R12.txt">SHA256SUMS-R12.txt</a></td>
+<td>SHA-256 der Release-Dateien</td>
 </tr>
 <tr>
-<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt">Testprotokoll</a></td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Tests.txt">Testprotokoll</a></td>
 <td>Linux-Prüfungen und Grenzen</td>
 </tr>
 </tbody></table>
-<p>Die automatisch erzeugten Quellcodearchive enthalten keine Windows-Runtime. Für den Umzug von R2 bis R9a das neue Paket separat entpacken und nach dem Schließen aller Nova-Prozesse den vollständigen Ordner <code>userdata</code> kopieren. Die alte Installation als Sicherung behalten.</p>
+<p>Die automatisch erzeugten Quellcodearchive enthalten keine Windows-Runtime. Für den Umzug von R2 bis R11 das neue Paket separat entpacken und nach dem Schließen aller Nova-Prozesse den vollständigen Ordner <code>userdata</code> kopieren. Die alte Installation als Sicherung behalten.</p>
 <h2 id="pr-fsumme">Prüfsumme</h2>
 <p>Öffne PowerShell im Downloadordner. Vergleiche die Ausgabe mit der Zeile für denselben Dateinamen im aktuellen Prüfsummenverzeichnis.</p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\Nova-shell-0.8.32-Windows-x64-Portable-R10.zip</code></pre>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\Nova-shell-0.8.32-Windows-x64-Portable-R12.zip</code></pre>
 <p>Starte die ZIP bei abweichender Prüfsumme nicht. Verwende den Sandbox-Starter und die ZIP aus demselben Release.</p>
 <h2 id="windows-sandbox">Windows Sandbox</h2>
-<p>Entpacke nur das Starterarchiv in einen leeren Ordner. Lege die unveränderte vollständige ZIP daneben. <code>R10-Offline.cmd</code> startet ohne Netzwerk und ohne gemeinsame Zwischenablage. <code>R10-Offline-Zwischenablage.cmd</code> erlaubt das Kopieren der Befehle zwischen Host und Gast. Beide Varianten prüfen die Prüfsumme und starten den Selbsttest. Sichere benötigte Ergebnisse außerhalb der Sandbox, bevor du sie schließt.</p>
-<h2 id="reproduzierbare-versuche">Reproduzierbare Versuche</h2>
-<ol>
-<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-01-MessserieB.txt">Messserie B</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-02-PruefungB.txt">Gegenprobe B</a></li>
-<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-03-Formelsuche.txt">Symbolische Suche</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-04-Gegenprobe.txt">Neue Beobachtungen</a></li>
-</ol>
-<p>Die Testdaten sind auch im Unterordner R10-Test enthalten. Die Beispiele verändern den lokalen Wissensbestand. Verwende jede Versuchsreihe einmal in einem frischen Testprofil.</p>
-<h2 id="teststand">Teststand</h2>
-<p>Der veröffentlichte Zwischenstand wurde unter Linux mit Python 3.12 geprüft. 112 Tests schlossen die 17 Zielprüfungen ein. Weitere 200 synthetische Fälle prüften unter anderem Rauschen und Populationen. Bei einem der 40 Geradenpaare blieb die Zuordnung eines Prüfpunkts offen. Der native Windows-Test ist noch ausstehend.</p>
-<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Frühere Ausgabe R2</a></p>
+<p>Entpacke nur das Starterarchiv in einen leeren Ordner. Lege die unveränderte vollständige ZIP daneben. <code>R12-Offline.cmd</code> startet ohne Netzwerk und ohne gemeinsame Zwischenablage. <code>R12-Offline-Zwischenablage.cmd</code> erlaubt das Kopieren der Befehle zwischen Host und Gast. Beide Varianten prüfen die Prüfsumme und starten den Selbsttest. Sichere benötigte Ergebnisse außerhalb der Sandbox, bevor du sie schließt.</p>
+<h2 id="versuche-und-forschungsbericht">Versuche und Forschungsbericht</h2>
+<p><a href="ForschungsberichtR9R12.html">Forschungsbericht R9 bis R12</a> · <a href="PortableR12.html">Dimensionsanalyse</a> · <a href="PortableR11.html">Potenzgruppen</a></p>
+<ul>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/ForschungsberichtR9R12.md">Bericht als Markdown</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Research-R9-R12.zip">Versuchsdaten mit Skript</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Hubwerk.txt">Hubwerk</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Pruefstand.txt">elektrischer Prüfstand</a> sind auch im Unterordner R12-Test enthalten.</li>
+<li>R11-Test enthält zwei aufeinanderfolgende Blöcke für die Potenzgruppen. R10-Test enthält die Versuche zur statistischen und symbolischen Modellwahl.</li>
+</ul>
+<h2 id="pr-fstand">Prüfstand</h2>
+<p>Unter Linux bestanden 126 automatisierte Tests. Das Skript robustheit.py untersucht zusätzlich 3.200 simulierte Reihen. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert. Die Windows-Versuche F und G stammen aus R11. Nur ein frisches Testprofil verwenden, da die Trainingsbefehle Fakten speichern.</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10">Archiv R10</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Archiv R2</a></p>
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
 <li class="wiki-toc-link"><a href="#downloads">Downloads</a></li>
 <li class="wiki-toc-link"><a href="#pr-fsumme">Prüfsumme</a></li>
 <li class="wiki-toc-link"><a href="#windows-sandbox">Windows Sandbox</a></li>
-<li class="wiki-toc-link"><a href="#reproduzierbare-versuche">Reproduzierbare Versuche</a></li>
-<li class="wiki-toc-link"><a href="#teststand">Teststand</a></li>
+<li class="wiki-toc-link"><a href="#versuche-und-forschungsbericht">Versuche und Forschungsbericht</a></li>
+<li class="wiki-toc-link"><a href="#pr-fstand">Prüfstand</a></li>
 </ul></div>
         </aside>
       </div>
       <footer class="wiki-footer">
-        <p><a href="Home.html">Home</a> | <a href="QuickStart.html">QuickStart</a> | <a href="Architecture.html">Architecture</a> | <a href="NovaCLI.html">NovaCLI</a> | <a href="DevelopmentGuide.html">DevelopmentGuide</a> | <a href="FAQ.html">FAQ</a></p>
+        <p><a href="ForschungsberichtR9R12.html">Forschungsbericht R9 bis R12</a> | <a href="Home.html">Home</a> | <a href="QuickStart.html">QuickStart</a> | <a href="Architecture.html">Architecture</a> | <a href="NovaCLI.html">NovaCLI</a> | <a href="DevelopmentGuide.html">DevelopmentGuide</a> | <a href="FAQ.html">FAQ</a></p>
       </footer>
     </main>
   </div>

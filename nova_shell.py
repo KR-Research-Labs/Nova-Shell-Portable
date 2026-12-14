@@ -6354,7 +6354,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R10",
+            "portable_revision": "R12",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6384,7 +6384,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R10 | Fakten und Kontext",
+            "Portable R12 | Fakten und Kontext",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",
@@ -9436,15 +9436,27 @@ class NovaShell:
 
     def _investigate(self, parts: list[str]) -> CommandResult:
         try:
+            if parts[0]=='dimension':
+                from nova.dimensions import inspect_group
+                if len(parts)<3:
+                    raise ValueError('dimension Klasse Ziel = Ausdruck')
+                if self.atheria._training_error:
+                    raise ValueError(self.atheria._training_error)
+                report=inspect_group(self.atheria.facts,parts[1],' '.join(parts[2:]))
+                return CommandResult(output=json.dumps(report,ensure_ascii=False,indent=2)+'\n',
+                                     data=report,data_type=PipelineType.OBJECT)
             fields = parts[3:] if len(parts)>=5 and parts[0]=="discover" and parts[2]=="--target" else None
+            power = len(parts)==5 and parts[0]=="discover" and parts[2]=="--power"
+            if power:
+                fields = parts[3:]
             if fields is None and len(parts) != 2 and not (parts[0] in {"validate", "summary"} and len(parts) == 3):
-                raise ValueError("discover <Klasse> [--target Ziel X ...] | validate <Klasse> [Laufnummer] | summary <Klasse> [Laufnummer] | history <Klasse>")
+                raise ValueError("discover <Klasse> [--target Ziel X ... | --power Ziel X] | validate <Klasse> [Laufnummer] | summary <Klasse> [Laufnummer] | history <Klasse>")
             if self.atheria._training_error:
                 raise ValueError(self.atheria._training_error)
             baseline = int(parts[2]) if len(parts) == 3 else None
             if baseline is not None and not 0 < baseline < 2**63:
                 raise ValueError("Ungültige Laufnummer")
-            report = self.mycelia.investigate(self.atheria.facts, parts[0], parts[1], baseline, fields)
+            report = self.mycelia.investigate(self.atheria.facts, parts[0], parts[1], baseline, fields, power=power)
             return CommandResult(output=json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                                  data=report, data_type=PipelineType.OBJECT)
         except (ValueError, sqlite3.Error, OSError) as exc:
@@ -9453,10 +9465,10 @@ class NovaShell:
     def _run_atheria(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
         if not parts:
-            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|derive|discover|validate|summary|history|search|explain|feedback|chat|evolve ...")
+            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|derive|dimension|discover|validate|summary|history|search|explain|feedback|chat|evolve ...")
 
         action = parts[0]
-        if action in {"discover", "validate", "history", "summary"}:
+        if action in {"discover", "validate", "history", "summary", "dimension"}:
             return self._investigate(parts)
 
         if action == "status":
@@ -10070,7 +10082,7 @@ class NovaShell:
                 system_prompt=system_prompt,
             )
 
-        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|derive|discover|validate|summary|history|search|explain|feedback|chat|evolve ...")
+        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|derive|dimension|discover|validate|summary|history|search|explain|feedback|chat|evolve ...")
 
     def _run_tool(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
@@ -10654,9 +10666,9 @@ class NovaShell:
     def _run_mycelia(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
         if not parts:
-            return CommandResult(output="", error="usage: mycelia discover|validate|summary|history|population|breed|fitness|select|lineage|species|ecology|coevolve ...")
+            return CommandResult(output="", error="usage: mycelia dimension|discover|validate|summary|history|population|breed|fitness|select|lineage|species|ecology|coevolve ...")
         action = parts[0]
-        if action in {"discover", "validate", "history", "summary"}:
+        if action in {"discover", "validate", "history", "summary", "dimension"}:
             return self._investigate(parts)
         if action == "list":
             payload = self.mycelia.list_populations()

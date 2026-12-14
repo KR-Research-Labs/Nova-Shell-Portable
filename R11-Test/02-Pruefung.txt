@@ -1,0 +1,17 @@
+atheria train fact "MixFNr17" "Typ" "MixF"
+atheria train fact "MixFNr17" "X" "11439000"
+atheria train fact "MixFNr17" "Y" "249.909"
+atheria train fact "MixFNr18" "Typ" "MixF"
+atheria train fact "MixFNr18" "X" "194700"
+atheria train fact "MixFNr18" "Y" "1.009549"
+atheria train fact "MixFNr19" "Typ" "MixF"
+atheria train fact "MixFNr19" "X" "11710700"
+atheria train fact "MixFNr19" "Y" "258.8861"
+atheria train fact "MixFNr20" "Typ" "MixF"
+atheria train fact "MixFNr20" "X" "12929400"
+atheria train fact "MixFNr20" "Y" "550.30391"
+atheria train fact "MixFNr21" "Typ" "MixF"
+atheria train fact "MixFNr21" "X" "400000"
+atheria train fact "MixFNr21" "Y" "30"
+mycelia validate MixF | py datenF = _
+atheria summary MixF

@@ -3,6 +3,9 @@
 ## Einstieg
 
 - [Home](./Home.md)
+- [Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md)
+- [R12 · Dimensionsanalyse](./PortableR12.md)
+- [R11 · Potenzgruppen](./PortableR11.md)
 - [Forschung mit R10](./PortableR10.md)
 - [Release und Prüfsummen](./BuildAndRelease.md)
 - [GermanLanguage](./GermanLanguage.md)

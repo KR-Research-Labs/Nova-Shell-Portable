@@ -1,0 +1,139 @@
+test_01_proportional (portable_goals_test.Goals.test_01_proportional) ... ok
+test_02_linear (portable_goals_test.Goals.test_02_linear) ... ok
+test_03_inverse (portable_goals_test.Goals.test_03_inverse) ... ok
+test_04_quadratic (portable_goals_test.Goals.test_04_quadratic) ... ok
+test_05_polynomial (portable_goals_test.Goals.test_05_polynomial) ... ok
+test_06_exponential (portable_goals_test.Goals.test_06_exponential) ... ok
+test_07_power (portable_goals_test.Goals.test_07_power) ... ok
+test_08_logarithm (portable_goals_test.Goals.test_08_logarithm) ... ok
+test_09_multivariate (portable_goals_test.Goals.test_09_multivariate) ... ok
+test_10_robust_noise (portable_goals_test.Goals.test_10_robust_noise) ... ok
+test_11_outliers (portable_goals_test.Goals.test_11_outliers) ... ok
+test_12_populations (portable_goals_test.Goals.test_12_populations) ... ok
+test_13_intervals (portable_goals_test.Goals.test_13_intervals) ... ok
+test_14_cross_validation (portable_goals_test.Goals.test_14_cross_validation) ... ok
+test_15_selection (portable_goals_test.Goals.test_15_selection) ... ok
+test_16_overfit (portable_goals_test.Goals.test_16_overfit) ... ok
+test_17_symbolic (portable_goals_test.Goals.test_17_symbolic) ... ok
+test_boundaries (portable_paste_test.PasteRegression.test_boundaries) ... ok
+test_windows_block (portable_paste_test.PasteRegression.test_windows_block) ... ok
+test_summary (portable_r10_test.Console.test_summary) ... ok
+test_acoustic_log (portable_r10_test.PortableR10.test_acoustic_log) ... ok
+test_freight (portable_r10_test.PortableR10.test_freight) ... ok
+test_frozen_curves (portable_r10_test.PortableR10.test_frozen_curves) ... ok
+test_negative_and_zero (portable_r10_test.PortableR10.test_negative_and_zero) ... ok
+test_outlier (portable_r10_test.PortableR10.test_outlier) ... ok
+test_random_controls (portable_r10_test.PortableR10.test_random_controls) ... ok
+test_small (portable_r10_test.PortableR10.test_small) ... ok
+test_solar_and_acoustics (portable_r10_test.PortableR10.test_solar_and_acoustics) ... ok
+test_two_regimes (portable_r10_test.PortableR10.test_two_regimes) ... ok
+test_console (portable_r11_test.PowerTests.test_console) ... ok
+test_limits (portable_r11_test.PowerTests.test_limits) ... ok
+test_materials (portable_r11_test.PowerTests.test_materials) ... ok
+test_noise_and_single_curves (portable_r11_test.PowerTests.test_noise_and_single_curves) ... ok
+test_precision (portable_r11_test.PowerTests.test_precision) ... ok
+test_scattering (portable_r11_test.PowerTests.test_scattering) ... ok
+test_units_shuffle_outlier (portable_r11_test.PowerTests.test_units_shuffle_outlier) ... ok
+test_controls (portable_r3_test.PortableR3.test_controls) ... ok
+test_empty_and_persistence (portable_r3_test.PortableR3.test_empty_and_persistence) ... ok
+test_no_length_bonus (portable_r3_test.PortableR3.test_no_length_bonus) ... ok
+test_population (portable_r3_test.PortableR3.test_population) ... ok
+test_retrieval (portable_r3_test.PortableR3.test_retrieval) ... ok
+test_cli_and_diagnostics (portable_r4_test.PortableR4.test_cli_and_diagnostics) ... ok
+test_competing_contexts (portable_r4_test.PortableR4.test_competing_contexts) ... ok
+test_context_controls (portable_r4_test.PortableR4.test_context_controls) ... ok
+test_identical_questions (portable_r4_test.PortableR4.test_identical_questions) ... ok
+test_mycelia (portable_r4_test.PortableR4.test_mycelia) ... ok
+test_negative_feedback (portable_r4_test.PortableR4.test_negative_feedback) ... ok
+test_parallel_storage (portable_r4_test.PortableR4.test_parallel_storage) ... ok
+test_positive_feedback (portable_r4_test.PortableR4.test_positive_feedback) ... ok
+test_storage_rollback (portable_r4_test.PortableR4.test_storage_rollback) ... ok
+test_temporal_noise (portable_r4_test.PortableR4.test_temporal_noise) ... ok
+test_unreadable_training_is_preserved (portable_r4_test.PortableR4.test_unreadable_training_is_preserved) ... ok
+test_clarify (portable_r5_test.PortableR5.test_clarify) ... ok
+test_combine_unseen_terms (portable_r5_test.PortableR5.test_combine_unseen_terms) ... ok
+test_competing_domains (portable_r5_test.PortableR5.test_competing_domains) ... ok
+test_conflicting_labels (portable_r5_test.PortableR5.test_conflicting_labels) ... ok
+test_cross_domain_aliases (portable_r5_test.PortableR5.test_cross_domain_aliases) ... ok
+test_extra_controls (portable_r5_test.PortableR5.test_extra_controls) ... ok
+test_feedback_other_domains (portable_r5_test.PortableR5.test_feedback_other_domains) ... ok
+test_imported_feedback (portable_r5_test.PortableR5.test_imported_feedback) ... ok
+test_invented_vocabulary (portable_r5_test.PortableR5.test_invented_vocabulary)
+24 independent sets of six trials each, after a disk round trip. ... ok
+test_metadata_is_not_a_quantity (portable_r5_test.PortableR5.test_metadata_is_not_a_quantity) ... ok
+test_mycelia (portable_r5_test.PortableR5.test_mycelia) ... ok
+test_numeric_feedback (portable_r5_test.PortableR5.test_numeric_feedback) ... ok
+test_original_r4_location (portable_r5_test.PortableR5.test_original_r4_location) ... ok
+test_slots (portable_r5_test.PortableR5.test_slots) ... ok
+test_unassisted (portable_r5_test.PortableR5.test_unassisted) ... ok
+test_unrelated_topic_and_clear (portable_r5_test.PortableR5.test_unrelated_topic_and_clear) ... ok
+test_unseen_slots (portable_r5_test.PortableR5.test_unseen_slots) ... ok
+test_agents (portable_r6_test.PortableR6.test_agents) ... ok
+test_chronology (portable_r6_test.PortableR6.test_chronology) ... ok
+test_clipboard (portable_r6_test.PortableR6.test_clipboard) ... ok
+test_conflicts (portable_r6_test.PortableR6.test_conflicts) ... ok
+test_different_events (portable_r6_test.PortableR6.test_different_events) ... ok
+test_exact (portable_r6_test.PortableR6.test_exact) ... ok
+test_feedback (portable_r6_test.PortableR6.test_feedback) ... ok
+test_follow_up_qa (portable_r6_test.PortableR6.test_follow_up_qa) ... ok
+test_generated_comparisons (portable_r6_test.PortableR6.test_generated_comparisons) ... ok
+test_glued (portable_r6_test.PortableR6.test_glued) ... ok
+test_measurements (portable_r6_test.PortableR6.test_measurements) ... ok
+test_multiline (portable_r6_test.PortableR6.test_multiline) ... ok
+test_paraphrases (portable_r6_test.PortableR6.test_paraphrases) ... ok
+test_persistence (portable_r6_test.PortableR6.test_persistence) ... ok
+test_premises (portable_r6_test.PortableR6.test_premises) ... ok
+test_protect_names (portable_r6_test.PortableR6.test_protect_names) ... ok
+test_technical_claims (portable_r6_test.PortableR6.test_technical_claims) ... ok
+test_unknown_relations_and_names (portable_r6_test.PortableR6.test_unknown_relations_and_names) ... ok
+test_unsupported (portable_r6_test.PortableR6.test_unsupported) ... ok
+test_year_boundaries_and_country (portable_r6_test.PortableR6.test_year_boundaries_and_country) ... ok
+test_archeology_music (portable_r7_test.PortableR7.test_archeology_music) ... ok
+test_infrastructure (portable_r7_test.PortableR7.test_infrastructure) ... ok
+test_origins (portable_r7_test.PortableR7.test_origins) ... ok
+test_shape_and_units (portable_r7_test.PortableR7.test_shape_and_units) ... ok
+test_ties (portable_r7_test.PortableR7.test_ties) ... ok
+test_unknown_modifiers (portable_r7_test.PortableR7.test_unknown_modifiers) ... ok
+test_unseen_properties (portable_r7_test.PortableR7.test_unseen_properties) ... ok
+test_windows_replay (portable_r7_test.PortableR7.test_windows_replay) ... ok
+test_ambiguity (portable_r8_test.PortableR8.test_ambiguity) ... ok
+test_conversion (portable_r8_test.PortableR8.test_conversion) ... ok
+test_counting (portable_r8_test.PortableR8.test_counting) ... ok
+test_energy (portable_r8_test.PortableR8.test_energy) ... ok
+test_field_trial (portable_r8_test.PortableR8.test_field_trial) ... ok
+test_forestry (portable_r8_test.PortableR8.test_forestry) ... ok
+test_generated_lots (portable_r8_test.PortableR8.test_generated_lots) ... ok
+test_groups_and_gaps (portable_r8_test.PortableR8.test_groups_and_gaps) ... ok
+test_transport (portable_r8_test.PortableR8.test_transport) ... ok
+test_unbound_entities (portable_r8_test.PortableR8.test_unbound_entities) ... ok
+test_unrelated_values (portable_r8_test.PortableR8.test_unrelated_values) ... ok
+test_agent_delivery (portable_r9_test.PortableR9.test_agent_delivery) ... ok
+test_bad_groups (portable_r9_test.PortableR9.test_bad_groups) ... ok
+test_changed_training (portable_r9_test.PortableR9.test_changed_training) ... ok
+test_constant_product (portable_r9_test.PortableR9.test_constant_product) ... ok
+test_falsification (portable_r9_test.PortableR9.test_falsification) ... ok
+test_lighting (portable_r9_test.PortableR9.test_lighting) ... ok
+test_new_domains (portable_r9_test.PortableR9.test_new_domains) ... ok
+test_pottery (portable_r9_test.PortableR9.test_pottery) ... ok
+test_print_shop (portable_r9_test.PortableR9.test_print_shop) ... ok
+test_random_holdouts (portable_r9_test.PortableR9.test_random_holdouts) ... ok
+test_weberei (portable_r9_test.PortableR9.test_weberei) ... ok
+
+----------------------------------------------------------------------
+Ran 119 tests in 6.761s
+
+OK
+edge inference pressure rises 34 Bewertungen, letzte Fitness 0.0
+edge inference pressure rises 46 Bewertungen, letzte Fitness 0.7675
+How can an overloaded decentralized AI network maintain reliable operation? 57 Bewertungen, letzte Fitness 0.451428
+Why do oak trees lose their leaves in autumn? 55 Bewertungen, letzte Fitness 0.0
+XQZ9187PLM4439 55 Bewertungen, letzte Fitness 0.0
+R4: 16 positive und 24 negative Kontrollfragen
+1 Counter({'none': 50})
+2 Counter({'correct': 50})
+3 Counter({'correct': 50})
+4 Counter({'correct': 50})
+5 Counter({'correct': 50})
+10 2
+100 2
+1500 2

@@ -1,0 +1,23 @@
+atheria train fact "HubwerkNr01" "Typ" "Hubwerk"
+atheria train fact "HubwerkNr01" "Kraft" "4 N"
+atheria train fact "HubwerkNr01" "Hub" "2 m"
+atheria train fact "HubwerkNr01" "Zeit" "4 s"
+atheria train fact "HubwerkNr01" "Arbeit" "8 J"
+atheria train fact "HubwerkNr01" "Leistung" "2 W"
+atheria train fact "HubwerkNr02" "Typ" "Hubwerk"
+atheria train fact "HubwerkNr02" "Kraft" "6 N"
+atheria train fact "HubwerkNr02" "Hub" "3 m"
+atheria train fact "HubwerkNr02" "Zeit" "6 s"
+atheria train fact "HubwerkNr02" "Arbeit" "18 J"
+atheria train fact "HubwerkNr02" "Leistung" "3 W"
+atheria train fact "HubwerkNr03" "Typ" "Hubwerk"
+atheria train fact "HubwerkNr03" "Kraft" "9 N"
+atheria train fact "HubwerkNr03" "Hub" "7 m"
+atheria train fact "HubwerkNr03" "Zeit" "8 s"
+atheria train fact "HubwerkNr03" "Arbeit" "63 J"
+atheria train fact "HubwerkNr03" "Leistung" "7.875 W"
+atheria dimension Hubwerk Arbeit = Kraft * Hub
+mycelia dimension Hubwerk Leistung = Arbeit / Zeit
+atheria dimension Hubwerk Arbeit = Leistung + Zeit
+atheria dimension Hubwerk Arbeit = Leistung
+atheria dimension Hubwerk Hub = sqrt(Hub^2)

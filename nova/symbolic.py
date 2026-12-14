@@ -33,8 +33,9 @@ def pretty(tree, labels):
     return f'({pretty(a, labels)} {op} {pretty(b, labels)})'
 
 
-def enumerate_trees(inputs, y, depth=3):
+def enumerate_trees(inputs, y, depth=3, *, dimensions=None, audit=None):
     """Build expressions bottom up, retaining diverse intermediate subtrees."""
+    from .dimensions import Conflict, tree_unit
     scale = np.linalg.norm(y - np.mean(y))
     if scale == 0:
         return
@@ -51,13 +52,21 @@ def enumerate_trees(inputs, y, depth=3):
                         if op in ('+', '*') and repr(a)>repr(b):
                             continue
                         try:
+                            dim=None
+                            if dimensions is not None:
+                                try:
+                                    dim=tree_unit([op,a,b],dimensions)
+                                except Conflict:
+                                    if audit is not None:
+                                        audit['rejected_operations']+=1
+                                    continue
                             values = apply(op,x,w)
                             centered = values - values.mean()
                             length = np.linalg.norm(centered)
                             if length <= 1e-12 * np.linalg.norm(values):
                                 continue
                             unit = centered / length
-                            signature = np.round(unit,11).tobytes()
+                            signature = (dim,np.round(unit,11).tobytes())
                             if signature in seen:
                                 continue
                             seen.add(signature)
@@ -201,7 +210,10 @@ def study(inputs, y, names, labels, target, units):
         for length in range(2,len(labels)+1):
             for subset in combinations(range(len(labels)),length):
                 attempt('multiple',list(subset))
-        for size,tree,_,strength in enumerate_trees(x,response):
+        from .dimensions import parse
+        dims=[parse(u) for u in units[:-1]]
+        report['rejected_operations']=0
+        for size,tree,_,strength in enumerate_trees(x,response,dimensions=dims,audit=report):
             report['trees']+=1
             if strength>=.988:
                 attempt('symbolic',list(range(len(labels))),tree,size)

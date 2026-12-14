@@ -1,31 +1,31 @@
 # Installation und Umzug
 
-**Portable R10** · [Hypothesen, Gegenproben und Rechenwege](./PortableR10.md). Forschungszwischenstand für Windows x64.
+[Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md) · [Dimensionsanalyse](./PortableR12.md) · [Potenzgruppen](./PortableR11.md)
 
-## Windows x64 Portable R10
+## Windows x64 Portable R12
 
-[Windows-ZIP R10](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
+[Windows-ZIP R12](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-shell-0.8.32-Windows-x64-Portable-R12.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
 
 Entpacke die Windows-ZIP und öffne `START.cmd` per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie `doctor`, `py`, `atheria` und `ns.graph` gibst du in Nova Shell ein. PowerShell-Beispiele mit `.\START.cmd` starten im entpackten Ordner.
 
 ## Erststart
 
-1. Verwende die vollständige Datei `Nova-shell-0.8.32-Windows-x64-Portable-R10.zip`. Die GitHub-Quellcodearchive enthalten keine Windows-Runtime.
+1. Verwende die vollständige Datei `Nova-shell-0.8.32-Windows-x64-Portable-R12.zip`. Die GitHub-Quellcodearchive enthalten keine Windows-Runtime.
 2. Entpacke die ZIP vollständig in einen kurzen, beschreibbaren Pfad. Für Programm und Compiler-Cache empfehlen wir mindestens 4 GB freien Speicher. Leerzeichen sind möglich.
 3. Öffne den Unterordner `Nova-shell`. Für die Übernahme eines alten Profils lies zuerst den nächsten Abschnitt. Für eine leere Installation starte direkt `START.cmd`.
 4. Gib in Nova Shell `doctor` ein. Prüfe `executable`, `userdata` und `training_file`. Mit `exit` beendest du Nova Shell.
 
 Die Portable Edition benötigt für diesen Ablauf weder ein systemweites Python noch pip, MSI oder Administratorrechte. Der Ordner muss beschreibbar sein.
 
-## Von Portable R2 bis R9a umziehen
+## Von Portable R2 bis R11 umziehen
 
 Schließe alle Nova-Fenster und kopiere den gesamten Ordner `userdata` neben die neue START.cmd. Behalte das Original als Sicherung.
 
 ## Altes Windows-Benutzerprofil importieren
 
-Beende alle Nova-Prozesse. Starte im selben Windows-Konto vor dem ersten normalen Start der frischen R10-Kopie `IMPORT.cmd`. Prüfe Quelle und Ziel und bestätige mit `JA`. Das Skript kopiert den Ordner `%USERPROFILE%\.nova_shell_memory` nach `userdata\.nova_shell_memory`. Es lässt die Quelle unverändert und lehnt einen belegten Zielspeicher ab. Der frühere Shell-Verlauf und der getrennte Lens-Ordner gehören nicht zu diesem Import.
+Beende alle Nova-Prozesse. Starte im selben Windows-Konto vor dem ersten normalen Start der frischen R12-Kopie `IMPORT.cmd`. Prüfe Quelle und Ziel und bestätige mit `JA`. Das Skript kopiert den Ordner `%USERPROFILE%\.nova_shell_memory` nach `userdata\.nova_shell_memory`. Es lässt die Quelle unverändert und lehnt einen belegten Zielspeicher ab. Der frühere Shell-Verlauf und der getrennte Lens-Ordner gehören nicht zu diesem Import.
 
-## R10 sichern oder verschieben
+## R12 sichern oder verschieben
 
 Beende Nova Shell und kopiere den gesamten Programmordner einschließlich `userdata`. Für eine Sicherung der persönlichen Nova-Daten kopiere `userdata` vollständig. Projektbezogene Dateien wie `.nova`, eigene Skripte und ausdrücklich gewählte Ausgabepfade separat sichern. Verteile nur eine saubere ZIP ohne eigene Daten, Protokolle oder Zugangsdaten.
 

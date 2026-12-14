@@ -146,10 +146,10 @@ class MyceliaRuntime:
         self.members: dict[str, MyceliaMember] = {}
         self._load_state()
 
-    def investigate(self, graph, action: str, group: str, baseline: int | None = None, fields: list[str] | None = None):
+    def investigate(self, graph, action: str, group: str, baseline: int | None = None, fields: list[str] | None = None, *, power: bool = False):
         """Deterministic hypothesis evaluation, independent of agent fitness."""
         from nova.discovery import run
-        return run(self.storage_root, graph, action, group, baseline, fields)
+        return run(self.storage_root, graph, action, group, baseline, fields, power=power)
 
     def _atomic_write_json(self, path: Path, payload: Any) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

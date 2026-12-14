@@ -39,6 +39,10 @@ def convert(value, source, target):
     if source == target:
         return Fraction(value)
     if source not in UNITS or target not in UNITS:
+        from .dimensions import parse
+        left,right=parse(source),parse(target)
+        if left and right and left[0]==right[0]:
+            return Fraction(value)*left[1]/right[1]
         return None
     d1, a = UNITS[source]
     d2, b = UNITS[target]
