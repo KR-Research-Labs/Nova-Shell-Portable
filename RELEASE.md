@@ -1,66 +1,55 @@
-# Nova Shell Portable 0.8.32 R5 für Windows x64
+# Nova Shell Portable 0.8.32 R6 für Windows x64
 
-## Start und Übernahme
+## Start und Update
 
-R5 vollständig in einen neuen, beschreibbaren Ordner entpacken. Wer seine Daten mitnehmen will, schließt alle Nova-Prozesse und kopiert vor dem ersten Start den ganzen Ordner `userdata` aus R4 neben die neue `START.cmd`. Den alten Ordner als Sicherung behalten. Eigene Skripte und Projektdateien separat übertragen. Ein Import aus dem Windows-Profil ist dafür unnötig.
+Entpacke die Vollversion in einen neuen, beschreibbaren Ordner. Schließe vor dem Umzug alle Nova-Prozesse. Kopiere den vollständigen Ordner `userdata` aus R5 neben die neue `START.cmd`. Behalte den alten Ordner als Sicherung. Übertrage eigene Projektdateien separat. Starte `START.cmd --check` in der Windows-Eingabeaufforderung, danach `START.cmd`. In Nova Shell zeigt `doctor json` die Revision R6 an.
 
-`SELBSTTEST.cmd` oder `START.cmd --check` in der Windows-Eingabeaufforderung startet die Prüfungen. Die Atheria-Tests nutzen temporäre Profile. Danach mit `START.cmd` starten. `doctor json` zeigt `portable_revision` mit dem Wert `R5`. Alte Wiki-Downloadlinks verweisen noch auf R2.
+Alternativ kannst du den Patch auf eine Kopie der unveränderten R5 anwenden. Entpacke die Patch-ZIP in den übergeordneten Ordner von `Nova-shell`. Die vorhandenen Programmdateien ersetzen. `userdata` ist im Patch nicht enthalten. Bei einem eigenen Test in der Windows Sandbox die Daten vor dem Schließen sichern.
 
-## Was ändert sich?
+## Mehrere Befehle einfügen
 
-Atheria prüft vor der bisherigen Wort- und Vektorsuche, ob eine Anfrage bekannte Begriffe anders formuliert. Der Vergleich nutzt deutsch-englische Begriffsgruppen, gerichtete Beziehungen wie Instrument und Geige, Handlungen und Bedingungen. Dabei können auch Datensätze mit wenig direkter Wortüberschneidung in die Auswahl gelangen. Fehlt bei der Auswahl eine entscheidende Angabe, kann `atheria chat` nachfragen. Stelle die Frage dann vollständig mit dem zusätzlichen Kontext. Eine automatische Zusammenführung beider Nachrichten gibt es nicht.
+Kopiere den gesamten Block im Browser. Tippe danach in Nova Shell von Hand `paste` und drücke Enter. Windows muss die Zwischenablage in der jeweiligen Sitzung bereitstellen. R6 liest nur auf diese ausdrückliche Eingabe hin den Unicode-Text aus. Prüfe die nummerierte Vorschau. Die Befehle können Code ausführen.
 
-Bei Zahlen, Vergleichen, Verneinungen und Richtungen prüft R5 auf Unterschiede. Einige Mengenwörter wie „thousands of“ und „millions of“ können bei Fragen zur Lastbewältigung dieselbe Funktion haben. Veränderte Ziffernfolgen bleiben bei der Übertragung von Feedback getrennt. Mengenangaben in freier Sprache sind nur teilweise abgedeckt.
+- Enter führt den jeweils nächsten Befehl aus.
+- `alle` führt den Rest nacheinander aus. Ein gemeldeter Shell-Fehler verwirft den verbliebenen Block.
+- `q` oder Strg+C verwirft den Rest.
+- `paste text` sammelt manuell eingefügte Zeilen bis zu einer eigenen Zeile mit `.end`. Leere Zeilen werden übersprungen. Eingerückte Fortsetzungen von Python-Befehlen bleiben zusammen.
+- Bei normalem Einfügen per Strg+V entscheidet der Konsolenhost über Zeilenumbrüche. R6 kann direkt aneinandergeklebte, einfache Fragen wie `atheria chat A?atheria chat B?` erkennen. Für gemischte Befehle und Zitate verwende `paste`.
 
-Feedback bleibt in `userdata\.nova_shell_memory\atheria_feedback.json`. Eine explizite Entscheidung gilt für die zugehörige Erinnerung. R5 vergleicht auch normalisierte Varianten und lernt austauschbare Wörter aus bestätigten Beispielen derselben Antwort. Zwei Beispiele, die sich nur an einer Position unterscheiden, können diese Alternative für ein drittes Beispiel bereitstellen. R5 überträgt pro Schritt nur einen Austausch. Ein Gegenbeispiel kann den Austausch sperren. Die Tabelle wird bei Bedarf aus dem gespeicherten Feedback berechnet. Die Wortvektoren bleiben unverändert.
+Im separaten Sandbox-Paket startet `R6-Offline.cmd` ohne Netzwerk und ohne Umleitung der Zwischenablage. `R6-Offline-Zwischenablage.cmd` erlaubt Host und Gast den Austausch über die Zwischenablage, lässt das Netzwerk abgeschaltet und bindet den Eingabeordner schreibgeschützt ein.
 
-## Versuch mit einem beliebigen eigenen Begriff
+## Fakten anzeigen und abfragen
 
-In einer frischen Kopie die Befehle einzeln eingeben. Dieses manuelle Training bleibt im Profil. Die erfundenen Bezeichnungen können durch eigene Wörter ersetzt werden.
+`atheria facts` listet die erkannten Fakten mit Entität, Eigenschaft, Wert, Typ und Quellfrage. `atheria facts Jikji` grenzt die Anzeige ein. R6 bildet den Index beim Laden und nach dem Training aus den QA-Daten. Er benötigt keine separate Datenbank. Die allgemeine assoziative Suche aus R5 bleibt für andere Fragen aktiv.
 
-```text
-atheria init
-atheria train qa --question "Where is the equipment desk?" --answer "Desk C" --category desk
-atheria feedback accept "Locate red velora units" "Where is the equipment desk?"
-atheria feedback accept "Locate blue velora units" "Where is the equipment desk?"
-atheria feedback accept "Locate red neralux units" "Where is the equipment desk?"
-atheria explain Locate blue neralux units
-atheria search Locate green neralux units
-atheria feedback reject "Locate blue neralux units" "Where is the equipment desk?"
-atheria search Locate blue neralux units
-atheria feedback clear "Locate blue neralux units" "Where is the equipment desk?"
-atheria chat Locate blue neralux units
-```
+Die Datei `R6-Test.txt` enthält den historischen Test. Bei einem übernommenen Profil mit den sechs Buchdruck-Einträgen den Trainingsblock überspringen. Im Beispiel ist das Datum der Gutenberg-Bibel nur ungefähr angegeben. Bei der Differenz bleibt diese Unsicherheit erhalten. Angaben zur Zusammenstellung eines Textes belegen nicht, wer ihn gedruckt hat.
 
-Die erste neue Kombination liefert `Desk C` mit dem Grund `learned_slot`. Grün bleibt unbekannt. Nach der ausdrücklichen Ablehnung liefert Blau für diese Kombination keinen Treffer. Nach `clear` greifen die drei bestätigten Beispiele wieder. Eine Kombination kann in der Realität eine Ausnahme sein. Bei solchen Ausnahmen immer explizit korrigieren.
+## Eigene Wissensgebiete
 
-## Vergleich mit R4
-
-Für den Vergleich eine Kopie ohne alte Benutzerdaten verwenden.
+Ein einzelner Fakt besteht aus drei durch Anführungszeichen abgegrenzten Angaben, nämlich Gegenstand, Eigenschaft und Wert.
 
 ```text
-atheria init
-atheria train qa --question "edge inference pressure rises" --answer "Reduce inference latency through local caching and adaptive workload distribution." --category edge
-atheria train qa --question "How to maintain stability under computational pressure?" --answer "Preserve stable invariants and dynamically redistribute computational resources." --category stability
-atheria train qa --question "How to improve distributed inference?" --answer "Balance workloads across available nodes and minimize communication overhead." --category inference
-atheria chat How can a computing cluster remain stable when millions of requests arrive simultaneously?
-atheria chat How can we prevent system instability when processing capacity is depleted?
-atheria chat How can we maintain stability under pressure today?
-atheria search How does the human brain allocate computational resources under cognitive overload?
+atheria train fact "Pylon" "Takt" "25 MHz"
+atheria train fact "Esker" "Takt" "80 MHz"
+atheria facts Pylon
+atheria chat Welchen Takt hat Pylon?
+atheria explain Differenz im Takt zwischen Pylon und Esker
+atheria chat Ist der Takt von Pylon 40 MHz?
 ```
 
-Die ersten beiden Fragen sollten zur Kategorie `stability` führen. Bei der dritten erwartet R5 mehr Kontext. Die vierte Suche soll leer bleiben. Bei übernommenem ablehnendem Feedback kann die dritte Frage direkt abgelehnt werden.
+Die Differenz beträgt 55 MHz. R6 rechnet hier nur mit identischen Einheiten. Bei gemischten Einheiten bleibt die Antwort aus. Widersprüchliche Werte für dieselbe Eigenschaft erfordern eine Klärung.
 
-## Diagnose und Grenzen
+```text
+atheria train qa --question "Wann wurde Aster gegründet?" --answer "1942"
+atheria train qa --question "Wann wurde Vega gegründet?" --answer "1999"
+atheria chat Was wurde früher gegründet, Aster oder Vega?
+atheria explain Wie viele Jahre liegen zwischen der Gründung von Aster und Vega?
+```
 
-`atheria explain` zeigt auch verworfene Kandidaten. Entscheidend ist `accepted`. Der Rangwert `score` ist keine Wahrscheinlichkeit. `reason` beschreibt die Entscheidung, `context_rule` die vorgeschaltete Prüfung. Eine explizite Entscheidung kann deren Ergebnis überstimmen.
+Die beiden Namen und Jahreszahlen sind fiktive Testdaten. Die Differenz beträgt 57 Jahre. Unterstützt werden unter anderem Muster für Gründungen, Eröffnungen, Entdeckungen, Geburt, Bau, Druck und Komposition. Für eigene Eigenschaften eignen sich die Formen `Welches Merkmal hat Name?` und `Was ist das Merkmal von Name?`.
 
-- `feedback`, `feedback_variant` und `learned_slot` unterscheiden direkte Korrektur, normalisierte Variante und neu kombinierte Beispiele.
-- `intent` und `paraphrase` kennzeichnen eine regelbasierte Übereinstimmung. Der dabei verwendete Kontextwert ist ein Regelgewicht.
-- `constraint_conflict` und `slot_conflict` weisen auf abweichende Bedingungen oder ausgetauschte Merkmale hin.
-- `missing_context`, `ambiguous` und `feedback_conflict` kennzeichnen fehlende Angaben oder konkurrierende Zuordnungen.
-- Mycelia nutzt die gleiche Suche. In den mitgelieferten Atheria-Agententests erhalten unbeantwortete Aufgaben keine positive Fitness.
+## Ergebnisse richtig lesen
 
-Die Verfahren sind heuristisch. Der vorhandene GloVe-Wortschatz ist englisch, die deutschen Zuordnungen und der Katalog von Beziehungen sind begrenzt. Die Kombinationsregel ist auf maximal 256 Beispiele je Antwort und 40 Wörter pro Beispiel begrenzt. Falsche Zuordnungen und übervorsichtige Ablehnungen bleiben möglich. Der Test mit erfundenen Wörtern prüft die Kombinationsregel. Er misst kein allgemeines Sprachverständnis.
+Bei der Faktensuche steht `retrieval_mode` auf `fact_graph`. Unter `evidence` zeigt `atheria explain` die verwendeten Einträge. `calculation` enthält gegebenenfalls den Rechenweg. Der Wert `score` kennzeichnet bei Fakten die Annahme der Antwort. Er ist kein Maß für die historische Wahrheit. Ein Widerspruch bezieht sich auf den lokalen Wissensbestand. Die Daten werden nicht im Internet überprüft.
 
-Die portable Ausgabe enthält die Windows-Laufzeit, Torch CPU und die Compiler aus R4. Konfigurationen und Zugangsdaten gehören nur ins eigene Profil. Vor dem Verteilen eine frische ZIP verwenden.
+Die Spracherkennung beruht auf begrenzten Satzmustern, vor allem auf Deutsch. Freie Formulierungen, mehrdeutige Namen, zusammengesetzte Fragen und nicht erfasste Beziehungen können scheitern. Ein Vergleich ohne ausdrücklich genannte Werke gilt nur innerhalb der erfassten Gruppe. Aus einem Stadtnamen leitet R6 ohne passenden Eintrag kein Land ab. Jahresrechnungen beziehen sich auf Jahreszahlen, nicht auf exakte Tagesabstände. Das Paket enthält kein generatives Sprachmodell.

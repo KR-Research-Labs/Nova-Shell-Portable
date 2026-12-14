@@ -48,7 +48,7 @@ from pathlib import Path
 from portable_data import DATA, MEMORY, LENS
 from contextvars import ContextVar
 from nova.relevance import evidence
-from nova import context_memory, intent
+from nova import context_memory, facts, intent, paste
 
 # Keep member instructions and recalled context out of the retrieval query.
 _MYCL_TASK: ContextVar[str | None] = ContextVar("mycelia_task", default=None)
@@ -3164,6 +3164,7 @@ class NovaAtheriaRuntime:
         self._training_error = ""
         self._loaded_training: list[dict[str, Any]] = self._load_training_rows()
         self._context_graph = context_memory.neighbors(self._loaded_training)
+        self.facts = facts.FactGraph(self._loaded_training)
         self._evolution_state = self._load_evolution_state()
 
     def _discover_source_dir(self) -> Path | None:
@@ -3435,9 +3436,22 @@ class NovaAtheriaRuntime:
         if not query_text or limit <= 0:
             return []
         query_key = context_memory.canonical(query_text)
+        answer = self.facts.resolve(query_text)
+        if answer is not None:
+            # Apply explicit feedback before returning any graph-derived answer.
+            sources = answer["evidence"]
+            rejected = any(self.feedback.get(context_memory.key(dict(row, answer=row["value"])), {}).get(query_key) == "reject"
+                           for row in sources)
+            if rejected:
+                answer.update(reason="feedback", accepted=False, answer="", score=0.0)
+            if not answer["accepted"] and _reasons is not None:
+                _reasons.add(answer["reason"])
+            return [answer] if explain or answer["accepted"] else []
         query_vector = self._embed_text_hyperbolic(" ".join(sorted(context_memory.concepts(query_text))))
         scored: list[dict[str, Any]] = []
         for row in self._loaded_training:
+            if facts.fields(row["question"]) and query_key not in self.feedback.get(context_memory.key(row), {}):
+                continue
             match = evidence(query_text, row["question"], row["category"], row["answer"])
             labels = self.feedback.get(context_memory.key(row), {}) if self.feedback else {}
             explicit = labels.get(query_key)
@@ -3580,6 +3594,7 @@ class NovaAtheriaRuntime:
             self._loaded_training = previous
             raise
         self._context_graph = context_memory.neighbors(self._loaded_training)
+        self.facts = facts.FactGraph(self._loaded_training)
         if self._core is not None:
             self._core.aether.ingest_qa((row["question"], row["category"], row["answer"]) for row in normalized)
         return len(normalized)
@@ -4140,6 +4155,10 @@ class NovaAtheriaRuntime:
         if not retrieved:
             if reasons & {"ambiguous", "feedback_conflict"}:
                 clarification = "Mehrere Zuordnungen widersprechen sich. Welche Variante meinst du?"
+            elif "tie" in reasons:
+                clarification = "Die gespeicherten Werte sind gleich. Was möchtest du vergleichen?"
+            elif "incompatible_units" in reasons:
+                clarification = "Die Angaben sind nicht in derselben Einheit vergleichbar."
             elif "missing_context" in reasons:
                 clarification = "Welches Thema oder welchen konkreten Gegenstand meinst du? Bitte ergänze den fehlenden Kontext."
         dashboard = core.dashboard_snapshot()
@@ -4160,13 +4179,14 @@ class NovaAtheriaRuntime:
                 "Ich habe dazu noch kein direkt trainiertes Wissen in meinem Atheria-Speicher.",
                 "Trainiere mich mit `atheria train ...` oder stelle mir eine Frage zu bereits gespeicherten Inhalten.",
             ]
+        retrieval = retrieved[0]["retrieval_mode"] if retrieved else "keine Zuordnung"
         resonance_text = ", ".join(resonance_labels[:4]) or "keine stabile Resonanz"
         lines.extend(
             [
                 "",
                 "Atheria-Zustand:",
                 f"- Resonanz: {resonance_text}",
-                f"- Retrieval: poincare_hyperbolic ({len(retrieved)} Treffer)",
+                f"- Retrieval: {retrieval} ({len(retrieved)} Treffer)",
                 f"- Phase: {dashboard.get('phase', 'unknown')}",
                 f"- Temperatur: {dashboard.get('system_temperature', 'unknown')}",
             ]
@@ -5607,6 +5627,7 @@ class MeshWorkerServer:
 class NovaShell:
     def __init__(self) -> None:
         self.runtime_config = load_runtime_config()
+        self._paste = paste.PasteQueue()
         self.cwd = Path.cwd()
         self.python = PythonEngine()
         self.cpp = CppEngine()
@@ -6317,7 +6338,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R5",
+            "portable_revision": "R6",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6347,7 +6368,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R5 | Kontextpruefung und Feedback",
+            "Portable R6 | Fakten und Kontext",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",
@@ -9400,7 +9421,7 @@ class NovaShell:
     def _run_atheria(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
         if not parts:
-            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|search|explain|feedback|chat|evolve ...")
+            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|search|explain|feedback|chat|evolve ...")
 
         action = parts[0]
 
@@ -9804,6 +9825,10 @@ class NovaShell:
                 return CommandResult(output="", error="usage: atheria guardian policy list|show <category>|set <category> <json>")
             return CommandResult(output="", error="usage: atheria guardian status|recommend|spawn-recommended|prune|policy ...")
 
+        if action == "facts":
+            data = [f.evidence() for f in self.atheria.facts.rows
+                    if len(parts) == 1 or facts.key(f.name) == facts.key(" ".join(parts[1:]))]
+            return CommandResult(output=json.dumps(data, ensure_ascii=False) + "\n", data=data, data_type=PipelineType.OBJECT)
         if action == "feedback":
             if len(parts) != 4:
                 return CommandResult(output="", error='usage: atheria feedback accept|reject|clear "query" "stored question"')
@@ -9826,9 +9851,23 @@ class NovaShell:
 
         if action == "train":
             if len(parts) < 2:
-                return CommandResult(output="", error="usage: atheria train qa|json|csv|file|memory ...")
+                return CommandResult(output="", error="usage: atheria train fact|qa|json|csv|file|memory ...")
             train_action = parts[1]
 
+            if train_action == "fact":
+                if len(parts) != 5 or any(not part.strip() or "::" in part for part in parts[2:]):
+                    return CommandResult(output="", error='usage: atheria train fact "entity" "relation" "value"')
+                name, relation, value = (part.strip() for part in parts[2:])
+                title = f"@fact {name} :: {relation}"
+                fact = facts.Fact(name, relation, value, title, "fact")
+                if not facts.valid(fact):
+                    return CommandResult(output="", error="Wert und Datentyp passen nicht zusammen.")
+                try:
+                    inserted = self.atheria.train_rows([(title, "fact", value)])
+                except (ValueError, OSError) as exc:
+                    return CommandResult(output="", error=str(exc))
+                data = {"mode": "fact", "inserted": inserted, **fact.evidence()}
+                return CommandResult(output=json.dumps(data, ensure_ascii=False) + "\n", data=data, data_type=PipelineType.OBJECT)
             if train_action == "qa":
                 question = ""
                 answer = ""
@@ -9950,7 +9989,7 @@ class NovaShell:
                 payload = {"mode": "memory", "memory_id": memory_id, "category": effective_category, "inserted": inserted}
                 return CommandResult(output=json.dumps(payload, ensure_ascii=False) + "\n", data=payload, data_type=PipelineType.OBJECT)
 
-            return CommandResult(output="", error="usage: atheria train qa|json|csv|file|memory ...")
+            return CommandResult(output="", error="usage: atheria train fact|qa|json|csv|file|memory ...")
 
         if action == "chat":
             file_path_text = ""
@@ -9987,7 +10026,7 @@ class NovaShell:
                 system_prompt=system_prompt,
             )
 
-        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|search|explain|feedback|chat|evolve ...")
+        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|search|explain|feedback|chat|evolve ...")
 
     def _run_tool(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
@@ -13407,7 +13446,12 @@ class NovaShell:
             return False
 
     def _read_repl_command(self) -> str:
-        command = input(f"{self.cwd} > ").rstrip()
+        try:
+            command = self._paste.read(f"{self.cwd} > ")
+        except (ValueError, OSError) as exc:
+            self._paste.clear()
+            print(f"ERROR: {exc}")
+            return ""
         parsed = self._parse_repl_python_command(command)
         if parsed is None:
             return command.strip()
@@ -13416,6 +13460,10 @@ class NovaShell:
         if not self._python_block_incomplete(code):
             return command.strip()
 
+        if self._paste.pending:
+            self._paste.clear()
+            print("ERROR: Unvollständiger Python-Block. Rest abgebrochen.")
+            return ""
         lines = [code]
         while True:
             next_line = input("... ").rstrip()
@@ -13429,7 +13477,8 @@ class NovaShell:
         print(
             "Commands: py | cpp | gpu | wasm | jit_wasm | data | data.load | remote | mesh | ai | atheria | mycelia | agent | memory | tool | event | vision | fabric | guard | secure | flow | sync | lens | studio | on | pack | observe | watch | wiki | parallel | events | ns.exec | ns.run | ns.graph | ns.status | ns.cluster | ns.auth | ns.deploy | ns.recover | ns.control | ns.skills | ns.snapshot | ns.resume | sys | cd | pwd | clear | cls | doctor | help | exit"
         )
-        print("Pipelines: cmd | watch file | parallel py ...\n")
+        print("Pipelines: cmd | watch file | parallel py ...")
+        print("Mehrere Zeilen: paste (Windows) oder paste text (bis .end)\n")
 
         while True:
             try:
@@ -13441,8 +13490,10 @@ class NovaShell:
                 if result.output:
                     print(result.output, end="" if result.output.endswith("\n") else "\n")
                 if result.error:
+                    self._paste.clear()
                     print(f"ERROR: {result.error}")
             except KeyboardInterrupt:
+                self._paste.clear()
                 print()
             except EOFError:
                 print("\nbye")

@@ -1,0 +1,55 @@
+﻿Nova Shell Portable R6 – Test in Windows
+Kopiere immer nur die Befehle eines Blocks. Tippe in Nova Shell paste, danach Enter.
+Prüfe die Vorschau. Mit Enter schrittweise ausführen oder alle eingeben.
+
+1. Zustand
+doctor json
+atheria init
+atheria facts
+
+2. Nur bei fehlenden Buchdruck-Daten
+atheria train qa --question "Welcher Druckort ist für Jikji überliefert?" --answer "Cheongju in Korea" --category buchdruck
+atheria train qa --question "Welches Druckjahr ist für Jikji überliefert?" --answer "1377" --category buchdruck
+atheria train qa --question "Welcher Druckort ist für Gutenberg-Bibel überliefert?" --answer "Mainz" --category buchdruck
+atheria train qa --question "Welches Druckjahr ist für Gutenberg-Bibel überliefert?" --answer "Um 1455" --category buchdruck
+atheria train qa --question "Wer druckte die Gutenberg-Bibel?" --answer "Johannes Gutenberg" --category buchdruck
+atheria train qa --question "Wer stellte die Texte des Jikji zusammen?" --answer "Baegun" --category buchdruck
+
+3. Direkte Fragen und Umformulierungen
+atheria facts
+atheria chat Wer druckte die Gutenberg-Bibel?
+atheria chat Wer stellte die Texte des Jikji zusammen?
+atheria chat Welches Druckjahr ist für Jikji überliefert?
+atheria chat Welcher Druckort ist für Gutenberg-Bibel überliefert?
+atheria chat Wann wurde das Jikji gedruckt?
+atheria chat In welcher Stadt wurde die Gutenberg-Bibel gedruckt?
+atheria chat Wo entstand das Jikji?
+atheria chat In welchem Jahr entstand die Gutenberg-Bibel?
+atheria chat Wer war der Drucker der Gutenberg-Bibel?
+
+4. Behauptungen prüfen
+atheria chat Wurde die Gutenberg-Bibel in Korea gedruckt?
+atheria chat Hat Johannes Gutenberg das Jikji gedruckt?
+atheria chat Wurde das Jikji im Jahr 1455 gedruckt?
+atheria chat Wurde die Gutenberg-Bibel 1377 in Mainz gedruckt?
+
+5. Reihenfolge und Herleitung
+atheria chat Welches Buch wurde zuerst gedruckt?
+atheria chat Was wurde früher gedruckt, das Jikji oder die Gutenberg-Bibel?
+atheria chat Wie viele Jahre liegen zwischen dem Druck des Jikji und der Gutenberg-Bibel?
+atheria chat Gab es bereits vor Gutenberg gedruckte Bücher in Korea?
+atheria explain Wie viele Jahre liegen zwischen dem Druck des Jikji und der Gutenberg-Bibel?
+atheria explain Gab es bereits vor Gutenberg gedruckte Bücher in Korea?
+
+6. Vier einzelne Antworten ohne Treffer
+atheria chat Wie viele Exemplare der Gutenberg-Bibel wurden gedruckt?
+atheria chat Wie hieß der Vater von Johannes Gutenberg?
+atheria chat Welche Druckfarbe verwendete Baegun?
+atheria chat Wie teuer war der Druck des Jikji?
+
+7. Fiktive Messdaten
+atheria train fact "Pylon" "Takt" "25 MHz"
+atheria train fact "Esker" "Takt" "80 MHz"
+atheria chat Welchen Takt hat Pylon?
+atheria explain Differenz im Takt zwischen Pylon und Esker
+atheria chat Ist der Takt von Pylon 40 MHz?

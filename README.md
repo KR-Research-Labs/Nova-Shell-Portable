@@ -1,16 +1,16 @@
 # Nova Shell Portable
 
-**Windows x64 · 0.8.32 R5 · Python 3.12.10 · PyTorch 2.7.1 CPU**
+**Windows x64 · 0.8.32 R6 · Python 3.12.10 · PyTorch 2.7.1 CPU**
 
 Nova Shell führt Python, C++20 und WebAssembly in einer lokalen Shell aus. Atheria speichert Fragen und Antworten im Programmordner und kann sie nach einem Neustart wieder abrufen.
 
-[R5-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2, R3 oder R4](START.md)
+[R6-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2 bis R5](START.md)
 
 ## Schnellstart
 
 1. Die Windows-ZIP aus dem Release vollständig in einen beschreibbaren Ordner entpacken. Für Installation und Compiler-Cache empfehlen wir mindestens 4 GB freien Speicher.
 2. Im Ordner Nova-shell auf **START.cmd** doppelklicken.
-3. In der Nova Shell diese Befehle einzeln eingeben.
+3. Die Befehle einzeln eingeben oder den Block kopieren und in Nova Shell `paste` eintippen.
 
 ```text
 doctor
@@ -36,8 +36,8 @@ Alle Nova-Prozesse beenden und den vollständigen Ordner einschließlich `userda
 
 ## Offline-Test
 
-`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R5-Test prüft Atheria und Mycelia in temporären Testprofilen.
+`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R6-Test prüft Atheria und Mycelia in temporären Testprofilen.
 
-R4 wurde in Windows Sandbox gestartet und mit Atheria getestet. Für R5 steht dieser Durchlauf noch aus. OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
+R5 wurde in Windows Sandbox getestet. Für R6 steht dieser Durchlauf noch aus. OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
 
 [Startanleitung](START.md) · [Projektbeschreibung](UPSTREAM.md) · [Ursprungsprojekt](https://github.com/kruemmel-python/Nova-shell) · [Apache 2.0](LICENSE) · [Drittsoftware](OFFLINE-LICENSES.txt)
