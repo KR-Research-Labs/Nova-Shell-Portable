@@ -82,6 +82,8 @@ def main() -> int:
     from portable_r6_test import check as check_r6
     from portable_r7_test import check as check_r7
     from portable_r8_test import check as check_r8
+    from portable_goals_test import check as check_goals
+    from portable_r10_test import check as check_r10
     from portable_r9_test import check as check_r9
     from portable_paste_test import check as check_paste
     tests = {
@@ -94,6 +96,8 @@ def main() -> int:
         "R8 Klassen, Mengen und Einheiten": check_r8,
         "R9 Ableitungen und Hypothesen": check_r9,
         "R9a Gemischte Eingabe": check_paste,
+        "R10 Modellwahl und Gegenproben": check_r10,
+        "R10 Abnahme 17 Ziele": check_goals,
         "Arrow": check_arrow, "OpenCL-Import": check_opencl, "C++20": check_cpp,
         "C++20 nach WASI und Wasmtime": lambda: check_cpp(True),
     }

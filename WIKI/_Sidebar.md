@@ -3,6 +3,8 @@
 ## Einstieg
 
 - [Home](./Home.md)
+- [Forschung mit R10](./PortableR10.md)
+- [Release und Prüfsummen](./BuildAndRelease.md)
 - [GermanLanguage](./GermanLanguage.md)
 - [Dokumentation](./Dokumentation.md)
 - [QuickStart](./QuickStart.md)

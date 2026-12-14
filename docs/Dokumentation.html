@@ -24,6 +24,8 @@
 <h2>Einstieg</h2>
 <ul>
 <li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR10.html" href="PortableR10.html">Forschung mit R10</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">Release und Prüfsummen</a></li>
 <li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
 <li><a class="wiki-nav-link active" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
 <li><a class="wiki-nav-link" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
@@ -171,7 +173,11 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="dokumentation">Dokumentation</h1>
-<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip">Windows-ZIP herunterladen</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
+<h2 id="modellpr-fung-mit-r10">Modellprüfung mit R10</h2>
+<p><a href="PortableR10.html">Modellwahl, Grenzen und Befehlsdateien</a> · <a href="BuildAndRelease.html">Download und Prüfstand</a></p>
+<p>Mit <code>atheria discover</code> speicherst du einen Ausgangslauf. Ergänze danach neue Objekte. Mit <code>mycelia validate</code> prüfst du die gespeicherten Modelle. <code>atheria summary</code> fasst den letzten Lauf zusammen. Die Befehle erwarten jeweils den Klassennamen.</p>
+<p>Die Dateien im Ordner R10-Test bilden zwei getrennte Versuche. Verwende zuerst 01 und dann 02 für Messserie B oder zuerst 03 und dann 04 für die symbolische Suche. Öffne jede Textdatei einzeln, kopiere ihren Inhalt und tippe in Nova Shell <code>paste</code>. Kontrolliere die Vorschau und bestätige mit <code>alle</code>. Die Tests ergänzen dein Profil um synthetische Fakten.</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip">Windows-ZIP herunterladen</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
 <p>Entpacke die Windows-ZIP und öffne <code>START.cmd</code> per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie <code>doctor</code>, <code>py</code>, <code>atheria</code> und <code>ns.graph</code> gibst du in Nova Shell ein. PowerShell-Beispiele mit <code>.\START.cmd</code> starten im entpackten Ordner.</p>
 <h2 id="zweck">Zweck</h2>
 <p>Diese Seite ist die wiki-native Fassung der zentralen Nova-shell-Gesamtdokumentation. Sie dient als Einstiegspunkt fuer Leser, die nicht zuerst einzelne Spezialseiten oeffnen wollen, sondern einen geordneten Gesamtueberblick ueber:</p>
@@ -383,6 +389,7 @@
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
+<li class="wiki-toc-link"><a href="#modellpr-fung-mit-r10">Modellprüfung mit R10</a></li>
 <li class="wiki-toc-link"><a href="#zweck">Zweck</a></li>
 <li class="wiki-toc-link"><a href="#nova-shell-in-einer-kurzformel">Nova-shell in einer Kurzformel</a></li>
 <li class="wiki-toc-link"><a href="#wofuer-diese-seite-gedacht-ist">Wofuer diese Seite gedacht ist</a></li>

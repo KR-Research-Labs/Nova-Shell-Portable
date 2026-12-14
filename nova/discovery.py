@@ -154,18 +154,27 @@ def review(graph, base):
     return dict(group=base["group"], checks=results, independent_validation=False)
 
 
-def run(root, graph, action, noun, baseline=None):
+def run(root, graph, action, noun, baseline=None, fields=None):
     """Store versioned, local, append-only snapshots separately from training."""
     db = root / "discovery.sqlite3"
     with closing(sqlite3.connect(db)) as conn, conn:
         conn.execute("""CREATE TABLE IF NOT EXISTS runs
                      (id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,
                       category TEXT, action TEXT, payload TEXT)""")
+        if action == "summary":
+            from .research import summary
+            row = conn.execute("""SELECT id,action,payload FROM runs WHERE category=?
+                             AND (? IS NULL OR id=?) ORDER BY id DESC LIMIT 1""",(key(noun),baseline,baseline)).fetchone()
+            if not row:
+                raise Missing("Lauf nicht gefunden")
+            return summary(dict(id=row[0], action=row[1], **json.loads(row[2])))
         if action == "history":
             return [dict(id=i, created=t, action=a, **json.loads(p)) for i,t,a,p in conn.execute(
                 "SELECT id,created,action,payload FROM runs WHERE category=? ORDER BY id DESC",(key(noun),))]
         if action == "discover":
             report = generate(graph, noun)
+            from .research import search, targeted
+            report["research"] = targeted(report, fields) if fields else search(report)
         elif action == "validate":
             row = conn.execute("""SELECT id,payload FROM runs WHERE category=? AND action='discover'
                              AND (? IS NULL OR id=?) ORDER BY id DESC LIMIT 1""",(key(noun),baseline,baseline)).fetchone()
@@ -174,9 +183,14 @@ def run(root, graph, action, noun, baseline=None):
             base = json.loads(row[1])
             report = review(graph, base)
             report["baseline"] = row[0]
+            if "research" in base:
+                from .research import validate, review_regimes
+                current = members(graph, key(noun))[0]
+                report["research_checks"] = validate(graph, base, current)
+                report["regime_checks"] = review_regimes(graph, base, current)
         else:
             raise ValueError("Ungültige Operation")
         cursor = conn.execute("INSERT INTO runs(category,action,payload) VALUES(?,?,?)",
-                              (key(noun),action,json.dumps(report,ensure_ascii=False)))
+                              (key(noun),action,json.dumps(report,ensure_ascii=False,allow_nan=False)))
         created = conn.execute("SELECT created FROM runs WHERE id=?", (cursor.lastrowid,)).fetchone()[0]
         return dict(id=cursor.lastrowid, created=created, action=action, **report)

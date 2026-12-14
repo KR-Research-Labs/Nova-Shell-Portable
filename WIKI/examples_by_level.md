@@ -2,7 +2,7 @@
 
 Die Dateilinks öffnen die Version auf GitHub und benötigen Internet. Offline findest du dieselben Dateien im entpackten Ordner unter `examples`. Die Pfade gelten ab dem Ordner mit `START.cmd`.
 
-Diese Seite sortiert die vorhandenen Beispiele aus [`examples/`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r2/examples/) nicht nach Dateiname, sondern nach Lernstufe und Einsatzzweck.
+Diese Seite sortiert die vorhandenen Beispiele aus [`examples/`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/tree/v0.8.32-r10/examples/) nicht nach Dateiname, sondern nach Lernstufe und Einsatzzweck.
 Sie ist als Orientierung gedacht, wenn du nicht den gesamten Ordner auf einmal durcharbeiten willst.
 
 Verwandte Seiten:
@@ -33,7 +33,7 @@ Verwandte Seiten:
 
 Diese Beispiele geben schnell sichtbare Ergebnisse und haben wenig operative Voraussetzungen.
 
-### 1. [`examples/blob_runtime.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime.ns)
+### 1. [`examples/blob_runtime.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/blob_runtime.ns)
 
 - Warum hier:
   Sehr klein, klar und direkt.
@@ -46,9 +46,9 @@ Diese Beispiele geben schnell sichtbare Ergebnisse und haben wenig operative Vor
   ```
 
 - Passende Begleitdatei:
-  [`examples/blob_runtime_seed.nsblob.json`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/blob_runtime_seed.nsblob.json)
+  [`examples/blob_runtime_seed.nsblob.json`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/blob_runtime_seed.nsblob.json)
 
-### 2. [`examples/file_extension_scan.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan.ns)
+### 2. [`examples/file_extension_scan.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/file_extension_scan.ns)
 
 - Warum hier:
   Ein sehr einfaches lokales Flow-Beispiel.
@@ -60,7 +60,7 @@ Diese Beispiele geben schnell sichtbare Ergebnisse und haben wenig operative Vor
   ns.run .\examples\file_extension_scan.ns
   ```
 
-### 3. [`examples/file_extension_scan_advanced.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/file_extension_scan_advanced.ns)
+### 3. [`examples/file_extension_scan_advanced.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/file_extension_scan_advanced.ns)
 
 - Warum hier:
   Das naechste sinnvolle Beispiel nach dem einfachen Dateiscan.
@@ -73,7 +73,7 @@ Diese Beispiele geben schnell sichtbare Ergebnisse und haben wenig operative Vor
   ns.run .\examples\file_extension_scan_advanced.ns
   ```
 
-### 4. [`examples/items.csv`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/items.csv) und [`examples/items_large.csv`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/items_large.csv)
+### 4. [`examples/items.csv`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/items.csv) und [`examples/items_large.csv`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/items_large.csv)
 
 - Warum hier:
   Perfekt fuer einfache CLI-Pipelines.
@@ -89,7 +89,7 @@ Diese Beispiele geben schnell sichtbare Ergebnisse und haben wenig operative Vor
 
 Diese Beispiele verbinden mehrere Agenten, Memory, Events oder verdichtete Signallogik.
 
-### 1. [`examples/decision_lifecycle_template.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/decision_lifecycle_template.ns)
+### 1. [`examples/decision_lifecycle_template.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/decision_lifecycle_template.ns)
 
 - Warum hier:
   Das Standardmuster fuer mehrstufige Entscheidungslogik.
@@ -102,7 +102,7 @@ Diese Beispiele verbinden mehrere Agenten, Memory, Events oder verdichtete Signa
   ns.run .\examples\decision_lifecycle_template.ns
   ```
 
-### 2. [`examples/market_radar.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/market_radar.ns)
+### 2. [`examples/market_radar.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/market_radar.ns)
 
 - Warum hier:
   Gutes Beispiel fuer RSS-Dataset, Embeddings und Zusammenfassung.
@@ -115,7 +115,7 @@ Diese Beispiele verbinden mehrere Agenten, Memory, Events oder verdichtete Signa
   ns.run .\examples\market_radar.ns
   ```
 
-### 3. [`examples/federated_swarm_memory.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/federated_swarm_memory.ns)
+### 3. [`examples/federated_swarm_memory.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/federated_swarm_memory.ns)
 
 - Warum hier:
   Kompakt, aber konzeptionell stark.
@@ -128,7 +128,7 @@ Diese Beispiele verbinden mehrere Agenten, Memory, Events oder verdichtete Signa
   ns.run .\examples\federated_swarm_memory.ns
   ```
 
-### 4. [`examples/mycelia_coevolution_lab.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/mycelia_coevolution_lab.ns)
+### 4. [`examples/mycelia_coevolution_lab.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/mycelia_coevolution_lab.ns)
 
 - Warum hier:
   Experimenteller, aber klein genug fuer einen schnellen Einstieg.
@@ -141,7 +141,7 @@ Diese Beispiele verbinden mehrere Agenten, Memory, Events oder verdichtete Signa
   ns.run .\examples\mycelia_coevolution_lab.ns
   ```
 
-### 5. [`examples/distributed_pipeline.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/distributed_pipeline.ns)
+### 5. [`examples/distributed_pipeline.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/distributed_pipeline.ns)
 
 - Warum hier:
   Zeigt einen echten Schritt von lokalem Flow hin zu verteiltem Orchestrieren.
@@ -159,7 +159,7 @@ Diese Beispiele verbinden mehrere Agenten, Memory, Events oder verdichtete Signa
 
 Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konzepte verstehen wollen.
 
-### 1. [`examples/control_plane_runtime.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/control_plane_runtime.ns)
+### 1. [`examples/control_plane_runtime.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/control_plane_runtime.ns)
 
 - Fokus:
   Scheduler, Event-Trigger und einfacher Orchestrator-State.
@@ -170,7 +170,7 @@ Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konz
   ns.run .\examples\control_plane_runtime.ns
   ```
 
-### 2. [`examples/service_package_platform.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/service_package_platform.ns)
+### 2. [`examples/service_package_platform.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/service_package_platform.ns)
 
 - Fokus:
   `package`, `service`, Quotas und Deployment-Metadaten.
@@ -181,7 +181,7 @@ Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konz
   ns.run .\examples\service_package_platform.ns
   ```
 
-### 3. [`examples/secure_multi_tenant.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/secure_multi_tenant.ns)
+### 3. [`examples/secure_multi_tenant.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/secure_multi_tenant.ns)
 
 - Fokus:
   Rollen, Tenant-Isolation, TLS und sichere Ausfuehrung.
@@ -192,7 +192,7 @@ Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konz
   ns.run .\examples\secure_multi_tenant.ns
   ```
 
-### 4. [`examples/replicated_control_plane.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/replicated_control_plane.ns)
+### 4. [`examples/replicated_control_plane.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/replicated_control_plane.ns)
 
 - Fokus:
   Replikation, Sync-Events und Cluster-Policies.
@@ -203,7 +203,7 @@ Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konz
   ns.run .\examples\replicated_control_plane.ns
   ```
 
-### 5. [`examples/consensus_fabric_cluster.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/consensus_fabric_cluster.ns)
+### 5. [`examples/consensus_fabric_cluster.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/consensus_fabric_cluster.ns)
 
 - Fokus:
   Konsens, Zertifikatsautoritaeten, Trust Policies, Services.
@@ -214,7 +214,7 @@ Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konz
   ns.run .\examples\consensus_fabric_cluster.ns
   ```
 
-### 6. [`examples/ai_os_cluster.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/ai_os_cluster.ns)
+### 6. [`examples/ai_os_cluster.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/ai_os_cluster.ns)
 
 - Fokus:
   Ein KI-Betriebssystem als meshfaehiger Kontrollknoten.
@@ -225,7 +225,7 @@ Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konz
   ns.run .\examples\ai_os_cluster.ns
   ```
 
-### 7. [`examples/advanced_agent_fabric.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/advanced_agent_fabric.ns)
+### 7. [`examples/advanced_agent_fabric.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/advanced_agent_fabric.ns)
 
 - Fokus:
   Produktionsnahe Kombination aus Service-Fabric, Agenten-Governance, Package und Alerts.
@@ -240,14 +240,14 @@ Diese Beispiele richten sich an Nutzer, die Service-, Cluster- und Security-Konz
 
 Diese Kategorie ist fuer komplette Arbeitszyklen gedacht, nicht nur fuer einzelne Flows.
 
-### 1. [`examples/decision_lifecycle_template.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/decision_lifecycle_template.ns)
+### 1. [`examples/decision_lifecycle_template.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/decision_lifecycle_template.ns)
 
 - Warum Lifecycle:
   Es ist die allgemeine Vorlage fuer mehrstufige Entscheidungen.
 - Geeignet fuer:
   Eigene Lifecycle-Entwicklung und Rollenaufteilung.
 
-### 2. [`examples/CEO_ns/CEO_Lifecycle.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/CEO_Lifecycle.ns)
+### 2. [`examples/CEO_ns/CEO_Lifecycle.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/CEO_Lifecycle.ns)
 
 - Warum Lifecycle:
   Vollstaendiger Executive- und Decision-Cycle mit Signalen, Bewertung, Governance, Execution und Reporting.
@@ -261,7 +261,7 @@ Diese Kategorie ist fuer komplette Arbeitszyklen gedacht, nicht nur fuer einzeln
 - Danach:
   Berichte liegen unter `examples\CEO_ns\.nova_ceo\`.
 
-### 3. [`examples/code_improvement_ns/Code_Improve_Lifecycle.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/code_improvement_ns/Code_Improve_Lifecycle.ns)
+### 3. [`examples/code_improvement_ns/Code_Improve_Lifecycle.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/code_improvement_ns/Code_Improve_Lifecycle.ns)
 
 - Warum Lifecycle:
   Vollstaendiger Verbesserungszyklus fuer Quellcode oder kleine Projekte.
@@ -275,7 +275,7 @@ Diese Kategorie ist fuer komplette Arbeitszyklen gedacht, nicht nur fuer einzeln
 - Danach:
   Verbessertes Zielartefakt unter `generated/`, Bericht unter `.nova_code_improve/`.
 
-### 4. [`examples/CEO_ns/ceo_continuous_runtime.py`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/ceo_continuous_runtime.py)
+### 4. [`examples/CEO_ns/ceo_continuous_runtime.py`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/ceo_continuous_runtime.py)
 
 - Warum Lifecycle:
   Kontinuierlicher Lauf des CEO-Lifecycles ausserhalb eines Einzelaufrufs.
@@ -291,21 +291,21 @@ Hier geht es um Einzelrollen, modulare Agentensysteme und Standalone-Bundles.
 
 ### Modulare CEO-Agenten
 
-- [`examples/CEO_ns/CEO_Core.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/CEO_Core.ns)
+- [`examples/CEO_ns/CEO_Core.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/CEO_Core.ns)
   Router fuer die CEO-Suite.
-- [`examples/CEO_ns/StrategyAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/StrategyAgent.ns)
+- [`examples/CEO_ns/StrategyAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/StrategyAgent.ns)
   Strategische Vorschlaege.
-- [`examples/CEO_ns/RiskAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/RiskAgent.ns)
+- [`examples/CEO_ns/RiskAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/RiskAgent.ns)
   Risikobewertung.
-- [`examples/CEO_ns/CapitalAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/CapitalAgent.ns)
+- [`examples/CEO_ns/CapitalAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/CapitalAgent.ns)
   Kapital- und Liquiditaetspruefung.
-- [`examples/CEO_ns/OperationsAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/OperationsAgent.ns)
+- [`examples/CEO_ns/OperationsAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/OperationsAgent.ns)
   Operative Umsetzbarkeit.
-- [`examples/CEO_ns/ConsensusLayer.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/ConsensusLayer.ns)
+- [`examples/CEO_ns/ConsensusLayer.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/ConsensusLayer.ns)
   Endgueltige Managemententscheidung.
-- [`examples/CEO_ns/NarrativeAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/NarrativeAgent.ns)
+- [`examples/CEO_ns/NarrativeAgent.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/NarrativeAgent.ns)
   Board-Narrativ.
-- [`examples/CEO_ns/ExecutionDispatcher.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/CEO_ns/ExecutionDispatcher.ns)
+- [`examples/CEO_ns/ExecutionDispatcher.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/CEO_ns/ExecutionDispatcher.ns)
   Operativer Dispatch.
 
 Typische Nutzung:
@@ -318,7 +318,7 @@ agent run RiskAgent "Ein Partner will aussteigen, waehrend die Kapazitaet stark 
 
 ### Standalone-Agentenbundles
 
-#### [`examples/composition_patterns_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/composition_patterns_agents.ns)
+#### [`examples/composition_patterns_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/composition_patterns_agents.ns)
 
 - Fokus:
   UI- und Composition-Regeln als spezialisierte Agenten.
@@ -329,7 +329,7 @@ ns.run .\examples\composition_patterns_agents.ns
 agent list
 ```
 
-#### [`examples/react_best_practices_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/react_best_practices_agents.ns)
+#### [`examples/react_best_practices_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/react_best_practices_agents.ns)
 
 - Fokus:
   React-Architektur, Patterns und Best Practices.
@@ -340,7 +340,7 @@ ns.run .\examples\react_best_practices_agents.ns
 agent list
 ```
 
-#### [`examples/react_native_skills_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/examples/react_native_skills_agents.ns)
+#### [`examples/react_native_skills_agents.ns`](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/examples/react_native_skills_agents.ns)
 
 - Fokus:
   React-Native- und Expo-Regeln als lokaler Agentenkatalog.

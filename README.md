@@ -1,12 +1,16 @@
 # Nova Shell Portable
 
-R9a enthält den Eingabefix. START.cmd --check testet auch gemischte Blöcke mit chat und derive. R9a-Weberei.txt enthält nur Befehle für ein frisches Testprofil. Die Trainingsbefehle ändern den Wissensspeicher.
+[Windows-ZIP R10](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip) · [Release](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10) · [Online-Wiki](https://kr-research-labs.github.io/Nova-Shell-Portable/)
 
-**Windows x64 · 0.8.32 R9a · Python 3.12.10 · PyTorch 2.7.1 CPU**
+**Forschungszwischenstand.** R10 trennt exakte Gleichungen von statistischen Schätzungen. Prüfe neue Messwerte an einer gespeicherten Basis und lies das Ergebnis mit `atheria summary`. Der native Windows-Test steht noch aus.
+
+[R10 – Modellwahl, Unsicherheit und Gegenproben](WIKI/PortableR10.md) · Vier kopierbare Befehlsdateien stehen unter R10-Test.
+
+**Windows x64 · 0.8.32 R10 · Python 3.12.10 · PyTorch 2.7.1 CPU**
 
 Nova Shell führt Python, C++20 und WebAssembly in einer lokalen Shell aus. Atheria speichert Fragen und Antworten im Programmordner und kann sie nach einem Neustart wieder abrufen.
 
-[R9a-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2 bis R8](START.md)
+[R10-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2 bis R9a](START.md)
 
 ## Schnellstart
 
@@ -38,8 +42,8 @@ Alle Nova-Prozesse beenden und den vollständigen Ordner einschließlich `userda
 
 ## Offline-Test
 
-`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R9a-Test prüft Atheria und Mycelia in temporären Testprofilen.
+`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R10-Test prüft Atheria und Mycelia in temporären Testprofilen.
 
-R8 wurde in Windows Sandbox getestet. Für R9a steht dieser Durchlauf noch aus. OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
+Die Linux-Prüfung umfasst 112 Tests einschließlich 17 Zielprüfungen. [Testprotokoll](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt). OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
 
 [Startanleitung](START.md) · [Projektbeschreibung](UPSTREAM.md) · [Ursprungsprojekt](https://github.com/kruemmel-python/Nova-shell) · [Apache 2.0](LICENSE) · [Drittsoftware](OFFLINE-LICENSES.txt)

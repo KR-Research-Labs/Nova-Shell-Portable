@@ -319,7 +319,7 @@ cpp.sandbox int main(){ return 0; }
 
 Erwartung:
 
-- `doctor` zeigt bei `wasm_cpp` den Zig-Pfad und `wasmtime: ok`. `emcc: missing` ist bei R2 zulässig
+- `doctor` zeigt bei `wasm_cpp` den Zig-Pfad und `wasmtime: ok`. `emcc: missing` ist bei R10 zulässig
 - `cpp.sandbox int main(){ return 0; }` liefert `sandbox executed`
 
 ### Wenn `ns.graph` geht, aber `ns.run` nicht

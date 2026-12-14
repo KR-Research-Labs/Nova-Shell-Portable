@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Nova-shell wiki builder">
-  <title>Nova Shell Portable 0.8.32 R2 | Nova-shell Wiki</title>
+  <title>Nova Shell Portable 0.8.32 R10 | Nova-shell Wiki</title>
   <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>
@@ -24,6 +24,8 @@
 <h2>Einstieg</h2>
 <ul>
 <li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR10.html" href="PortableR10.html">Forschung mit R10</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">Release und Prüfsummen</a></li>
 <li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
 <li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
 <li><a class="wiki-nav-link" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
@@ -164,17 +166,21 @@
         <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
         <div class="wiki-header-copy">
           <span class="wiki-kicker">Nova-shell Documentation</span>
-          <h1>Nova Shell Portable 0.8.32 R2</h1>
+          <h1>Nova Shell Portable 0.8.32 R10</h1>
           <p>Source: Whitepaper.md</p>
         </div>
       </header>
       <div class="wiki-layout">
         <article class="wiki-article">
-          <h1 id="nova-shell-portable-0-8-32-r2">Nova Shell Portable 0.8.32 R2</h1>
+          <h1 id="nova-shell-portable-0-8-32-r10">Nova Shell Portable 0.8.32 R10</h1>
 <p><strong>Eine lokale Laufzeit für Berechnungen, persistentes Wissen und kontinuierliche Signalauswertung</strong></p>
-<p>Ralf Krümmel · KR Research Labs · 13. Dezember 2026 Windows x64 · Release <code>v0.8.32-r2</code> · Dokumentationsstand R2</p>
-<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable">Projekt</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Release mit Prüfsummen</a> · <a href="https://kr-research-labs.github.io/Nova-Shell-Portable/Installation.html">Installation</a> · <a href="https://kr-research-labs.github.io/Nova-Shell-Portable/TutorialAtheriaALS.html">ALS-Tutorial</a></p>
-<h2 id="kurzfassung">Kurzfassung</h2>
+<p>Ralf Krümmel · KR Research Labs · 14. Dezember 2026 Windows x64 · Release <code>v0.8.32-r10</code> · Dokumentationsstand R10</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable">Projekt</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10">Release mit Prüfsummen</a> · <a href="https://kr-research-labs.github.io/Nova-Shell-Portable/Installation.html">Installation</a> · <a href="https://kr-research-labs.github.io/Nova-Shell-Portable/TutorialAtheriaALS.html">ALS-Tutorial</a></p>
+<h2 id="forschungszwischenstand-r10">Forschungszwischenstand R10</h2>
+<p>R10 untersucht exakte Beziehungen und statistische Kandidaten getrennt. Für jede Entdeckung speichert Nova Shell die Trainingsobjekte und ihre Messwerte. Neue Beobachtungen prüft die Laufzeit gegen die gespeicherte Basis. Bei einer gezielten Suche reserviert sie vor der Modellwahl eine interne Prüfmenge. Umkehrungen derselben Formel können als getrennte Kandidaten erscheinen. Ein statistischer Zusammenhang allein belegt keine Kausalität.</p>
+<p>Die Linux-Prüfung umfasste 112 Tests und 200 zusätzliche synthetische Fälle. Bei 39 von 40 Geradenpaaren waren alle zurückgehaltenen Messpunkte mit mindestens einer Gruppe vereinbar. Im verbleibenden Fall blieb eine Beobachtung offen. Ein nativer Windows-Test von R10 steht aus.</p>
+<p><a href="https://kr-research-labs.github.io/Nova-Shell-Portable/PortableR10.html">Methoden und Grenzen</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt">Aktuelles Testprotokoll</a></p>
+<h2 id="kurzfassung-der-ausgangsversion-r2">Kurzfassung der Ausgangsversion R2</h2>
 <p>Zwei Kopien derselben Software können auf dieselbe Frage unterschiedliche Antworten geben. Bei Nova Shell hängt das unter anderem davon ab, welche Ereignisse Atheria bereits verarbeitet hat. Wer einen Versuch auf einen anderen Rechner übertragen will, muss deshalb entscheiden, ob er nur die Software oder auch den bisherigen Wissensstand übertragen möchte.</p>
 <p>Die Portable Edition R2 bündelt Python, PyTorch CPU und Compilerwerkzeuge für Windows x64. Sie speichert den persönlichen Zustand unter <code>userdata</code> im entpackten Programmordner. Eine frische ZIP ermöglicht einen leeren Start. Eine geschlossene, vollständig kopierte Installation nimmt die dort gespeicherte Historie mit.</p>
 <p>Dieses Whitepaper untersucht drei Fragen. Welche Berechnungen sind ohne Installation möglich? Wie lässt sich ein Wissensbestand übertragen? Und woran erkennt man, ob eine gespeicherte Rückmeldung die nächste Antwort tatsächlich verändert? Für die letzte Frage zeigt ein kontrollierter Versuch, wie zwei aufeinanderfolgende Suchvorgänge zu unterschiedlichen Rangfolgen führen.</p>
@@ -476,7 +482,7 @@ atheria als ask &quot;omega_gpu_sentinel_zt9&quot;</code></pre>
 <h3 id="7-4-auswahl-von-rechenpfaden-und-mycelia">7.4 Auswahl von Rechenpfaden und Mycelia</h3>
 <p>Der Predictive Engine Shifter verarbeitet Telemetrie und kann eine Ausführungsumgebung empfehlen. Die Befehle <code>synth forecast</code> und <code>synth shift suggest</code> machen Prognose und Empfehlung zugänglich. Ob der vorgeschlagene Wechsel vorteilhaft ist, sollte anhand identischer Eingaben, gleicher Rechengenauigkeit und einschließlich der Transferkosten geprüft werden.</p>
 <p>Bei der Kopplung von Mycelia und Atheria bewertet eine populationsbasierte Suche Kandidaten anhand definierter Kriterien. Die Bewertung kann Atheria-Metriken, Werkzeugerfolg und Prognosesignale einbeziehen. Ein höherer interner Fitnesswert ist zunächst ein Ergebnis für die gewählte Zielfunktion. Die Übertragbarkeit auf neue Aufgaben bleibt gesondert zu messen.</p>
-<h2 id="8-pr-fung-der-windows-distribution">8. Prüfung der Windows-Distribution</h2>
+<h2 id="8-historische-pr-fung-der-windows-distribution-r2">8. Historische Prüfung der Windows-Distribution R2</h2>
 <p>Die Versuche zur Paketverteilung und zum ALS-Dialog beantworten unterschiedliche Fragen. Die Windows-Versuche betreffen die Herkunft der Laufzeit und den Datentransfer. Die detaillierte Untersuchung der Dialograngfolge erfolgte mit dem Python-Quellcode unter Linux.</p>
 <table><thead><tr>
 <th>Kontrolle</th>
@@ -510,7 +516,7 @@ atheria als ask &quot;omega_gpu_sentinel_zt9&quot;</code></pre>
 </tr>
 </tbody></table>
 <p>Der Migrationstest verwendete die aktualisierte Vorgängerversion. Der anschließende Test der vollständigen R2-ZIP in einer frischen Sandbox wurde vom Betreiber als erfolgreich gemeldet. Ein physischer USB-Umzug, Langzeitbetrieb unter Last sowie unabhängige Messungen von Durchsatz, Erkennungsqualität und Fehlalarmrate stehen aus.</p>
-<h3 id="8-1-artefakte-des-releases">8.1 Artefakte des Releases</h3>
+<h3 id="8-1-archiv-der-r2-artefakte">8.1 Archiv der R2-Artefakte</h3>
 <table><thead><tr>
 <th>Datei</th>
 <th>Zweck</th>
@@ -539,7 +545,7 @@ atheria als ask &quot;omega_gpu_sentinel_zt9&quot;</code></pre>
 <p>Das Testskript prüft einen versionsgebundenen Hash. Nach einem Paketwechsel müssen Prüfsummen und Testskript zur selben Ausgabe gehören. Die Dokumentation auf dem Hauptzweig kann nach dem Release aktualisiert werden. Der Inhalt einer bereits heruntergeladenen ZIP bleibt dabei unverändert.</p>
 <h3 id="8-2-betrieb-und-vertraulichkeit">8.2 Betrieb und Vertraulichkeit</h3>
 <p>Portabilität ist keine Zugriffsbeschränkung. Nova Shell kann lokale Programme aufrufen und mit konfigurierten Diensten kommunizieren. Wer einen Betrieb ohne Netz nachweisen will, muss die Verbindung in der Testumgebung unterbinden. Für die Weitergabe an Dritte eignet sich die unveränderte Release-ZIP. Eine benutzte Kopie kann Trainingsdaten, Protokolle, Dialoge, Dateiinhalte und Zugangsdaten enthalten.</p>
-<h2 id="9-schlussfolgerung">9. Schlussfolgerung</h2>
+<h2 id="9-schlussfolgerung-f-r-r2">9. Schlussfolgerung für R2</h2>
 <p>R2 bringt eine lokale Rechenumgebung und einen übertragbaren Wissensbestand in denselben Programmordner. Der praktisch wichtigste Unterschied zeigt sich bei der Wiederholung eines Versuchs. Eine leere Kopie prüft das Verhalten des ausgelieferten Systems. Eine Kopie mit gesicherter Historie prüft, wie frühere Ereignisse die nächste Entscheidung beeinflussen.</p>
 <p>Der ALS-Versuch zeigt, warum beides benötigt wird. Eine Rückmeldung kann korrekt gespeichert und gefunden werden, während im Dialog eine andere Quelle Vorrang erhält. Für die Bewertung eines kontinuierlich lernenden Systems sind deshalb auch die Auswahl der Evidenz und ihre Wirkung auf die Antwort zu dokumentieren.</p>
 <h2 id="10-technische-quellen">10. Technische Quellen</h2>
@@ -549,12 +555,13 @@ atheria als ask &quot;omega_gpu_sentinel_zt9&quot;</code></pre>
 <li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova_shell.py#L4000-L4035">Lokale Antwortauswahl im Atheria-Provider</a></li>
 <li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L853-L905">ALS-Metriken</a>, <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L1349-L1455">Zyklus</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L1794-L2004">Dialog mit Feedback</a></li>
 <li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/tests/test_nova_shell.py#L2450-L2498">Testdaten für wiederholte Signale</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/tests/test_nova_shell.py#L2637-L2649">isolierter Feedback-Test</a></li>
-<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/OFFLINE-PACKAGES.txt">Paketstände</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/OFFLINE-LICENSES.txt">Lizenzhinweise der mitgelieferten Komponenten</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/OFFLINE-PACKAGES.txt">Paketstände</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/OFFLINE-LICENSES.txt">Lizenzhinweise der mitgelieferten Komponenten</a></li>
 </ul>
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
-<li class="wiki-toc-link"><a href="#kurzfassung">Kurzfassung</a></li>
+<li class="wiki-toc-link"><a href="#forschungszwischenstand-r10">Forschungszwischenstand R10</a></li>
+<li class="wiki-toc-link"><a href="#kurzfassung-der-ausgangsversion-r2">Kurzfassung der Ausgangsversion R2</a></li>
 <li class="wiki-toc-link"><a href="#1-systemgrenze-und-architektur">1. Systemgrenze und Architektur</a></li>
 <li class="wiki-toc-link"><a href="#2-die-portable-rechenumgebung">2. Die portable Rechenumgebung</a></li>
 <li class="wiki-toc-link level-3"><a href="#2-1-lokaler-kontrollversuch">2.1 Lokaler Kontrollversuch</a></li>
@@ -578,10 +585,10 @@ atheria als ask &quot;omega_gpu_sentinel_zt9&quot;</code></pre>
 <li class="wiki-toc-link level-3"><a href="#7-2-nova-lens-und-ausf-hrungshistorie">7.2 Nova Lens und Ausführungshistorie</a></li>
 <li class="wiki-toc-link level-3"><a href="#7-3-blob-transport-mesh-und-dienste">7.3 Blob-Transport, Mesh und Dienste</a></li>
 <li class="wiki-toc-link level-3"><a href="#7-4-auswahl-von-rechenpfaden-und-mycelia">7.4 Auswahl von Rechenpfaden und Mycelia</a></li>
-<li class="wiki-toc-link"><a href="#8-pr-fung-der-windows-distribution">8. Prüfung der Windows-Distribution</a></li>
-<li class="wiki-toc-link level-3"><a href="#8-1-artefakte-des-releases">8.1 Artefakte des Releases</a></li>
+<li class="wiki-toc-link"><a href="#8-historische-pr-fung-der-windows-distribution-r2">8. Historische Prüfung der Windows-Distribution R2</a></li>
+<li class="wiki-toc-link level-3"><a href="#8-1-archiv-der-r2-artefakte">8.1 Archiv der R2-Artefakte</a></li>
 <li class="wiki-toc-link level-3"><a href="#8-2-betrieb-und-vertraulichkeit">8.2 Betrieb und Vertraulichkeit</a></li>
-<li class="wiki-toc-link"><a href="#9-schlussfolgerung">9. Schlussfolgerung</a></li>
+<li class="wiki-toc-link"><a href="#9-schlussfolgerung-f-r-r2">9. Schlussfolgerung für R2</a></li>
 <li class="wiki-toc-link"><a href="#10-technische-quellen">10. Technische Quellen</a></li>
 </ul></div>
         </aside>

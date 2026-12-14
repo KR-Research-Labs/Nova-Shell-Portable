@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Nova-shell wiki builder">
-  <title>Release 0.8.32 R2 für Windows x64 | Nova-shell Wiki</title>
+  <title>Nova Shell Portable 0.8.32 R10 für Windows x64 | Nova-shell Wiki</title>
   <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>
@@ -24,6 +24,8 @@
 <h2>Einstieg</h2>
 <ul>
 <li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR10.html" href="PortableR10.html">Forschung mit R10</a></li>
+<li><a class="wiki-nav-link active" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">Release und Prüfsummen</a></li>
 <li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
 <li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
 <li><a class="wiki-nav-link" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
@@ -164,52 +166,60 @@
         <button type="button" class="wiki-nav-toggle" data-nav-toggle>Menu</button>
         <div class="wiki-header-copy">
           <span class="wiki-kicker">Nova-shell Documentation</span>
-          <h1>Release 0.8.32 R2 für Windows x64</h1>
+          <h1>Nova Shell Portable 0.8.32 R10 für Windows x64</h1>
           <p>Source: BuildAndRelease.md</p>
         </div>
       </header>
       <div class="wiki-layout">
         <article class="wiki-article">
-          <h1 id="release-0-8-32-r2-f-r-windows-x64">Release 0.8.32 R2 für Windows x64</h1>
-<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Alle Dateien auf GitHub</a></p>
+          <h1 id="nova-shell-portable-0-8-32-r10-f-r-windows-x64">Nova Shell Portable 0.8.32 R10 für Windows x64</h1>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10">Release auf GitHub</a> · <a href="Installation.html">Installation</a> · <a href="PortableR10.html">Forschung mit R10</a></p>
+<h2 id="downloads">Downloads</h2>
 <table><thead><tr>
-<th>Download</th>
+<th>Datei</th>
 <th>Verwendung</th>
 </tr></thead><tbody>
 <tr>
-<td><code>Nova-shell-0.8.32-Windows-x64-Portable-R2.zip</code></td>
-<td>Vollständige Neuinstallation mit Runtime</td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip">Windows x64 Portable R10</a></td>
+<td>Vollständiges Paket mit Python 3.12.10, Torch CPU, GCC und Zig/WASI</td>
 </tr>
 <tr>
-<td><code>Nova-shell-0.8.32-R2-Patch.zip</code></td>
-<td>Update der vorherigen Windows Portable 0.8.32</td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-Shell-R10-Sandbox.zip">Sandbox-Starter</a></td>
+<td>Start mit oder ohne gemeinsame Zwischenablage</td>
 </tr>
 <tr>
-<td><code>Nova-Sandbox-Test-R2.zip</code></td>
-<td>Separater Test mit Windows Sandbox</td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/SHA256SUMS-R10.txt">SHA256SUMS-R10.txt</a></td>
+<td>SHA-256 aller sieben Nutzdateien</td>
 </tr>
 <tr>
-<td><code>SHA256SUMS.txt</code></td>
-<td>SHA-256 der drei ZIP-Dateien</td>
+<td><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt">Testprotokoll</a></td>
+<td>Linux-Prüfungen und Grenzen</td>
 </tr>
 </tbody></table>
-<h2 id="download-pr-fen">Download prüfen</h2>
-<p>Öffne PowerShell im Downloadordner und vergleiche die Ausgabe mit dem Eintrag für dieselbe Datei in <code>SHA256SUMS.txt</code>.</p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\Nova-shell-0.8.32-Windows-x64-Portable-R2.zip</code></pre>
-<p>Bei einer Abweichung die Datei nicht starten. Das Sandbox-Skript muss zur ZIP-Version passen. Umbenennen ändert den Hash nicht.</p>
-<h2 id="update">Update</h2>
-<p>Für eine Neuinstallation genügt die vollständige ZIP. Für den Patch alle Nova-Fenster schließen, die bisherige Installation sichern und den Inhalt des Patch-Unterordners <code>Nova-shell</code> über den bisherigen Programmordner kopieren. Für Daten aus dem alten Profil vor dem ersten Start <a href="Installation.html">IMPORT.cmd verwenden</a>.</p>
-<h2 id="qualit-t-pr-fen">Qualität prüfen</h2>
-<p>Starte <code>SELBSTTEST.cmd</code> für Speicherpfade, Windows x64, Torch CPU, Atheria-Import, Arrow, OpenCL-Import, C++ und WASI. Der separate Sandbox-Test prüft zusätzlich die ZIP, die aktiven Netzwerkadapter und die Herkunft der im Testprozess geladenen Python-Module und DLLs. Er liest seine Dateien aus der schreibgeschützten Freigabe und schreibt Protokolle in <code>C:\NovaTest</code> im Gast.</p>
-<h2 id="quellcode">Quellcode</h2>
-<p>Der Tag <code>v0.8.32-r2</code> gehört zum <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable">Portable-Repository</a>. Die GitHub-Quellcodearchive und die allgemeinen Build-Skripte ersetzen das Windows-Paket mit Runtime und Toolchains nicht. Die Drittkomponenten sind in <code>OFFLINE-PACKAGES.txt</code>, <code>OFFLINE-SOURCES.sha256</code> und <code>OFFLINE-LICENSES.txt</code> dokumentiert.</p>
+<p>Die automatisch erzeugten Quellcodearchive enthalten keine Windows-Runtime. Für den Umzug von R2 bis R9a das neue Paket separat entpacken und nach dem Schließen aller Nova-Prozesse den vollständigen Ordner <code>userdata</code> kopieren. Die alte Installation als Sicherung behalten.</p>
+<h2 id="pr-fsumme">Prüfsumme</h2>
+<p>Öffne PowerShell im Downloadordner. Vergleiche die Ausgabe mit der Zeile für denselben Dateinamen im aktuellen Prüfsummenverzeichnis.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\Nova-shell-0.8.32-Windows-x64-Portable-R10.zip</code></pre>
+<p>Starte die ZIP bei abweichender Prüfsumme nicht. Verwende den Sandbox-Starter und die ZIP aus demselben Release.</p>
+<h2 id="windows-sandbox">Windows Sandbox</h2>
+<p>Entpacke nur das Starterarchiv in einen leeren Ordner. Lege die unveränderte vollständige ZIP daneben. <code>R10-Offline.cmd</code> startet ohne Netzwerk und ohne gemeinsame Zwischenablage. <code>R10-Offline-Zwischenablage.cmd</code> erlaubt das Kopieren der Befehle zwischen Host und Gast. Beide Varianten prüfen die Prüfsumme und starten den Selbsttest. Sichere benötigte Ergebnisse außerhalb der Sandbox, bevor du sie schließt.</p>
+<h2 id="reproduzierbare-versuche">Reproduzierbare Versuche</h2>
+<ol>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-01-MessserieB.txt">Messserie B</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-02-PruefungB.txt">Gegenprobe B</a></li>
+<li><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-03-Formelsuche.txt">Symbolische Suche</a> und <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-04-Gegenprobe.txt">Neue Beobachtungen</a></li>
+</ol>
+<p>Die Testdaten sind auch im Unterordner R10-Test enthalten. Die Beispiele verändern den lokalen Wissensbestand. Verwende jede Versuchsreihe einmal in einem frischen Testprofil.</p>
+<h2 id="teststand">Teststand</h2>
+<p>Der veröffentlichte Zwischenstand wurde unter Linux mit Python 3.12 geprüft. 112 Tests schlossen die 17 Zielprüfungen ein. Weitere 200 synthetische Fälle prüften unter anderem Rauschen und Populationen. Bei einem der 40 Geradenpaare blieb die Zuordnung eines Prüfpunkts offen. Der native Windows-Test ist noch ausstehend.</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Frühere Ausgabe R2</a></p>
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
-<li class="wiki-toc-link"><a href="#download-pr-fen">Download prüfen</a></li>
-<li class="wiki-toc-link"><a href="#update">Update</a></li>
-<li class="wiki-toc-link"><a href="#qualit-t-pr-fen">Qualität prüfen</a></li>
-<li class="wiki-toc-link"><a href="#quellcode">Quellcode</a></li>
+<li class="wiki-toc-link"><a href="#downloads">Downloads</a></li>
+<li class="wiki-toc-link"><a href="#pr-fsumme">Prüfsumme</a></li>
+<li class="wiki-toc-link"><a href="#windows-sandbox">Windows Sandbox</a></li>
+<li class="wiki-toc-link"><a href="#reproduzierbare-versuche">Reproduzierbare Versuche</a></li>
+<li class="wiki-toc-link"><a href="#teststand">Teststand</a></li>
 </ul></div>
         </aside>
       </div>

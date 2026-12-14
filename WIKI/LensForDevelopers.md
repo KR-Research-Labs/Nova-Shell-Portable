@@ -1,6 +1,6 @@
 # Lens For Developers
 
-Für R2 gelten die Lens-Pfade relativ zum entpackten Ordner mit `START.cmd`. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und `userdata` sichern.
+Für R10 gelten die Lens-Pfade relativ zum entpackten Ordner mit `START.cmd`. Alle Projekte dieser Kopie nutzen denselben Lens-Speicher. Vor einem Zurücksetzen Nova Shell schließen und `userdata` sichern.
 
 ## Zweck
 

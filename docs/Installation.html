@@ -24,6 +24,8 @@
 <h2>Einstieg</h2>
 <ul>
 <li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR10.html" href="PortableR10.html">Forschung mit R10</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">Release und Prüfsummen</a></li>
 <li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
 <li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
 <li><a class="wiki-nav-link" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
@@ -171,21 +173,23 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="installation-und-umzug">Installation und Umzug</h1>
-<p><strong>Portable R6</strong> · <a href="PortableR6.html">Fakten, Vergleiche und Mehrzeileneingabe</a>. Ältere Downloadlinks führen zu R2.</p>
-<h2 id="windows-x64-portable-r6">Windows x64 Portable R6</h2>
-<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip">Archivdownload R2</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
+<p><strong>Portable R10</strong> · <a href="PortableR10.html">Hypothesen, Gegenproben und Rechenwege</a>. Forschungszwischenstand für Windows x64.</p>
+<h2 id="windows-x64-portable-r10">Windows x64 Portable R10</h2>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip">Windows-ZIP R10</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
 <p>Entpacke die Windows-ZIP und öffne <code>START.cmd</code> per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie <code>doctor</code>, <code>py</code>, <code>atheria</code> und <code>ns.graph</code> gibst du in Nova Shell ein. PowerShell-Beispiele mit <code>.\START.cmd</code> starten im entpackten Ordner.</p>
 <h2 id="erststart">Erststart</h2>
 <ol>
-<li>Wähle im <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2">Release</a> die Datei <code>Nova-shell-0.8.32-Windows-x64-Portable-R2.zip</code>. Die automatisch erzeugten Quellcodearchive enthalten keine Windows-Runtime.</li>
+<li>Verwende die vollständige Datei <code>Nova-shell-0.8.32-Windows-x64-Portable-R10.zip</code>. Die GitHub-Quellcodearchive enthalten keine Windows-Runtime.</li>
 <li>Entpacke die ZIP vollständig in einen kurzen, beschreibbaren Pfad. Für Programm und Compiler-Cache empfehlen wir mindestens 4 GB freien Speicher. Leerzeichen sind möglich.</li>
 <li>Öffne den Unterordner <code>Nova-shell</code>. Für die Übernahme eines alten Profils lies zuerst den nächsten Abschnitt. Für eine leere Installation starte direkt <code>START.cmd</code>.</li>
 <li>Gib in Nova Shell <code>doctor</code> ein. Prüfe <code>executable</code>, <code>userdata</code> und <code>training_file</code>. Mit <code>exit</code> beendest du Nova Shell.</li>
 </ol>
 <p>Die Portable Edition benötigt für diesen Ablauf weder ein systemweites Python noch pip, MSI oder Administratorrechte. Der Ordner muss beschreibbar sein.</p>
-<h2 id="bestehendes-profil-einmalig-bernehmen">Bestehendes Profil einmalig übernehmen</h2>
-<p>Beende alle Nova-Prozesse. Starte im selben Windows-Konto vor dem ersten normalen Start der frischen R2-Kopie <code>IMPORT.cmd</code>. Prüfe Quelle und Ziel und bestätige mit <code>JA</code>. Das Skript kopiert den Ordner <code>%USERPROFILE%\.nova_shell_memory</code> nach <code>userdata\.nova_shell_memory</code>. Es lässt die Quelle unverändert und lehnt einen belegten Zielspeicher ab. Der frühere Shell-Verlauf und der getrennte Lens-Ordner gehören nicht zu diesem Import.</p>
-<h2 id="r2-sichern-oder-verschieben">R2 sichern oder verschieben</h2>
+<h2 id="von-portable-r2-bis-r9a-umziehen">Von Portable R2 bis R9a umziehen</h2>
+<p>Schließe alle Nova-Fenster und kopiere den gesamten Ordner <code>userdata</code> neben die neue START.cmd. Behalte das Original als Sicherung.</p>
+<h2 id="altes-windows-benutzerprofil-importieren">Altes Windows-Benutzerprofil importieren</h2>
+<p>Beende alle Nova-Prozesse. Starte im selben Windows-Konto vor dem ersten normalen Start der frischen R10-Kopie <code>IMPORT.cmd</code>. Prüfe Quelle und Ziel und bestätige mit <code>JA</code>. Das Skript kopiert den Ordner <code>%USERPROFILE%\.nova_shell_memory</code> nach <code>userdata\.nova_shell_memory</code>. Es lässt die Quelle unverändert und lehnt einen belegten Zielspeicher ab. Der frühere Shell-Verlauf und der getrennte Lens-Ordner gehören nicht zu diesem Import.</p>
+<h2 id="r10-sichern-oder-verschieben">R10 sichern oder verschieben</h2>
 <p>Beende Nova Shell und kopiere den gesamten Programmordner einschließlich <code>userdata</code>. Für eine Sicherung der persönlichen Nova-Daten kopiere <code>userdata</code> vollständig. Projektbezogene Dateien wie <code>.nova</code>, eigene Skripte und ausdrücklich gewählte Ausgabepfade separat sichern. Verteile nur eine saubere ZIP ohne eigene Daten, Protokolle oder Zugangsdaten.</p>
 <table><thead><tr>
 <th>Inhalt</th>
@@ -202,6 +206,10 @@
 <tr>
 <td>Evolutionszustand</td>
 <td><code>userdata\.nova_shell_memory\atheria_evolution_state.json</code></td>
+</tr>
+<tr>
+<td>Forschungsläufe</td>
+<td><code>userdata\.nova_shell_memory\discovery.sqlite3</code></td>
 </tr>
 <tr>
 <td>Vektorspeicher</td>
@@ -227,10 +235,11 @@
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
-<li class="wiki-toc-link"><a href="#windows-x64-portable-r6">Windows x64 Portable R6</a></li>
+<li class="wiki-toc-link"><a href="#windows-x64-portable-r10">Windows x64 Portable R10</a></li>
 <li class="wiki-toc-link"><a href="#erststart">Erststart</a></li>
-<li class="wiki-toc-link"><a href="#bestehendes-profil-einmalig-bernehmen">Bestehendes Profil einmalig übernehmen</a></li>
-<li class="wiki-toc-link"><a href="#r2-sichern-oder-verschieben">R2 sichern oder verschieben</a></li>
+<li class="wiki-toc-link"><a href="#von-portable-r2-bis-r9a-umziehen">Von Portable R2 bis R9a umziehen</a></li>
+<li class="wiki-toc-link"><a href="#altes-windows-benutzerprofil-importieren">Altes Windows-Benutzerprofil importieren</a></li>
+<li class="wiki-toc-link"><a href="#r10-sichern-oder-verschieben">R10 sichern oder verschieben</a></li>
 <li class="wiki-toc-link"><a href="#offline-funktionen-und-grenzen">Offline-Funktionen und Grenzen</a></li>
 </ul></div>
         </aside>

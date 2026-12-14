@@ -1,13 +1,21 @@
-# Nova Shell Portable 0.8.32 R2
+# Nova Shell Portable 0.8.32 R10
 
 **Eine lokale Laufzeit für Berechnungen, persistentes Wissen und kontinuierliche Signalauswertung**
 
-Ralf Krümmel · KR Research Labs · 13. Dezember 2026  
-Windows x64 · Release `v0.8.32-r2` · Dokumentationsstand R2
+Ralf Krümmel · KR Research Labs · 14. Dezember 2026  
+Windows x64 · Release `v0.8.32-r10` · Dokumentationsstand R10
 
-[Projekt](https://github.com/KR-Research-Labs/Nova-Shell-Portable) · [Release mit Prüfsummen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2) · [Installation](https://kr-research-labs.github.io/Nova-Shell-Portable/Installation.html) · [ALS-Tutorial](https://kr-research-labs.github.io/Nova-Shell-Portable/TutorialAtheriaALS.html)
+[Projekt](https://github.com/KR-Research-Labs/Nova-Shell-Portable) · [Release mit Prüfsummen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10) · [Installation](https://kr-research-labs.github.io/Nova-Shell-Portable/Installation.html) · [ALS-Tutorial](https://kr-research-labs.github.io/Nova-Shell-Portable/TutorialAtheriaALS.html)
 
-## Kurzfassung
+## Forschungszwischenstand R10
+
+R10 untersucht exakte Beziehungen und statistische Kandidaten getrennt. Für jede Entdeckung speichert Nova Shell die Trainingsobjekte und ihre Messwerte. Neue Beobachtungen prüft die Laufzeit gegen die gespeicherte Basis. Bei einer gezielten Suche reserviert sie vor der Modellwahl eine interne Prüfmenge. Umkehrungen derselben Formel können als getrennte Kandidaten erscheinen. Ein statistischer Zusammenhang allein belegt keine Kausalität.
+
+Die Linux-Prüfung umfasste 112 Tests und 200 zusätzliche synthetische Fälle. Bei 39 von 40 Geradenpaaren waren alle zurückgehaltenen Messpunkte mit mindestens einer Gruppe vereinbar. Im verbleibenden Fall blieb eine Beobachtung offen. Ein nativer Windows-Test von R10 steht aus.
+
+[Methoden und Grenzen](https://kr-research-labs.github.io/Nova-Shell-Portable/PortableR10.html) · [Aktuelles Testprotokoll](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/R10-Testprotokoll.txt)
+
+## Kurzfassung der Ausgangsversion R2
 
 Zwei Kopien derselben Software können auf dieselbe Frage unterschiedliche Antworten geben. Bei Nova Shell hängt das unter anderem davon ab, welche Ereignisse Atheria bereits verarbeitet hat. Wer einen Versuch auf einen anderen Rechner übertragen will, muss deshalb entscheiden, ob er nur die Software oder auch den bisherigen Wissensstand übertragen möchte.
 
@@ -245,7 +253,7 @@ Der Predictive Engine Shifter verarbeitet Telemetrie und kann eine Ausführungsu
 
 Bei der Kopplung von Mycelia und Atheria bewertet eine populationsbasierte Suche Kandidaten anhand definierter Kriterien. Die Bewertung kann Atheria-Metriken, Werkzeugerfolg und Prognosesignale einbeziehen. Ein höherer interner Fitnesswert ist zunächst ein Ergebnis für die gewählte Zielfunktion. Die Übertragbarkeit auf neue Aufgaben bleibt gesondert zu messen.
 
-## 8. Prüfung der Windows-Distribution
+## 8. Historische Prüfung der Windows-Distribution R2
 
 Die Versuche zur Paketverteilung und zum ALS-Dialog beantworten unterschiedliche Fragen. Die Windows-Versuche betreffen die Herkunft der Laufzeit und den Datentransfer. Die detaillierte Untersuchung der Dialograngfolge erfolgte mit dem Python-Quellcode unter Linux.
 
@@ -259,7 +267,7 @@ Die Versuche zur Paketverteilung und zum ALS-Dialog beantworten unterschiedliche
 
 Der Migrationstest verwendete die aktualisierte Vorgängerversion. Der anschließende Test der vollständigen R2-ZIP in einer frischen Sandbox wurde vom Betreiber als erfolgreich gemeldet. Ein physischer USB-Umzug, Langzeitbetrieb unter Last sowie unabhängige Messungen von Durchsatz, Erkennungsqualität und Fehlalarmrate stehen aus.
 
-### 8.1 Artefakte des Releases
+### 8.1 Archiv der R2-Artefakte
 
 | Datei | Zweck |
 | --- | --- |
@@ -286,7 +294,7 @@ Das Testskript prüft einen versionsgebundenen Hash. Nach einem Paketwechsel mü
 
 Portabilität ist keine Zugriffsbeschränkung. Nova Shell kann lokale Programme aufrufen und mit konfigurierten Diensten kommunizieren. Wer einen Betrieb ohne Netz nachweisen will, muss die Verbindung in der Testumgebung unterbinden. Für die Weitergabe an Dritte eignet sich die unveränderte Release-ZIP. Eine benutzte Kopie kann Trainingsdaten, Protokolle, Dialoge, Dateiinhalte und Zugangsdaten enthalten.
 
-## 9. Schlussfolgerung
+## 9. Schlussfolgerung für R2
 
 R2 bringt eine lokale Rechenumgebung und einen übertragbaren Wissensbestand in denselben Programmordner. Der praktisch wichtigste Unterschied zeigt sich bei der Wiederholung eines Versuchs. Eine leere Kopie prüft das Verhalten des ausgelieferten Systems. Eine Kopie mit gesicherter Historie prüft, wie frühere Ereignisse die nächste Entscheidung beeinflussen.
 
@@ -299,4 +307,4 @@ Der ALS-Versuch zeigt, warum beides benötigt wird. Eine Rückmeldung kann korre
 - [Lokale Antwortauswahl im Atheria-Provider](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova_shell.py#L4000-L4035)
 - [ALS-Metriken](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L853-L905), [Zyklus](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L1349-L1455) und [Dialog mit Feedback](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/nova/runtime/atheria_als.py#L1794-L2004)
 - [Testdaten für wiederholte Signale](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/tests/test_nova_shell.py#L2450-L2498) und [isolierter Feedback-Test](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/2f883137b35e098f0cdfff4e359430aea94e6961/tests/test_nova_shell.py#L2637-L2649)
-- [Paketstände](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/OFFLINE-PACKAGES.txt) und [Lizenzhinweise der mitgelieferten Komponenten](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r2/OFFLINE-LICENSES.txt)
+- [Paketstände](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/OFFLINE-PACKAGES.txt) und [Lizenzhinweise der mitgelieferten Komponenten](https://github.com/KR-Research-Labs/Nova-Shell-Portable/blob/v0.8.32-r10/OFFLINE-LICENSES.txt)

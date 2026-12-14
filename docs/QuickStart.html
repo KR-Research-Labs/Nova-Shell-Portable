@@ -24,6 +24,8 @@
 <h2>Einstieg</h2>
 <ul>
 <li><a class="wiki-nav-link" data-nav-href="Home.html" href="Home.html">Home</a></li>
+<li><a class="wiki-nav-link" data-nav-href="PortableR10.html" href="PortableR10.html">Forschung mit R10</a></li>
+<li><a class="wiki-nav-link" data-nav-href="BuildAndRelease.html" href="BuildAndRelease.html">Release und Prüfsummen</a></li>
 <li><a class="wiki-nav-link" data-nav-href="GermanLanguage.html" href="GermanLanguage.html">GermanLanguage</a></li>
 <li><a class="wiki-nav-link" data-nav-href="Dokumentation.html" href="Dokumentation.html">Dokumentation</a></li>
 <li><a class="wiki-nav-link active" data-nav-href="QuickStart.html" href="QuickStart.html">QuickStart</a></li>
@@ -171,8 +173,12 @@
       <div class="wiki-layout">
         <article class="wiki-article">
           <h1 id="schnellstart-f-r-windows-x64">Schnellstart für Windows x64</h1>
-<p><strong>Portable R6</strong> · <a href="PortableR6.html">Fakten, Vergleiche und Mehrzeileneingabe</a>. Ältere Downloadlinks führen zu R2.</p>
-<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip">Archivdownload R2</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
+<p><strong>Portable R10</strong> · <a href="PortableR10.html">Hypothesen, Gegenproben und Rechenwege</a>. Forschungszwischenstand für Windows x64.</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r10/Nova-shell-0.8.32-Windows-x64-Portable-R10.zip">Windows-ZIP R10</a> · <a href="QuickStart.html">Schnellstart</a> · <a href="Installation.html">Installation und Umzug</a> · <a href="BuildAndRelease.html">Release und Prüfsummen</a></p>
+<h2 id="modellpr-fung-mit-r10">Modellprüfung mit R10</h2>
+<p><a href="PortableR10.html">Modellwahl, Grenzen und Befehlsdateien</a> · <a href="BuildAndRelease.html">Download und Prüfstand</a></p>
+<p>Mit <code>atheria discover</code> speicherst du einen Ausgangslauf. Ergänze danach neue Objekte. Mit <code>mycelia validate</code> prüfst du die gespeicherten Modelle. <code>atheria summary</code> fasst den letzten Lauf zusammen. Die Befehle erwarten jeweils den Klassennamen.</p>
+<p>Die Dateien im Ordner R10-Test bilden zwei getrennte Versuche. Verwende zuerst 01 und dann 02 für Messserie B oder zuerst 03 und dann 04 für die symbolische Suche. Öffne jede Textdatei einzeln, kopiere ihren Inhalt und tippe in Nova Shell <code>paste</code>. Kontrolliere die Vorschau und bestätige mit <code>alle</code>. Die Tests ergänzen dein Profil um synthetische Fakten.</p>
 <p>Entpacke die Windows-ZIP und öffne <code>START.cmd</code> per Doppelklick. Für die lokalen Beispiele sind Python, Torch CPU, GCC und Zig/WASI enthalten. Befehle wie <code>doctor</code>, <code>py</code>, <code>atheria</code> und <code>ns.graph</code> gibst du in Nova Shell ein. PowerShell-Beispiele mit <code>.\START.cmd</code> starten im entpackten Ordner.</p>
 <h2 id="lokale-cpu-pr-fen">Lokale CPU prüfen</h2>
 <p>Gib diese Zeilen in der gestarteten Nova Shell einzeln ein.</p>
@@ -197,6 +203,7 @@ atheria chat Wie lautet der Testcode?</code></pre>
         </article>
         <aside class="wiki-toc">
           <div class="wiki-toc-card"><h2>On this page</h2><ul>
+<li class="wiki-toc-link"><a href="#modellpr-fung-mit-r10">Modellprüfung mit R10</a></li>
 <li class="wiki-toc-link"><a href="#lokale-cpu-pr-fen">Lokale CPU prüfen</a></li>
 <li class="wiki-toc-link"><a href="#ein-programm-pr-fen">Ein Programm prüfen</a></li>
 <li class="wiki-toc-link"><a href="#optional-einen-eintrag-speichern">Optional einen Eintrag speichern</a></li>
