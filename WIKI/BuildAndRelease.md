@@ -1,5 +1,7 @@
 # Nova Shell Portable 0.8.32 R12 für Windows x64
 
+[Desktop 0.9.4 für Windows – MSI, Netzwerkmodi und Updates](./Desktop.md)
+
 [Release auf GitHub](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r12) · [Installation](./Installation.md) · [Dimensionsanalyse](./PortableR12.md)
 
 ## Downloads

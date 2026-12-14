@@ -1,5 +1,7 @@
 # Schnellstart für Windows x64
 
+[Desktop 0.9.4 für Windows – MSI, Netzwerkmodi und Updates](./Desktop.md)
+
 [Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md) · [Dimensionsanalyse](./PortableR12.md) · [Potenzgruppen](./PortableR11.md)
 
 [Windows-ZIP R12](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-shell-0.8.32-Windows-x64-Portable-R12.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)

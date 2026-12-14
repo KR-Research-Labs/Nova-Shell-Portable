@@ -2,6 +2,8 @@
 
 [Windows-ZIP R12](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Nova-shell-0.8.32-Windows-x64-Portable-R12.zip) · [Release](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r12) · [Online-Wiki](https://kr-research-labs.github.io/Nova-Shell-Portable/)
 
+**Windows mit MSI** · [Nova Shell Desktop 0.9.4](WIKI/Desktop.md) enthält die Runtime 0.8.32 R12. Die [Online-Anleitung](https://kr-research-labs.github.io/Nova-Shell-Portable/Desktop.html) erklärt den ersten Start, Internetzugriff für Agenten, Sicherungen und Updates. Der ZIP-Link oben gehört zur Portable-Ausgabe.
+
 **Release R12** · Die lokale Formelsuche prüft Dimensionskonflikte. Die Populationserkennung aus R11 schätzt gemischte Potenzgesetze. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Der vollständige Selbsttest in der Windows Sandbox bestand alle 26 Prüfbereiche, darunter 126 automatisierte Tests in zwölf Testsuiten.
 
 [Forschungsbericht R9 bis R12](WIKI/ForschungsberichtR9R12.md) · [Online lesen](https://kr-research-labs.github.io/Nova-Shell-Portable/ForschungsberichtR9R12.html) · [Versuchsdaten](Research-R9-R12) · [R12](WIKI/PortableR12.md) · [R11](WIKI/PortableR11.md)

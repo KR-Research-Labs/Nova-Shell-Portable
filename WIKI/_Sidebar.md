@@ -3,6 +3,7 @@
 ## Einstieg
 
 - [Home](./Home.md)
+- [Desktop 0.9.4 für Windows](./Desktop.md)
 - [Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md)
 - [R12 · Dimensionsanalyse](./PortableR12.md)
 - [R11 · Potenzgruppen](./PortableR11.md)

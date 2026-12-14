@@ -1,5 +1,7 @@
 # Installation und Umzug
 
+[Desktop 0.9.4 für Windows – MSI, Netzwerkmodi und Updates](./Desktop.md)
+
 [Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md) · [Dimensionsanalyse](./PortableR12.md) · [Potenzgruppen](./PortableR11.md)
 
 ## Windows x64 Portable R12

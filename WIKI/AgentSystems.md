@@ -1,4 +1,6 @@
 # Agent Systems
+[Desktop 0.9.4 für Windows – MSI, Netzwerkmodi und Updates](./Desktop.md)
+
 
 ## Zweck
 
