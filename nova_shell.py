@@ -6354,7 +6354,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R9",
+            "portable_revision": "R9a",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6384,7 +6384,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R9 | Fakten und Kontext",
+            "Portable R9a | Fakten und Kontext",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",

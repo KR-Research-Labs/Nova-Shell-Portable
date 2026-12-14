@@ -46,3 +46,9 @@ class PasteRegression(unittest.TestCase):
                              ['atheria chat Test?', 'atheria '+following])
 
 del _Base
+
+
+def check():
+    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(PasteRegression))
+    if not result.wasSuccessful():
+        raise RuntimeError("R9a Eingabetest fehlgeschlagen")

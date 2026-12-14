@@ -1,6 +1,6 @@
-# Windows x64 Portable R9
+# Windows x64 Portable R9a
 
-NOVA-SHELL 0.8.32  |  PORTABLE R9  |  WINDOWS x64
+NOVA-SHELL 0.8.32  |  PORTABLE R9a  |  WINDOWS x64
 
 1. ZIP vollständig in einen kurzen, beschreibbaren Ordner entpacken.
 2. Im entpackten Ordner Nova-shell die Datei START.cmd doppelklicken.
@@ -37,7 +37,7 @@ enthaltenen Zig/Clang-Compiler und WASI Preview 1 ohne C++-Exceptions.
 Das erste Kompilieren kann länger dauern. Ein als fehlend gemeldetes
 emcc oder MSVC cl in doctor betrifft alternative Compiler.
 
-PORTABLE R9  |  Daten und Umzug
+PORTABLE R9a  |  Daten und Umzug
 
 Für eine leere Installation START.cmd starten. Der Ordner userdata wird
 automatisch angelegt. doctor zeigt userdata und training_file an.
@@ -55,9 +55,9 @@ Treiber, temporäre Dateien und eigene Skripte können andere Orte nutzen.
 Diese Edition erzwingt keine Dateisystem- oder Netzwerksperre.
 
 Update von Portable R2 bis R8
-R9 in einen neuen Ordner entpacken. Alle Nova-Fenster schließen.
+R9a in einen neuen Ordner entpacken. Alle Nova-Fenster schließen.
 Für den Umzug den eigenen Ordner userdata aus R2 bis R8 vor dem ersten Start
-in den frischen R9-Ordner neben START.cmd kopieren. Altversion als Sicherung
+in den frischen R9a-Ordner neben START.cmd kopieren. Altversion als Sicherung
 behalten. Für vergleichbare Ergebnisse eine neue Population erstellen.
 Details und Grenzen stehen in RELEASE.md.
 
@@ -80,6 +80,6 @@ Paketstände in OFFLINE-PACKAGES.txt und Eingangsprüfsummen in
 OFFLINE-SOURCES.sha256. Hinweise zu Drittsoftware in OFFLINE-LICENSES.txt.
 
 Prüfstatus dieser Auslieferung
-Die Windows-Laufzeit und Toolchains stammen aus R2. Der R9-Test lief
+Die Windows-Laufzeit und Toolchains stammen aus R2. Der R9a-Test lief
 unter Linux mit Python 3.12 und Torch CPU. Windows-Test ausstehend.
-SELBSTTEST.cmd prüft zusätzlich die Fälle von R3 bis R9 in temporären Testprofilen.
+SELBSTTEST.cmd prüft zusätzlich die Fälle von R3 bis R9a in temporären Testprofilen.

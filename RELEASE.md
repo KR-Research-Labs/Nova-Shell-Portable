@@ -1,8 +1,10 @@
-# Nova Shell Portable 0.8.32 R9 für Windows x64
+# Nova Shell Portable 0.8.32 R9a für Windows x64
 
-## R9 – Beziehungen entdecken und prüfen
+R9a enthält den Eingabefix. START.cmd --check testet auch gemischte Blöcke mit chat und derive. R9a-Weberei.txt enthält nur Befehle für ein frisches Testprofil. Die Trainingsbefehle ändern den Wissensspeicher.
 
-R9 vergleicht numerische Eigenschaften innerhalb einer expliziten Klasse. Die Befehle funktionieren offline. Atheria stellt die Fakten bereit. Die Mycelia-Laufzeit verwendet eine deterministische mathematische Auswertung. Die Fitness einer Agentenpopulation entscheidet dabei nicht über die Gültigkeit einer Gleichung. Die Befehle `discover`, `validate` und `history` sind über beide Namen verfügbar.
+## R9a – Beziehungen entdecken und prüfen
+
+R9a vergleicht numerische Eigenschaften innerhalb einer expliziten Klasse. Die Befehle funktionieren offline. Atheria stellt die Fakten bereit. Die Mycelia-Laufzeit verwendet eine deterministische mathematische Auswertung. Die Fitness einer Agentenpopulation entscheidet dabei nicht über die Gültigkeit einer Gleichung. Die Befehle `discover`, `validate` und `history` sind über beide Namen verfügbar.
 
 Die Testblöcke in R9-Test.txt rekonstruieren die Weberei und die Gegenprobe auf einem frischen Profil. Wer die drei Webstühle aus R8 schon besitzt, überspringt das Training. Eine Gegenprobe mit neuen Objekten erst nach dem ersten Aufruf von `discover` einfügen. Am besten dafür ein Testprofil verwenden.
 
@@ -42,7 +44,7 @@ Der neue Quotient beträgt 195 Gramm je Stück. Damit ist die Aussage für alle 
 * `candidate` gilt für eine exakte Übereinstimmung innerhalb der erfassten Stichprobe. `counterexamples` markiert abweichende Objekte bei einer strikten Mehrheit mit mindestens drei verschiedenen x-Werten. Die automatische Suche prüft keine beliebigen Formeln. Bei Messrauschen können exakte Regeln fehlen.
 * `associations` zeigt den Pearson-Korrelationskoeffizienten sowie die Ordnung von y und, bei Nennern ungleich null, von y/x nach steigendem x. Korrelation und monotone Verläufe beschreiben die Stichprobe. Sie belegen keine Kausalität.
 * `validate` bewertet die gespeicherten Kandidaten ohne erneutes Anpassen. `no_new_data` meldet fehlende neue Objekte, `supported_on_new_data` eine Übereinstimmung und `falsified` eine Widerlegung. Geänderte Ausgangsdaten, unvollständige Angaben und undefinierte Quotienten können `inconclusive` ergeben. Ein beobachteter Gegenbeleg hat Vorrang. Bei linearen Modellen stehen Vorhersage und Messung unter `predictions`.
-* Neue Namen allein garantieren keine unabhängige Stichprobe. Deshalb bleibt `independent_validation` auf false. Dokumentiere die Herkunft neuer Daten separat. R9 fügt abgeleitete Aussagen nicht automatisch dem Training hinzu.
+* Neue Namen allein garantieren keine unabhängige Stichprobe. Deshalb bleibt `independent_validation` auf false. Dokumentiere die Herkunft neuer Daten separat. R9a fügt abgeleitete Aussagen nicht automatisch dem Training hinzu.
 * Die lokale Datei `userdata/.nova_shell_memory/discovery.sqlite3` enthält die Laufhistorie mit Messwerten, Namen und UTC-Zeitstempeln. Sie gehört zusammen mit dem Trainingsprofil in die Sicherung. Jede Entdeckung und jede Prüfung erzeugt einen neuen Eintrag.
 
 ### Rechnungen und Einheiten
@@ -69,7 +71,7 @@ atheria explain Ist die Energie von Puffer 500 Wh?
 
 Die Gruppe enthält zwei Einträge. Zusammen speichern sie 1,5 kWh, im Mittel 0,75 kWh. Zelle hat den doppelten Wert von Puffer. Umrechnungen verwenden rationale Zahlen, damit ein Rundungsfehler keine Widerlegung auslöst. Nicht endliche Dezimalbrüche können als Brüche erscheinen.
 
-* **Gruppen** nutzen die Eigenschaften Typ, Klasse oder Objekttyp. Verwende möglichst den Singular. R9 erkennt eine Auswahl regelmäßiger deutscher Pluralformen. Bei einem fehlenden Messwert, konkurrierenden Werten oder einer abweichenden Gruppengröße bleibt das Ergebnis offen. Gleichstände bei Minima und Maxima zeigen alle Gewinner.
+* **Gruppen** nutzen die Eigenschaften Typ, Klasse oder Objekttyp. Verwende möglichst den Singular. R9a erkennt eine Auswahl regelmäßiger deutscher Pluralformen. Bei einem fehlenden Messwert, konkurrierenden Werten oder einer abweichenden Gruppengröße bleibt das Ergebnis offen. Gleichstände bei Minima und Maxima zeigen alle Gewinner.
 * **Abfragen** unterstützen unter anderem „Summe“, „Mittelwert“, „Minimum“, „Maximum“, „Verhältnis“ und „Wie viele“. Ausgeschriebene ganze Zahlen von null bis neunundneunzig werden in Mengenfragen mit „Hat …?“ erkannt. Die Grammatik hat Grenzen. Bei eigenen Merkmalen sind explizite Eigenschaftsnamen am zuverlässigsten.
 * **Einheiten** unterscheiden Groß- und Kleinschreibung. Längen, Massen, Zeiten, Frequenzen, Flächen, Energie und weitere lineare Größen sind in nova/quantities.py hinterlegt. Bei Differenzen gilt die Einheit des zuerst genannten Objekts, in Gruppen die des alphabetisch ersten Mitglieds. Unbekannte Einheiten sind nur bei identischer Schreibweise vergleichbar. Temperaturumrechnung und beliebige zusammengesetzte Einheiten fehlen.
 * **Grenzen** betreffen den erfassten Datenbestand. Das System prüft weder Vollständigkeit noch Richtigkeit der Trainingsdaten. Ein bestätigter Wert gilt für die gespeicherten Angaben. Ein Größenvergleich benötigt eine eindeutige Eigenschaft. Bei mehrdeutigen Angaben präzisiere die Frage.
@@ -97,25 +99,24 @@ Der Abstand beträgt 29 Kalenderjahre. Die letzte Aussage wird bestätigt. Ohne 
 
 ## Start und Update
 
-Entpacke die Vollversion in einen neuen, beschreibbaren Ordner. Schließe vor dem Umzug alle Nova-Prozesse. Kopiere den vollständigen Ordner `userdata` aus R8 neben die neue `START.cmd`. Behalte den alten Ordner als Sicherung. Übertrage eigene Projektdateien separat. Starte `START.cmd --check` in der Windows-Eingabeaufforderung, danach `START.cmd`. In Nova Shell zeigt `doctor json` die Revision R9 an.
+Entpacke die Vollversion in einen neuen, beschreibbaren Ordner. Schließe vor dem Umzug alle Nova-Prozesse. Kopiere den vollständigen Ordner `userdata` aus R8 neben die neue `START.cmd`. Behalte den alten Ordner als Sicherung. Übertrage eigene Projektdateien separat. Starte `START.cmd --check` in der Windows-Eingabeaufforderung, danach `START.cmd`. In Nova Shell zeigt `doctor json` die Revision R9a an.
 
-Alternativ kannst du den Patch auf eine Kopie der unveränderten R8 anwenden. Entpacke die Patch-ZIP in den übergeordneten Ordner von `Nova-shell`. Die vorhandenen Programmdateien ersetzen. `userdata` ist im Patch nicht enthalten. Bei einem eigenen Test in der Windows Sandbox die Daten vor dem Schließen sichern.
 
 ## Mehrere Befehle einfügen
 
-Kopiere den gesamten Block im Browser. Tippe danach in Nova Shell von Hand `paste` und drücke Enter. Windows muss die Zwischenablage in der jeweiligen Sitzung bereitstellen. R9 liest nur auf diese ausdrückliche Eingabe hin den Unicode-Text aus. Prüfe die nummerierte Vorschau. Die Befehle können Code ausführen.
+Kopiere den gesamten Block im Browser. Tippe danach in Nova Shell von Hand `paste` und drücke Enter. Windows muss die Zwischenablage in der jeweiligen Sitzung bereitstellen. R9a liest nur auf diese ausdrückliche Eingabe hin den Unicode-Text aus. Prüfe die nummerierte Vorschau. Die Befehle können Code ausführen.
 
 - Enter führt den jeweils nächsten Befehl aus.
 - `alle` führt den Rest nacheinander aus. Ein gemeldeter Shell-Fehler verwirft den verbliebenen Block.
 - `q` oder Strg+C verwirft den Rest.
 - `paste text` sammelt manuell eingefügte Zeilen bis zu einer eigenen Zeile mit `.end`. Leere Zeilen werden übersprungen. Eingerückte Fortsetzungen von Python-Befehlen bleiben zusammen.
-- Bei normalem Einfügen per Strg+V entscheidet der Konsolenhost über Zeilenumbrüche. R9 kann direkt aneinandergeklebte, einfache Fragen wie `atheria chat A?atheria chat B?` erkennen. Für gemischte Befehle und Zitate verwende `paste`.
+- Bei normalem Einfügen per Strg+V entscheidet der Konsolenhost über Zeilenumbrüche. R9a kann direkt aneinandergeklebte, einfache Fragen wie `atheria chat A?atheria chat B?` erkennen. Für gemischte Befehle und Zitate verwende `paste`.
 
-Im separaten Sandbox-Paket startet `R9-Offline.cmd` ohne Netzwerk und ohne Umleitung der Zwischenablage. `R9-Offline-Zwischenablage.cmd` erlaubt Host und Gast den Austausch über die Zwischenablage, lässt das Netzwerk abgeschaltet und bindet den Eingabeordner schreibgeschützt ein.
+Im separaten Sandbox-Paket startet `R9a-Offline.cmd` ohne Netzwerk und ohne Umleitung der Zwischenablage. `R9a-Offline-Zwischenablage.cmd` erlaubt Host und Gast den Austausch über die Zwischenablage, lässt das Netzwerk abgeschaltet und bindet den Eingabeordner schreibgeschützt ein.
 
 ## Fakten anzeigen und abfragen
 
-`atheria facts` listet die erkannten Fakten mit Entität, Eigenschaft, Wert, Typ und Quellfrage. `atheria facts Jikji` grenzt die Anzeige ein. R9 bildet den Index beim Laden und nach dem Training aus den QA-Daten. Er benötigt keine separate Datenbank. Die allgemeine assoziative Suche aus R5 bleibt für andere Fragen aktiv.
+`atheria facts` listet die erkannten Fakten mit Entität, Eigenschaft, Wert, Typ und Quellfrage. `atheria facts Jikji` grenzt die Anzeige ein. R9a bildet den Index beim Laden und nach dem Training aus den QA-Daten. Er benötigt keine separate Datenbank. Die allgemeine assoziative Suche aus R5 bleibt für andere Fragen aktiv.
 
 Die Datei `R6-Test.txt` enthält den historischen Test. Bei einem übernommenen Profil mit den sechs Buchdruck-Einträgen den Trainingsblock überspringen. Im Beispiel ist das Datum der Gutenberg-Bibel nur ungefähr angegeben. Bei der Differenz bleibt diese Unsicherheit erhalten. Angaben zur Zusammenstellung eines Textes belegen nicht, wer ihn gedruckt hat.
 
@@ -132,7 +133,7 @@ atheria explain Differenz im Takt zwischen Pylon und Esker
 atheria chat Ist der Takt von Pylon 40 MHz?
 ```
 
-Die Differenz beträgt 55 MHz. R9 kann auch zwischen MHz und kHz umrechnen. Widersprüchliche Werte für dieselbe Eigenschaft erfordern eine Klärung.
+Die Differenz beträgt 55 MHz. R9a kann auch zwischen MHz und kHz umrechnen. Widersprüchliche Werte für dieselbe Eigenschaft erfordern eine Klärung.
 
 ```text
 atheria train qa --question "Wann wurde Aster gegründet?" --answer "1942"
@@ -147,4 +148,4 @@ Die beiden Namen und Jahreszahlen sind fiktive Testdaten. Die Differenz beträgt
 
 Bei der Faktensuche steht `retrieval_mode` auf `fact_graph`. Unter `evidence` zeigt `atheria explain` die verwendeten Einträge. `calculation` enthält gegebenenfalls den Rechenweg. Der Wert `score` kennzeichnet bei Fakten die Annahme der Antwort. Er ist kein Maß für die historische Wahrheit. Ein Widerspruch bezieht sich auf den lokalen Wissensbestand. Die Daten werden nicht im Internet überprüft.
 
-Die Spracherkennung beruht auf begrenzten Satzmustern, vor allem auf Deutsch. Freie Formulierungen, mehrdeutige Namen, zusammengesetzte Fragen und nicht erfasste Beziehungen können scheitern. Ein Vergleich ohne ausdrücklich genannte Werke gilt nur innerhalb der erfassten Gruppe. Aus einem Stadtnamen leitet R9 ohne passenden Eintrag kein Land ab. Jahresrechnungen beziehen sich auf Jahreszahlen, nicht auf exakte Tagesabstände. Das Paket enthält kein generatives Sprachmodell.
+Die Spracherkennung beruht auf begrenzten Satzmustern, vor allem auf Deutsch. Freie Formulierungen, mehrdeutige Namen, zusammengesetzte Fragen und nicht erfasste Beziehungen können scheitern. Ein Vergleich ohne ausdrücklich genannte Werke gilt nur innerhalb der erfassten Gruppe. Aus einem Stadtnamen leitet R9a ohne passenden Eintrag kein Land ab. Jahresrechnungen beziehen sich auf Jahreszahlen, nicht auf exakte Tagesabstände. Das Paket enthält kein generatives Sprachmodell.
