@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from nova.relevance import content_metrics, words
+
 import contextlib
 import copy
 import hashlib
@@ -671,39 +673,36 @@ class MyceliaRuntime:
         error_text: str,
         memory_hits: list[dict[str, Any]],
         atheria_hits: list[dict[str, Any]],
+        abstained: bool = False,
     ) -> dict[str, Any]:
         population = self.get_population(population_name)
         member = self.get_member(member_id)
         if population is None or member is None:
             raise KeyError(population_name if population is None else member_id)
-        goal_tokens = _tokenize(" ".join([population.goal, task_input]))
-        output_tokens = _tokenize(output_text)
-        overlap = _jaccard(goal_tokens, output_tokens)
-        success = 1.0 if not error_text else 0.0
-        richness = min(1.0, len(output_tokens) / 80.0)
-        diversity = min(1.0, len(set(output_tokens)) / max(1.0, len(output_tokens)))
+        success = float(not error_text)
+        overlap, diversity, atheria_alignment = content_metrics(output_text, task_input, atheria_hits)
+        eligible = bool(success and not abstained and (overlap or atheria_alignment))
+        richness = min(1.0, len(set(words(output_text))) / 80.0)
         memory_alignment = 0.0
-        if memory_hits:
-            memory_alignment = max(0.0, min(1.0, (float(memory_hits[0].get("score") or 0.0) + 1.0) / 2.0))
-        atheria_alignment = 0.0
-        if atheria_hits:
-            atheria_alignment = max(0.0, min(1.0, float(atheria_hits[0].get("score") or 0.0)))
+        if eligible and memory_hits:
+            memory_alignment = _jaccard(_tokenize(output_text), _tokenize(str(memory_hits[0].get("text") or "")))
+        if not eligible:
+            overlap = diversity = richness = atheria_alignment = 0.0
         module_bonus = min(1.0, (len(member.assigned_modules.get("tools", [])) + len(member.assigned_modules.get("sensors", []))) / 4.0) * 0.08
         caution_bonus = 0.04 if member.genome.traits.get("caution_bias", 0.0) >= 0.55 and not error_text else 0.0
+        if not eligible:
+            module_bonus = caution_bonus = 0.0
+        relevance = max(overlap, atheria_alignment)
         score = (
-            0.38 * success
-            + 0.22 * overlap
-            + 0.14 * richness
-            + 0.06 * diversity
-            + 0.10 * memory_alignment
-            + 0.10 * atheria_alignment
-            + module_bonus
-            + caution_bonus
+            0.70 * relevance + 0.06 * richness + 0.06 * diversity
+            + 0.06 * memory_alignment + module_bonus + caution_bonus
         )
-        score = max(0.0, min(1.0, score))
         return {
-            "fitness": round(score, 6),
+            "fitness": round(min(1.0, score), 6),
             "metrics": {
+                "scoring_version": 3,
+                "abstained": float(abstained),
+                "eligible": float(eligible),
                 "success": round(success, 6),
                 "goal_overlap": round(overlap, 6),
                 "richness": round(richness, 6),

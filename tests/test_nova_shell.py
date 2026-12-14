@@ -63,6 +63,11 @@ class NovaShellTests(unittest.TestCase):
         self._temp_home = tempfile.TemporaryDirectory()
         self._home_patcher = patch("nova_shell.Path.home", return_value=Path(self._temp_home.name))
         self._home_patcher.start()
+        # Portable builds resolve userdata independently of Path.home().
+        data = Path(self._temp_home.name) / "userdata"
+        memory = data / ".nova_shell_memory"
+        self.enterContext(patch.multiple("nova_shell", DATA=data, MEMORY=memory, LENS=data / ".nova_lens"))
+        self.enterContext(patch("nova_shell.NovaVectorMemory.DEFAULT_PATH", memory / "vector_memory.db"))
         self.shell = NovaShell()
 
     def tearDown(self) -> None:
@@ -2256,7 +2261,7 @@ if len(files_lines) == 2:
     def test_atheria_runtime_persists_hyperbolic_embeddings(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            with patch("nova_shell.Path.home", return_value=tmp_path):
+            with patch("nova_shell.Path.home", return_value=tmp_path), patch("nova_shell.MEMORY", tmp_path / ".nova_shell_memory"):
                 runtime = NovaAtheriaRuntime({}, tmp_path)
                 inserted = runtime.train_rows([("What is Nova-shell?", "product", "A unified runtime.")])
 
@@ -2270,7 +2275,7 @@ if len(files_lines) == 2:
     def test_atheria_runtime_migrates_legacy_rows_to_hyperbolic_embeddings(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            with patch("nova_shell.Path.home", return_value=tmp_path):
+            with patch("nova_shell.Path.home", return_value=tmp_path), patch("nova_shell.MEMORY", tmp_path / ".nova_shell_memory"):
                 store = tmp_path / ".nova_shell_memory" / "atheria_training.json"
                 store.parent.mkdir(parents=True, exist_ok=True)
                 store.write_text(
@@ -2297,7 +2302,7 @@ if len(files_lines) == 2:
     def test_atheria_runtime_search_uses_poincare_hyperbolic_retrieval(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            with patch("nova_shell.Path.home", return_value=tmp_path):
+            with patch("nova_shell.Path.home", return_value=tmp_path), patch("nova_shell.MEMORY", tmp_path / ".nova_shell_memory"):
                 runtime = NovaAtheriaRuntime({}, tmp_path)
                 runtime.train_rows(
                     [
@@ -2317,7 +2322,7 @@ if len(files_lines) == 2:
     def test_atheria_runtime_evolution_plan_and_apply_persist_state(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            with patch("nova_shell.Path.home", return_value=tmp_path):
+            with patch("nova_shell.Path.home", return_value=tmp_path), patch("nova_shell.MEMORY", tmp_path / ".nova_shell_memory"):
                 runtime = NovaAtheriaRuntime({}, tmp_path)
                 report = {
                     "summary": "Edge AI and local inference demand rise while GPU supply chain pressure grows.",

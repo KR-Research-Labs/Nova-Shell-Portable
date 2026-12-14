@@ -45,6 +45,11 @@ from enum import Enum
 from multiprocessing import shared_memory
 from pathlib import Path
 from portable_data import DATA, MEMORY, LENS
+from contextvars import ContextVar
+from nova.relevance import evidence
+
+# Keep member instructions and recalled context out of the retrieval query.
+_MYCL_TASK: ContextVar[str | None] = ContextVar("mycelia_task", default=None)
 from typing import Any, Callable, Iterable
 
 
@@ -3370,23 +3375,6 @@ class NovaAtheriaRuntime:
     def _tokenize(self, text: str) -> list[str]:
         return [token for token in re.findall(r"[A-Za-z0-9_\-\u00C0-\u024F]+", text.lower()) if token]
 
-    def _lexical_support(self, query: str, row: dict[str, Any]) -> float:
-        lowered_query = query.lower()
-        haystack = f"{row.get('question', '')} {row.get('category', '')} {row.get('answer', '')}".strip()
-        lowered_haystack = haystack.lower()
-        query_tokens = set(self._tokenize(query))
-        haystack_tokens = set(self._tokenize(haystack))
-        overlap = len(query_tokens.intersection(haystack_tokens))
-        score = float(overlap) / max(1.0, float(len(query_tokens) or 1))
-        if row.get("question", "").lower() in lowered_query:
-            score += 0.45
-        if lowered_query and lowered_query in lowered_haystack:
-            score += 0.7
-        if row.get("category", "").lower() in lowered_query:
-            score += 0.18
-        score += min(0.16, max(0.0, len(row.get("answer", "")) / 2400.0))
-        return min(1.0, max(0.0, score))
-
     def search_training(self, query: str, *, limit: int = 4) -> list[dict[str, Any]]:
         query_text = str(query).strip()
         if not query_text:
@@ -3394,6 +3382,9 @@ class NovaAtheriaRuntime:
         query_vector = self._embed_text_hyperbolic(query_text)
         scored: list[dict[str, Any]] = []
         for row in self._loaded_training:
+            match = evidence(query_text, row["question"], row["category"], row["answer"])
+            if not match.exact and match.matches < match.required:
+                continue
             dims = int(row.get("embedding_dims") or self._poincare_dims())
             vector = self._normalize_embedding(row.get("embedding"), dims=dims)
             if vector is None:
@@ -3409,12 +3400,13 @@ class NovaAtheriaRuntime:
                 self._save_training_rows()
             hyper_distance = self._poincare_distance(query_vector, vector)
             hyper_similarity = 1.0 / (1.0 + hyper_distance)
-            lexical_support = self._lexical_support(query_text, row)
-            score = 0.82 * hyper_similarity + 0.18 * lexical_support
-            if score < 0.34 and lexical_support <= 0.0:
-                continue
+            lexical_support = match.support
+            score = 1.0 if match.exact else 0.82 * hyper_similarity + 0.18 * lexical_support
             scored.append(
                 {
+                    "exact": match.exact,
+                    "matched_terms": match.matches,
+                    "required_terms": match.required,
                     "question": str(row["question"]),
                     "category": str(row["category"]),
                     "answer": str(row["answer"]),
@@ -4002,7 +3994,8 @@ class NovaAtheriaRuntime:
         module = self._load_atheria_module()
         query_tensor = module._fold_vector_from_text(prompt, dims=int(core.holographic_field.pattern.numel()))
         field_result = core.field_query(query_tensor, top_k=4)
-        retrieved = self.search_training(prompt, limit=4)
+        task = _MYCL_TASK.get()
+        retrieved = self.search_training(prompt if task is None else task, limit=4)
         dashboard = core.dashboard_snapshot()
         top_matches = list(field_result.get("top_matches") or [])
         resonance_labels = [str(item.get("label")) for item in top_matches if isinstance(item, dict) and item.get("label")]
@@ -4017,7 +4010,7 @@ class NovaAtheriaRuntime:
         else:
             lines = [
                 "Ich habe dazu noch kein direkt trainiertes Wissen in meinem Atheria-Speicher.",
-                "Trainiere mich mit `atheria train ...` oder stelle mir eine Frage zu bereits ingesstierten Inhalten.",
+                "Trainiere mich mit `atheria train ...` oder stelle mir eine Frage zu bereits gespeicherten Inhalten.",
             ]
         resonance_text = ", ".join(resonance_labels[:4]) or "keine stabile Resonanz"
         lines.extend(
@@ -4030,14 +4023,15 @@ class NovaAtheriaRuntime:
                 f"- Temperatur: {dashboard.get('system_temperature', 'unknown')}",
             ]
         )
-        if system_prompt.strip():
-            lines.extend(["", f"Systemfokus: {system_prompt.strip()[:400]}"])
+
         text = "\n".join(lines).strip()
         return {
             "provider": "atheria",
             "model": model,
             "text": text,
             "retrieved": retrieved,
+            "abstained": not retrieved,
+            "primary_answer": primary if retrieved else "",
             "field_result": field_result,
             "dashboard": {
                 "phase": dashboard.get("phase"),
@@ -6174,6 +6168,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
+            "portable_revision": "R3",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6203,6 +6198,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
+            "Portable R3 | Retrieval und Fitness v3",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",
@@ -10301,23 +10297,32 @@ class NovaShell:
                     memory_hits=memory_hits,
                     sensor_rows=sensor_rows,
                 )
-                result, assignment = self._run_mycelia_member(
-                    member.member_id,
-                    member_input,
-                    execution_id=execution_id,
-                    step_index=index,
-                    swarm=swarm,
-                )
+                task_query = input_text.strip() or enriched_input
+                token = _MYCL_TASK.set(task_query)
+                try:
+                    result, assignment = self._run_mycelia_member(
+                        member.member_id,
+                        member_input,
+                        execution_id=execution_id,
+                        step_index=index,
+                        swarm=swarm,
+                    )
+                finally:
+                    _MYCL_TASK.reset(token)
                 assignments.append({**assignment, "member_id": member.member_id, "modules": module_plan})
                 output_text = result.output.strip()
-                atheria_hits = self.atheria.search_training(" ".join([population.goal, output_text]), limit=3)
+                data = result.data if isinstance(result.data, dict) else {}
+                abstained = bool(data.get("abstained")) or output_text.startswith("Ich habe dazu noch kein direkt trainiertes Wissen")
+                answer = str(data.get("primary_answer", output_text)).strip()
+                atheria_hits = self.atheria.search_training(task_query, limit=3)
                 score_payload = self.mycelia.score_execution(
                     population_name,
                     member.member_id,
-                    task_input=enriched_input,
-                    output_text=output_text,
+                    task_input=task_query,
+                    output_text=answer,
                     error_text=result.error or "",
                     memory_hits=memory_hits,
+                    abstained=abstained,
                     atheria_hits=atheria_hits,
                 )
                 if coevolve:
@@ -10325,8 +10330,8 @@ class NovaShell:
                         population_name=population_name,
                         member=member,
                         base_score_payload=score_payload,
-                        task_input=enriched_input,
-                        output_text=output_text,
+                        task_input=task_query,
+                        output_text=answer,
                         error_text=result.error or "",
                         atheria_hits=atheria_hits,
                         report_file=report_file_text,
@@ -10992,6 +10997,9 @@ class NovaShell:
             "prompt": prompt,
             "response": reply,
         }
+        if isinstance(result.data, dict) and "abstained" in result.data:
+            payload["abstained"] = result.data["abstained"]
+            payload["primary_answer"] = result.data.get("primary_answer", reply)
         if reply != raw_reply:
             payload["raw_response"] = raw_reply
         output = result.output if reply == raw_reply else (reply + "\n")

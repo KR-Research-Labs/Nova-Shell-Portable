@@ -1,0 +1,14 @@
+<Configuration>
+  <Networking>Disable</Networking>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>INPUT</HostFolder>
+      <SandboxFolder>C:\NovaInput</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>cmd.exe /d /k C:\NovaInput\Gast-R3.cmd</Command>
+  </LogonCommand>
+</Configuration>

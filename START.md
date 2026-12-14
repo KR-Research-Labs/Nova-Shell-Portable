@@ -1,6 +1,6 @@
-# Windows x64 Portable R2
+# Windows x64 Portable R3
 
-NOVA-SHELL 0.8.32  |  PORTABLE  |  WINDOWS x64
+NOVA-SHELL 0.8.32  |  PORTABLE R3  |  WINDOWS x64
 
 1. ZIP vollständig in einen kurzen, beschreibbaren Ordner entpacken.
 2. Im entpackten Ordner Nova-shell die Datei START.cmd doppelklicken.
@@ -37,7 +37,7 @@ enthaltenen Zig/Clang-Compiler und WASI Preview 1 ohne C++-Exceptions.
 Das erste Kompilieren kann länger dauern. Ein als fehlend gemeldetes
 emcc oder MSVC cl in doctor betrifft alternative Compiler.
 
-PORTABLE R2  |  Daten und Umzug
+PORTABLE R3  |  Daten und Umzug
 
 Für eine leere Installation START.cmd starten. Der Ordner userdata wird
 automatisch angelegt. doctor zeigt userdata und training_file an.
@@ -54,7 +54,14 @@ Optionale Konfiguration in userdata\config\.env. Projektdateien wie .env,
 Treiber, temporäre Dateien und eigene Skripte können andere Orte nutzen.
 Diese Edition erzwingt keine Dateisystem- oder Netzwerksperre.
 
-Optionaler Import aus der vorherigen Version
+Update von Portable R2
+R3 in einen neuen Ordner entpacken. Alle Nova-Fenster schließen.
+Für den Umzug den eigenen Ordner userdata aus R2 vor dem ersten Start
+in den frischen R3-Ordner neben START.cmd kopieren. R2 als Sicherung
+behalten. Für vergleichbare Ergebnisse eine neue Population erstellen.
+Details und Grenzen stehen in RELEASE.md.
+
+Optionaler Import aus einem älteren Windows-Benutzerprofil
 Alle Nova-Fenster schließen. In einer frisch entpackten Kopie VOR dem
 ersten normalen Start IMPORT.cmd ausführen und JA eingeben. Nur im selben
 Windows-Konto verfügbar. Kopiert den gesamten alten .nova_shell_memory
@@ -73,6 +80,6 @@ Paketstände in OFFLINE-PACKAGES.txt und Eingangsprüfsummen in
 OFFLINE-SOURCES.sha256. Hinweise zu Drittsoftware in OFFLINE-LICENSES.txt.
 
 Prüfstatus dieser Auslieferung
-Die Windows-Binärdateien wurden paket- und architekturseitig geprüft.
-Torch, Atheria-Import, Arrow, C++ und WASI wurden auf Linux mit passenden
-Linux-Binärdateien getestet. Kein verifizierter Start auf Windows-Hardware.
+Die Windows-Laufzeit und Toolchains stammen aus R2. Der R3-Test lief
+unter Linux mit Python 3.12 und Torch CPU. Windows-Test ausstehend.
+SELBSTTEST.cmd prüft zusätzlich die R3-Fälle in temporären Testprofilen.

@@ -72,11 +72,8 @@ class MyceliaAtheriaCoEvolutionLab:
             0.65 * _overlap(invariant_statement, output_text)
             + 0.35 * _safe_float(invariant.get("confidence"), 0.0)
         )
-        if atheria_hits:
-            invariant_alignment = _clamp(
-                invariant_alignment * 0.75
-                + 0.25 * max(0.0, min(1.0, _safe_float(atheria_hits[0].get("score"), 0.0))),
-            )
+        if not invariant_statement.strip():
+            invariant_alignment = 0.0
 
         success_ratio = 0.0
         if member is not None:
@@ -90,14 +87,19 @@ class MyceliaAtheriaCoEvolutionLab:
         complexity = min(1.5, 0.55 * output_complexity + 0.25 * prompt_complexity + 0.20 * min(1.0, tool_count / 4.0))
         curvature_penalty = _clamp(_safe_float(curvature.get("mean_curvature"), 0.0) * complexity * 0.18, 0.0, 0.24)
 
-        blended = _clamp(
-            0.58 * base_fitness
-            + 0.16 * forecast_alignment
-            + 0.12 * invariant_alignment
-            + 0.14 * tool_integrity
-            - curvature_penalty
-        )
         metrics = dict(base_score_payload.get("metrics") or {})
+        # Report technical integrity separately. Missing reports are neutral.
+        weighted = base_fitness
+        weight = 1.0
+        if driver_text.strip():
+            weighted += 0.16 * forecast_alignment
+            weight += 0.16
+        if invariant_statement.strip():
+            weighted += 0.12 * invariant_alignment
+            weight += 0.12
+        blended = _clamp(weighted / weight - curvature_penalty)
+        if error_text or not metrics.get("eligible", True):
+            blended = forecast_alignment = invariant_alignment = 0.0
         metrics.update(
             {
                 "forecast_alignment": round(forecast_alignment, 6),

@@ -1,0 +1,13 @@
+Auf dem Windows-Hauptrechner einen neuen, leeren Ordner anlegen.
+Dieses Testarchiv dort entpacken und die unveränderte vollständige
+Nova-shell-0.8.32-Windows-x64-Portable-R3.zip neben R3-Offline.cmd legen.
+Keine privaten Dateien in diesen Ordner legen. Er wird schreibgeschützt
+als C:\NovaInput in der Sandbox bereitgestellt. Windows Sandbox muss
+installiert sein. Vorhandene Sandbox-Daten vor dem Schließen sichern.
+
+Auf dem Hauptrechner R3-Offline.cmd doppelklicken. Eine neue .wsb-Datei
+im temporären Ordner startet die Sandbox ohne Netzwerk und Zwischenablage.
+Gast-R3.cmd überprüft die Prüfsumme, entpackt das Paket lokal in der
+Sandbox und startet den Selbsttest. Nach Erfolg öffnet sich die Shell.
+Der Test benötigt keine zusätzliche Internetverbindung. Alle nur in der
+Sandbox abgelegten Dateien gehen beim Schließen verloren.
