@@ -5,11 +5,12 @@ import hashlib
 import json
 import math
 import os
+import re
 import tempfile
 from functools import lru_cache
 from pathlib import Path
 
-from .relevance import concepts, words
+from .relevance import concepts
 
 
 def load_feedback(path: Path) -> dict[str, dict[str, str]]:
@@ -22,11 +23,6 @@ def load_feedback(path: Path) -> dict[str, dict[str, str]]:
     ):
         raise ValueError(f"Invalid feedback file: {path}")
     return raw
-
-
-def similar_example(query: str, example: str) -> bool:
-    left, right = concepts(query), concepts(example)
-    return bool(left and right and len(left & right) / len(left | right) >= 0.75)
 
 
 def write_json(path: Path, value: object) -> None:
@@ -103,17 +99,8 @@ def contrast(query: str, record: dict, examples: dict[str, str], graph: dict[str
     terms = concepts(query)
     anchors = concepts(record["question"]) | (concepts(record["category"]) - {"general"})
     known = anchors | concepts(record["answer"])
-    for sample, label in examples.items():
-        if label == "accept" and similar_example(query, sample):
-            known.update(concepts(sample))
     residual = terms - known
     reference = known - terms
-    # An explicitly rejected context should not come back with different filler words.
-    for sample, label in examples.items():
-        if label == "reject":
-            negative = concepts(sample) - known
-            if negative and len(negative & residual) / len(negative | residual) >= 0.6:
-                return False, 0.0, "negative_context"
     if not residual:
         return True, 1.0, "covered"
     if len(residual) > 48:
@@ -146,7 +133,8 @@ def contrast(query: str, record: dict, examples: dict[str, str], graph: dict[str
 
 
 def canonical(text: str) -> str:
-    return " ".join(words(text))
+    # Preserve magnitudes and comparison signs in new feedback keys.
+    return " ".join(re.findall(r"[+-]\d+(?:[.,:/-]\d+)*|\d+(?:[.,:/-]\d+)+|[<>]=?|[=±%]|[^\W_]+(?:\+\+|#)?", text.casefold()))
 
 
 def key(row: dict) -> str:

@@ -21,7 +21,7 @@ set "ZIG_GLOBAL_CACHE_DIR=%CD%\userdata\cache\zig"
 set "ZIG_LOCAL_CACHE_DIR=%CD%\userdata\cache\zig-local"
 set "PYOPENCL_CACHE_DIR=%CD%\userdata\cache\opencl"
 if /i "%~1"=="--check" goto check
-if "%~1"=="" echo Nova-shell Portable R4 - Windows x64 - Python 3.12.10 - Torch CPU
+if "%~1"=="" echo Nova-shell Portable R5 - Windows x64 - Python 3.12.10 - Torch CPU
 "runtime\python.exe" -s -X utf8 -m nova_shell %*
 goto result
 :check

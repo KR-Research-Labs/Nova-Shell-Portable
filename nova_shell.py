@@ -48,7 +48,7 @@ from pathlib import Path
 from portable_data import DATA, MEMORY, LENS
 from contextvars import ContextVar
 from nova.relevance import evidence
-from nova import context_memory
+from nova import context_memory, intent
 
 # Keep member instructions and recalled context out of the retrieval query.
 _MYCL_TASK: ContextVar[str | None] = ContextVar("mycelia_task", default=None)
@@ -3429,7 +3429,8 @@ class NovaAtheriaRuntime:
         return [token for token in re.findall(r"[A-Za-z0-9_\-\u00C0-\u024F]+", text.lower()) if token]
 
     @_serialized_store
-    def search_training(self, query: str, *, limit: int = 4, explain: bool = False) -> list[dict[str, Any]]:
+    def search_training(self, query: str, *, limit: int = 4, explain: bool = False,
+                        _reasons: set[str] | None = None) -> list[dict[str, Any]]:
         query_text = str(query).strip()
         if not query_text or limit <= 0:
             return []
@@ -3440,13 +3441,46 @@ class NovaAtheriaRuntime:
             match = evidence(query_text, row["question"], row["category"], row["answer"])
             labels = self.feedback.get(context_memory.key(row), {}) if self.feedback else {}
             explicit = labels.get(query_key)
-            learned = any(label == "accept" and context_memory.similar_example(query_text, sample)
-                          for sample, label in labels.items())
-            if not match.exact and not explicit and not learned and match.matches < match.required:
+            transfer = intent.feedback_decision(query_key, labels)
+            # Generated note IDs and segment counters are metadata.
+            title = row["question"]
+            if row["category"] == "architect_feedback" and re.fullmatch(r"Architect feedback \d+", title):
+                terms = context_memory.concepts(query_text)
+                rule = None if terms <= context_memory.concepts(row["answer"]) else "constraint_conflict"
+            elif segment := re.fullmatch(r"(.+) segment \d+", title):
+                base = segment[1]
+                if query_key == context_memory.canonical(base):
+                    rule = "paraphrase"
+                elif context_memory.concepts(query_text) <= context_memory.concepts(row["answer"]):
+                    rule = None
+                else:
+                    rule = intent.policy(query_text, title)
+            else:
+                rule = intent.policy(query_text, title)
+            if explicit:
+                accepted = explicit == "accept"
+                context_score, reason = float(accepted), "feedback"
+            elif match.exact:
+                accepted, context_score, reason = True, 1.0, "exact"
+            elif transfer == "learned_slot":
+                accepted, context_score, reason = True, 0.9, transfer
+            elif transfer == "feedback_conflict":
+                accepted, context_score, reason = False, 0.0, transfer
+            elif transfer in {"accept", "reject"}:
+                accepted = transfer == "accept"
+                context_score, reason = float(accepted), "feedback_variant"
+            elif rule in {"intent", "paraphrase"}:
+                accepted, context_score, reason = True, 0.85, rule
+            elif rule in {"domain_conflict", "constraint_conflict", "missing_context", "slot_conflict"}:
+                accepted, context_score, reason = False, 0.0, "conflict" if rule == "domain_conflict" else rule
+            elif match.matches < match.required:
                 if explain:
                     scored.append({"question": row["question"], "accepted": False, "reason": "insufficient_terms", "score": 0.0})
                 continue
-            accepted, context_score, reason = context_memory.contrast(query_text, row, labels, self._context_graph)
+            else:
+                accepted, context_score, reason = context_memory.contrast(query_text, row, labels, self._context_graph)
+            if not accepted and _reasons is not None:
+                _reasons.add(reason)
             if not accepted and not explain:
                 continue
             dims = int(row.get("embedding_dims") or self._poincare_dims())
@@ -3473,6 +3507,7 @@ class NovaAtheriaRuntime:
                     "exact": match.exact,
                     "accepted": accepted,
                     "reason": reason,
+                    "context_rule": rule,
                     "context_similarity": round(context_score, 6),
                     "matched_terms": match.matches,
                     "required_terms": match.required,
@@ -3500,6 +3535,8 @@ class NovaAtheriaRuntime:
         # question by the random projection's tie breaker.
         accepted = [item for item in scored if item["accepted"]]
         decisive = [item for item in accepted if item["exact"] or item["reason"] == "feedback"]
+        if not decisive:
+            decisive = [item for item in accepted if item["reason"] in {"feedback_variant", "learned_slot"}]
         if decisive:
             for item in accepted:
                 if item not in decisive:
@@ -3509,7 +3546,9 @@ class NovaAtheriaRuntime:
             top = accepted[0]
             tied = [item for item in accepted[1:]
                     if top["score"] - item["score"] < 0.04 and item["answer"] != top["answer"]]
-            if tied and (decisive or any(top["reason"] == item["reason"] == "covered" for item in tied)):
+            if tied and (decisive or any(top["reason"] == item["reason"] in {"intent", "covered", "paraphrase"} for item in tied)):
+                if _reasons is not None:
+                    _reasons.add("ambiguous")
                 for item in accepted:
                     item.update(accepted=False, reason="ambiguous")
                 accepted = []
@@ -4094,7 +4133,15 @@ class NovaAtheriaRuntime:
         query_tensor = module._fold_vector_from_text(prompt, dims=int(core.holographic_field.pattern.numel()))
         field_result = core.field_query(query_tensor, top_k=4)
         task = _MYCL_TASK.get()
-        retrieved = self.search_training(prompt if task is None else task, limit=4)
+        query = prompt if task is None else task
+        reasons: set[str] = set()
+        retrieved = self.search_training(query, limit=4, _reasons=reasons)
+        clarification = ""
+        if not retrieved:
+            if reasons & {"ambiguous", "feedback_conflict"}:
+                clarification = "Mehrere Zuordnungen widersprechen sich. Welche Variante meinst du?"
+            elif "missing_context" in reasons:
+                clarification = "Welches Thema oder welchen konkreten Gegenstand meinst du? Bitte ergänze den fehlenden Kontext."
         dashboard = core.dashboard_snapshot()
         top_matches = list(field_result.get("top_matches") or [])
         resonance_labels = [str(item.get("label")) for item in top_matches if isinstance(item, dict) and item.get("label")]
@@ -4106,6 +4153,8 @@ class NovaAtheriaRuntime:
                 lines.append("")
                 lines.append("Weitere Atheria-Erinnerungen:")
                 lines.extend(details)
+        elif clarification:
+            lines = [clarification]
         else:
             lines = [
                 "Ich habe dazu noch kein direkt trainiertes Wissen in meinem Atheria-Speicher.",
@@ -4130,6 +4179,7 @@ class NovaAtheriaRuntime:
             "text": text,
             "retrieved": retrieved,
             "abstained": not retrieved,
+            "clarification": clarification,
             "primary_answer": primary if retrieved else "",
             "field_result": field_result,
             "dashboard": {
@@ -6267,7 +6317,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R4",
+            "portable_revision": "R5",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6297,7 +6347,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R4 | Kontextpruefung und Feedback",
+            "Portable R5 | Kontextpruefung und Feedback",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",

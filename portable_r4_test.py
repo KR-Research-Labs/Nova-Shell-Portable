@@ -78,7 +78,7 @@ class PortableR4(unittest.TestCase):
         rows = self.command("atheria explain " + BODY)
         self.assertTrue(any(r["reason"] == "conflict" for r in rows))
         self.assertFalse(any(r["accepted"] for r in rows))
-        self.assertEqual(self.command("doctor json")["portable_revision"], "R4")
+        self.assertEqual(self.command("doctor json")["portable_revision"], "R5")
 
     def test_temporal_noise(self):
         original = self.core.search_training(SERVER)
@@ -86,12 +86,12 @@ class PortableR4(unittest.TestCase):
             self.assertEqual(original, self.core.search_training(f"{SERVER[:-1]} {word}?"))
 
     def test_positive_feedback(self):
-        query = "Wie können wir bei Überlastung die Stabilität im Rechenzentrum erhalten?"
+        query = "Wie können wir bei Überlastung die Stabilität im Laborverbund erhalten?"
         self.assertFalse(self.core.search_training(query))
         self.command(f'atheria feedback accept "{query}" "{ROWS[1][0]}"')
         restored = ns.NovaAtheriaRuntime({}, Path.cwd())
         self.assertTrue(restored.search_training(query))
-        variant = "Stabilität im Rechenzentrum bei Überlastung erhalten"
+        variant = "Stabilität im Laborverbund bei Überlastung erhalten"
         self.assertEqual(restored.search_training(variant)[0]["category"], "stability")
         self.assertFalse(restored.search_training(BODY))
         self.command(f'atheria feedback clear "{query}" "{ROWS[1][0]}"')
