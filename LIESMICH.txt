@@ -81,5 +81,5 @@ OFFLINE-SOURCES.sha256. Hinweise zu Drittsoftware in OFFLINE-LICENSES.txt.
 
 Prüfstatus dieser Auslieferung
 Die Windows-Laufzeit und Toolchains stammen aus R2. Der R12-Test lief
-unter Linux mit Python 3.12. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert.
+unter Linux mit Python 3.12. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Der vollständige Selbsttest in der Windows Sandbox bestand alle 26 Prüfbereiche, darunter 126 automatisierte Tests in zwölf Testsuiten.
 SELBSTTEST.cmd prüft zusätzlich die Fälle von R3 bis R12 in temporären Testprofilen.

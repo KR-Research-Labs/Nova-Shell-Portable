@@ -507,6 +507,78 @@
 <p>Beide Läufe meldeten <code>holdout_passed</code>. Das Vorzeichen des nahezu verschwindenden Achsenabschnitts wechselt. Für diesen Datensatz sind die Resultate numerisch konsistent, aber nicht bitidentisch. Die Datei Windows-R12.json enthält die extrahierten Funktionsausgaben ohne lokale Pfade. Beide Betriebssysteme verwendeten denselben Datensatz. Dies prüft die Reproduzierbarkeit der Berechnung, nicht die Übertragung auf reale Geräte.</p>
 <h3 id="5-3-grenzen-der-interpretation">5.3 Grenzen der Interpretation</h3>
 <p>Auch eine falsche Gleichung wie Arbeit = 2 × Kraft × Hub besteht dieselbe Dimensionsprüfung. Ohne Einheiten bleiben die anonymisierten Reihen E bis G fachlich mehrdeutig. Die Dimensionsanalyse kann diese fehlenden Angaben nicht nachträglich erzeugen. Für logarithmische und exponentielle Modelle mit Einheiten sind geeignete Referenzgrößen erforderlich. Celsius und Fahrenheit mit verschobenem Nullpunkt sind vom linearen Umrechnungsverfahren ausgeschlossen.</p>
+<h3 id="5-3-vollst-ndiger-selbsttest-in-der-windows-sandbox">5.3 Vollständiger Selbsttest in der Windows Sandbox</h3>
+<p>Am 14. Dezember 2026 lief <code>START.cmd --check</code> mit der eingebetteten Python-Version 3.12.10 unter Windows x64. Der Abschluss lautete „Fehlgeschlagene Prüfungen: keine“. Alle 26 Prüfbereiche meldeten Erfolg. Darin enthalten sind zwölf Testsuiten mit 126 Einzeltests. Der Linux-Lauf umfasste ebenfalls 126 Tests. Diese Wiederholung auf einer zweiten Plattform prüft die Portabilität derselben Verfahren.</p>
+<table><thead><tr>
+<th>Testsuite</th>
+<th>Bestanden</th>
+<th>Laufzeit in Sekunden</th>
+</tr></thead><tbody>
+<tr>
+<td>R3 Atheria und Mycelia</td>
+<td>5/5</td>
+<td>2,624</td>
+</tr>
+<tr>
+<td>R4 Kontext und Feedback</td>
+<td>11/11</td>
+<td>1,031</td>
+</tr>
+<tr>
+<td>R5 Kontext und Transfer</td>
+<td>17/17</td>
+<td>2,241</td>
+</tr>
+<tr>
+<td>R6 Fakten und Eingabe</td>
+<td>20/20</td>
+<td>3,527</td>
+</tr>
+<tr>
+<td>R7 Eigenschaften und Zeitvergleich</td>
+<td>8/8</td>
+<td>1,015</td>
+</tr>
+<tr>
+<td>R8 Klassen, Mengen und Einheiten</td>
+<td>11/11</td>
+<td>1,538</td>
+</tr>
+<tr>
+<td>R9 Ableitungen und Hypothesen</td>
+<td>11/11</td>
+<td>1,431</td>
+</tr>
+<tr>
+<td>R9a Gemischte Eingabe</td>
+<td>2/2</td>
+<td>0,220</td>
+</tr>
+<tr>
+<td>R10 Modellwahl und Gegenproben</td>
+<td>10/10</td>
+<td>0,837</td>
+</tr>
+<tr>
+<td>R10 Abnahme 17 Ziele</td>
+<td>17/17</td>
+<td>1,207</td>
+</tr>
+<tr>
+<td>R11 Potenzgruppen</td>
+<td>7/7</td>
+<td>0,813</td>
+</tr>
+<tr>
+<td>R12 Dimensionsanalyse</td>
+<td>7/7</td>
+<td>1,603</td>
+</tr>
+</tbody></table>
+<p>Die 14 weiteren Prüfbereiche umfassen Windows x64, Speicherpfade, Torch CPU 2.7.1, Atheria, Arrow, OpenCL-Import, C++20, C++20 nach WASI mit Wasmtime sowie die Module NumPy, YAML, psutil, wasmtime, pypdf und watchdog. Die einzelnen Zeitangaben betreffen nur die jeweilige Testsuite.</p>
+<p>OpenCL meldete die Gerätenamen <code>gfx90c</code> und <code>gfx1034</code> jeweils zweimal. Der Import und die Geräteabfrage belegen weder vier physische GPUs noch einen erfolgreichen GPU-Rechenlauf. Ein Umzug auf einen physischen USB-Datenträger war ebenfalls kein Teil dieses Tests.</p>
+<p>Das Protokoll enthält keine SHA-256 der installierten ZIP. Ein separater Bytevergleich der beiden vorliegenden R12-Pakete bestätigte die Übereinstimmung der gemeinsamen Python- und CMD-Dateien, der Runtime und der Toolchains. Die GitHub-Ausgabe enthält zusätzliche Forschungsdaten und Dokumentation. Der Selbsttest dokumentiert die getestete Installation. Eine Identifizierung der installierten ZIP anhand des Protokolls allein ist nicht möglich.</p>
+<p><a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Windows-Selbsttest.txt">Windows-Selbsttest</a> · <a href="https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Tests.txt">Linux-Protokoll</a></p>
 <h2 id="6-neue-sensitivit-tsstudie-mit-3-200-simulationen">6. Neue Sensitivitätsstudie mit 3.200 Simulationen</h2>
 <p>Wie zuverlässig bleibt die vollständige Trennung bei zunehmendem Rauschen? Diese ergänzende Auswertung verwendet die in R12 enthaltene Potenzgruppensuche direkt. Sie prüft den Algorithmus getrennt von Shell, Speicher und Eingabeverarbeitung.</p>
 <p>Pro Stufe wurden 200 Dreigruppenreihen und 200 Kontrollen mit nur einer Gruppe erzeugt. Jede Reihe enthält 36 Messpaare. Für die Mischungen wurden je zwölf geometrisch verteilte X-Werte von 1 bis 10 mit den drei Parametersätzen aus Versuch G kombiniert. Die Kontrolle verwendet den ersten Parametersatz und 36 verschiedene X-Werte. Es gibt keine zusätzlich eingesetzten Fremdpunkte. Die Seeds 0 bis 199 werden je Stufe erneut verwendet. Dadurch sind die Stufen paarweise vergleichbar und statistisch voneinander abhängig.</p>
@@ -609,12 +681,12 @@
 </tr>
 <tr>
 <td>R12</td>
-<td>126 Linux-Tests, Wiederholung der 250 Läufe, neue Rauschstudie</td>
+<td>je 126 Tests unter Linux und Windows, 250 Zusatzläufe, Rauschstudie</td>
 <td>Dimensionsprüfung und Regressionsschutz</td>
 </tr>
 </tbody></table>
 <p>Die Testsuiten bauen aufeinander auf. Die 17 Zielprüfungen von R10 sind bereits im jeweiligen Gesamtumfang enthalten. Die 250 Zusatzläufe umfassen 50 Einzelgruppen und 200 Mischungen aus zwei bis fünf Gruppen mit gemeinsamem Exponenten 0,62. Bei σ = 0,006 bestanden sämtliche Zuordnungskriterien. Diese einfachen Serien unterscheiden sich vom Dreigruppenversuch mit getrennten Exponenten.</p>
-<p>Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert. Das Paket enthält Python 3.12.10 für Windows x64. Die ergänzende Studie lief unter Linux mit Python 3.12.16 und NumPy 2.3.5. Ein projekteigener Bericht mit deterministischen Tests ersetzt keine unabhängige Replikation.</p>
+<p>Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Der vollständige Selbsttest in der Windows Sandbox bestand alle 26 Prüfbereiche, darunter 126 automatisierte Tests in zwölf Testsuiten. Das Paket enthält Python 3.12.10 für Windows x64. Die ergänzende Studie lief unter Linux mit Python 3.12.16 und NumPy 2.3.5. Ein projekteigener Bericht mit deterministischen Tests ersetzt keine unabhängige Replikation.</p>
 <h3 id="schritte-f-r-die-wiederholung">Schritte für die Wiederholung</h3>
 <ol>
 <li>Die vollständige Windows-ZIP separat entpacken. In einem leeren Testprofil mit <code>START.cmd --check</code> beginnen. In der Shell die Revision mit <code>doctor json</code> kontrollieren.</li>
@@ -653,6 +725,7 @@ type Research-R9-R12\robustheit.csv</code></pre>
 <li class="wiki-toc-link level-3"><a href="#5-1-hubwerk-und-elektrischer-pr-fstand">5.1 Hubwerk und elektrischer Prüfstand</a></li>
 <li class="wiki-toc-link level-3"><a href="#5-2-plattformvergleich-mit-dem-windows-protokoll">5.2 Plattformvergleich mit dem Windows-Protokoll</a></li>
 <li class="wiki-toc-link level-3"><a href="#5-3-grenzen-der-interpretation">5.3 Grenzen der Interpretation</a></li>
+<li class="wiki-toc-link level-3"><a href="#5-3-vollst-ndiger-selbsttest-in-der-windows-sandbox">5.3 Vollständiger Selbsttest in der Windows Sandbox</a></li>
 <li class="wiki-toc-link"><a href="#6-neue-sensitivit-tsstudie-mit-3-200-simulationen">6. Neue Sensitivitätsstudie mit 3.200 Simulationen</a></li>
 <li class="wiki-toc-link"><a href="#7-reproduktion-und-softwarestand">7. Reproduktion und Softwarestand</a></li>
 <li class="wiki-toc-link level-3"><a href="#schritte-f-r-die-wiederholung">Schritte für die Wiederholung</a></li>

@@ -160,6 +160,33 @@ Beide Läufe meldeten `holdout_passed`. Das Vorzeichen des nahezu verschwindende
 
 Auch eine falsche Gleichung wie Arbeit = 2 × Kraft × Hub besteht dieselbe Dimensionsprüfung. Ohne Einheiten bleiben die anonymisierten Reihen E bis G fachlich mehrdeutig. Die Dimensionsanalyse kann diese fehlenden Angaben nicht nachträglich erzeugen. Für logarithmische und exponentielle Modelle mit Einheiten sind geeignete Referenzgrößen erforderlich. Celsius und Fahrenheit mit verschobenem Nullpunkt sind vom linearen Umrechnungsverfahren ausgeschlossen.
 
+### 5.3 Vollständiger Selbsttest in der Windows Sandbox
+
+Am 14. Dezember 2026 lief `START.cmd --check` mit der eingebetteten Python-Version 3.12.10 unter Windows x64. Der Abschluss lautete „Fehlgeschlagene Prüfungen: keine“. Alle 26 Prüfbereiche meldeten Erfolg. Darin enthalten sind zwölf Testsuiten mit 126 Einzeltests. Der Linux-Lauf umfasste ebenfalls 126 Tests. Diese Wiederholung auf einer zweiten Plattform prüft die Portabilität derselben Verfahren.
+
+| Testsuite | Bestanden | Laufzeit in Sekunden |
+|---|---:|---:|
+| R3 Atheria und Mycelia | 5/5 | 2,624 |
+| R4 Kontext und Feedback | 11/11 | 1,031 |
+| R5 Kontext und Transfer | 17/17 | 2,241 |
+| R6 Fakten und Eingabe | 20/20 | 3,527 |
+| R7 Eigenschaften und Zeitvergleich | 8/8 | 1,015 |
+| R8 Klassen, Mengen und Einheiten | 11/11 | 1,538 |
+| R9 Ableitungen und Hypothesen | 11/11 | 1,431 |
+| R9a Gemischte Eingabe | 2/2 | 0,220 |
+| R10 Modellwahl und Gegenproben | 10/10 | 0,837 |
+| R10 Abnahme 17 Ziele | 17/17 | 1,207 |
+| R11 Potenzgruppen | 7/7 | 0,813 |
+| R12 Dimensionsanalyse | 7/7 | 1,603 |
+
+Die 14 weiteren Prüfbereiche umfassen Windows x64, Speicherpfade, Torch CPU 2.7.1, Atheria, Arrow, OpenCL-Import, C++20, C++20 nach WASI mit Wasmtime sowie die Module NumPy, YAML, psutil, wasmtime, pypdf und watchdog. Die einzelnen Zeitangaben betreffen nur die jeweilige Testsuite.
+
+OpenCL meldete die Gerätenamen `gfx90c` und `gfx1034` jeweils zweimal. Der Import und die Geräteabfrage belegen weder vier physische GPUs noch einen erfolgreichen GPU-Rechenlauf. Ein Umzug auf einen physischen USB-Datenträger war ebenfalls kein Teil dieses Tests.
+
+Das Protokoll enthält keine SHA-256 der installierten ZIP. Ein separater Bytevergleich der beiden vorliegenden R12-Pakete bestätigte die Übereinstimmung der gemeinsamen Python- und CMD-Dateien, der Runtime und der Toolchains. Die GitHub-Ausgabe enthält zusätzliche Forschungsdaten und Dokumentation. Der Selbsttest dokumentiert die getestete Installation. Eine Identifizierung der installierten ZIP anhand des Protokolls allein ist nicht möglich.
+
+[Windows-Selbsttest](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Windows-Selbsttest.txt) · [Linux-Protokoll](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Tests.txt)
+
 ## 6. Neue Sensitivitätsstudie mit 3.200 Simulationen
 
 Wie zuverlässig bleibt die vollständige Trennung bei zunehmendem Rauschen? Diese ergänzende Auswertung verwendet die in R12 enthaltene Potenzgruppensuche direkt. Sie prüft den Algorithmus getrennt von Shell, Speicher und Eingabeverarbeitung.
@@ -190,11 +217,11 @@ Keine der 1.600 Einzelgruppen wurde aufgeteilt. Die Kontrollen decken nur eine K
 | R9a | Webstuhlprotokoll nach Neustart unter Windows | Persistenz und Gegenprobe |
 | R10 | 112 Linux-Tests, 200 zusätzliche synthetische Fälle | Modellwahl und Fehlerkontrollen |
 | R11 | 119 Linux-Tests, 250 zusätzliche Läufe, Windows-Protokolle F und G | Zuordnung und plattformübergreifender Vergleich |
-| R12 | 126 Linux-Tests, Wiederholung der 250 Läufe, neue Rauschstudie | Dimensionsprüfung und Regressionsschutz |
+| R12 | je 126 Tests unter Linux und Windows, 250 Zusatzläufe, Rauschstudie | Dimensionsprüfung und Regressionsschutz |
 
 Die Testsuiten bauen aufeinander auf. Die 17 Zielprüfungen von R10 sind bereits im jeweiligen Gesamtumfang enthalten. Die 250 Zusatzläufe umfassen 50 Einzelgruppen und 200 Mischungen aus zwei bis fünf Gruppen mit gemeinsamem Exponenten 0,62. Bei σ = 0,006 bestanden sämtliche Zuordnungskriterien. Diese einfachen Serien unterscheiden sich vom Dreigruppenversuch mit getrennten Exponenten.
 
-Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert. Das Paket enthält Python 3.12.10 für Windows x64. Die ergänzende Studie lief unter Linux mit Python 3.12.16 und NumPy 2.3.5. Ein projekteigener Bericht mit deterministischen Tests ersetzt keine unabhängige Replikation.
+Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Der vollständige Selbsttest in der Windows Sandbox bestand alle 26 Prüfbereiche, darunter 126 automatisierte Tests in zwölf Testsuiten. Das Paket enthält Python 3.12.10 für Windows x64. Die ergänzende Studie lief unter Linux mit Python 3.12.16 und NumPy 2.3.5. Ein projekteigener Bericht mit deterministischen Tests ersetzt keine unabhängige Replikation.
 
 ### Schritte für die Wiederholung
 

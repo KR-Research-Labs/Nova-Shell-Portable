@@ -43,4 +43,6 @@ Verwende Feldnamen ohne Leerzeichen und mit passender Großschreibung. Unterstü
 
 Beispiele sind kg, m, s, A, K, mol, cd, Hz, N, Pa, J, W, V, Ω, Ohm, F, C, m/s², kg/m^3 und kWh. In Einheiten werden Multiplikation und Division von links nach rechts gelesen. Schreibe Produkte ohne Leerzeichen und mit Stern. Für negative Potenzen etwa s^-2 verwenden. C ist Coulomb. Celsius und Fahrenheit mit verschobenem Nullpunkt werden nicht umgerechnet. Die Dimensionen werden in SI-Basen und einer zusätzlichen Datenachse B angezeigt. Messwerte und Fitkoeffizienten beziehen sich weiterhin auf die Spalteneinheiten, etwa g für Masse. Prüfe dazu measurements und units.
 
-Der letzte Testlauf erfolgte unter Linux mit Python 3.12. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert.
+Die Linux-Prüfung erfolgte mit Python 3.12. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Der vollständige Selbsttest in der Windows Sandbox bestand alle 26 Prüfbereiche, darunter 126 automatisierte Tests in zwölf Testsuiten.
+
+[Windows-Selbsttest](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Windows-Selbsttest.txt)

@@ -10,10 +10,14 @@ R12 prüft die Dimensionen symbolischer Ausdrücke und meldet fehlende Faktoren.
 
 ### Wissenschaftlicher Bericht R9 bis R12
 
+[Bericht mit Windows-Abnahme](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/ForschungsberichtR9R12-Windows.md) · [Windows-Selbsttest](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Windows-Selbsttest.txt) · [SHA-256 der Ergänzungen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/SHA256SUMS-R12-Nachtrag.txt)
+
+Die ursprünglichen ZIP-Dateien und der frühere Bericht bleiben mit ihren Prüfsummen erhalten. Der verlinkte Nachtrag dokumentiert den inzwischen abgeschlossenen Windows-Selbsttest.
+
 Der Bericht dokumentiert die Webstuhl-Gegenprobe, die Rekonstruktion von Mondbahnen, drei simulierte Audiokennlinien und die Dimensionsprüfung. Die zusätzliche Rauschstudie umfasst 3.200 Simulationen. Bei einer logarithmischen Standardabweichung von 0,006 gelang die vollständige Einteilung in 200 von 200 Mischungen, bei 0,020 in 9 von 200. Eingabedaten, Skript und CSV liegen in Research-R9-R12.zip und in der Vollversion.
 
 ### Installation und Prüfstand
 
 Die vollständige ZIP in einen neuen Ordner entpacken. Für den Umzug alle Nova-Fenster schließen, userdata kopieren und die alte Version als Sicherung behalten. Vor dem ersten interaktiven Start `START.cmd --check` ausführen. Für die Sandbox den Starter aus diesem Release neben die ungeöffnete Vollversion entpacken. Die früher im Chat verteilte R12-ZIP hat wegen der ergänzten Dokumentation eine andere Prüfsumme.
 
-126 automatisierte Tests unter Linux bestanden. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert. Diese Vorabversion enthält Python 3.12.10, Torch CPU und Windows-Toolchains. Die automatisch erzeugten Quellcodearchive enthalten keine Windows-Runtime.
+126 automatisierte Tests unter Linux bestanden. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Der vollständige Selbsttest in der Windows Sandbox bestand alle 26 Prüfbereiche, darunter 126 automatisierte Tests in zwölf Testsuiten. Diese Version enthält Python 3.12.10, Torch CPU und Windows-Toolchains. Die automatisch erzeugten Quellcodearchive enthalten keine Windows-Runtime.

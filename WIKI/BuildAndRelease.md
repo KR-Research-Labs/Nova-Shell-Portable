@@ -31,12 +31,13 @@ Entpacke nur das Starterarchiv in einen leeren Ordner. Lege die unveränderte vo
 
 [Forschungsbericht R9 bis R12](./ForschungsberichtR9R12.md) · [Dimensionsanalyse](./PortableR12.md) · [Potenzgruppen](./PortableR11.md)
 
-- [Bericht als Markdown](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/ForschungsberichtR9R12.md) und [Versuchsdaten mit Skript](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Research-R9-R12.zip)
+- [Bericht mit Windows-Abnahme](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/ForschungsberichtR9R12-Windows.md) · [Windows-Selbsttest](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/R12-Windows-Selbsttest.txt) · [SHA-256 der Ergänzungen](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/SHA256SUMS-R12-Nachtrag.txt)
+- [Versuchsdaten mit Skript](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Research-R9-R12.zip)
 - [Hubwerk](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Hubwerk.txt) und [elektrischer Prüfstand](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r12/Pruefstand.txt) sind auch im Unterordner R12-Test enthalten.
 - R11-Test enthält zwei aufeinanderfolgende Blöcke für die Potenzgruppen. R10-Test enthält die Versuche zur statistischen und symbolischen Modellwahl.
 
 ## Prüfstand
 
-Unter Linux bestanden 126 automatisierte Tests. Das Skript robustheit.py untersucht zusätzlich 3.200 simulierte Reihen. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Ein vollständiger Windows-Selbsttest ist noch nicht dokumentiert. Die Windows-Versuche F und G stammen aus R11. Nur ein frisches Testprofil verwenden, da die Trainingsbefehle Fakten speichern.
+Unter Linux bestanden 126 automatisierte Tests. Das Skript robustheit.py untersucht zusätzlich 3.200 simulierte Reihen. Die R12-Versuche Hubwerk und Prüfstand bestanden unter Windows. Der vollständige Selbsttest in der Windows Sandbox bestand alle 26 Prüfbereiche, darunter 126 automatisierte Tests in zwölf Testsuiten. Die Windows-Versuche F und G stammen aus R11. Nur ein frisches Testprofil verwenden, da die Trainingsbefehle Fakten speichern.
 
 [Archiv R10](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r10) · [Archiv R2](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/tag/v0.8.32-r2)
