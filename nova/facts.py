@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from functools import lru_cache
 
+from .quantities import convert, render
+
 
 def clean(text: str) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text).strip().rstrip("?!."))
@@ -113,10 +115,6 @@ def fields(question: str):
     return None
 
 
-def show(n: Decimal) -> str:
-    return format(n, "f").rstrip("0").rstrip(".") if n % 1 else str(int(n))
-
-
 def decision(reason, facts=(), answer="", calculation=""):
     facts = list(facts)
     verdict = {"confirmation": "TRUE", "contradiction": "FALSE"}.get(reason)
@@ -189,22 +187,24 @@ class FactGraph:
     @staticmethod
     def calculate(chosen, op):
         values = [number(f.value) for f in chosen]
-        if not all(values) or len({n[1] for n in values}) != 1:
+        if not all(values):
             return decision("incompatible_units", chosen)
         unit = "Jahre" if chosen[0].kind == "year" else values[0][1]
         approx = "etwa " if any(n[2] for n in values) else ""
-        numbers = [n[0] for n in values]
+        numbers = [convert(n[0], n[1], values[0][1]) for n in values]
+        if None in numbers:
+            return decision("incompatible_units", chosen)
         if op == "difference":
             if len(numbers) != 2:
                 return decision("missing_context", chosen)
             hi, lo = max(numbers), min(numbers)
-            answer = f"{approx}{show(hi-lo)} {unit}".strip()
-            return decision("difference", chosen, answer, f"{show(hi)} - ({show(lo)}) = {show(hi-lo)}")
+            answer = f"{approx}{render(hi-lo)} {unit}".strip()
+            return decision("difference", chosen, answer, f"{render(hi)} - ({render(lo)}) = {render(hi-lo)}")
         best = (min if op == "min" else max)(numbers)
         if numbers.count(best) != 1:
             return decision("tie", chosen)
         winner = chosen[numbers.index(best)]
-        return decision("comparison", chosen, f"{winner.name} ({winner.value})", f"{op}({', '.join(map(show,numbers))})")
+        return decision("comparison", chosen, f"{winner.name} ({winner.value})", f"{op}({', '.join(map(render,numbers))})")
 
     def before_actor(self, person, location, relations):
         date, place, agent, _ = map(key, relations)
@@ -289,7 +289,7 @@ class FactGraph:
             candidates = [f for f in self.by_entity[names[int(index)]]
                           if f.kind == "year" and (not prop or key(f.relation) == prop)]
             if not prop and len({key(f.relation) for f in candidates}) > 1:
-                return decision("missing_context", candidates)
+                return decision("ambiguous_year", candidates)
             check = self.unique(candidates)
             if not check["accepted"]:
                 return check
@@ -355,6 +355,10 @@ class FactGraph:
         direct = self.by_question.get(q)
         if direct:
             return self.unique(direct, "exact")
+        from .structured import group_query, individual
+        group = group_query(self, q)
+        if group is not None:
+            return group
         names = self.entities(q)
         event = next((v for v in EVENTS.values() if re.search(r"\b(?:" + v[3] + r")\b", q)), None)
         if event:
@@ -375,6 +379,10 @@ class FactGraph:
         pool = [f for name in names for f in self.by_entity[name]]
         if re.search(r"\b(nicht|kein|nie|never|not)\b", q):
             return decision("unsupported_negation")
+        if not group_query:
+            resolved = individual(self, names, text)
+            if resolved is not None:
+                return resolved
         if len(names) == 1:
             if not group_query:
                 masked = re.sub(r"(?<!\w)" + re.escape(names[0]) + r"(?!\w)", "@", q)
@@ -424,6 +432,9 @@ class FactGraph:
                 explicit = {key(f.relation) for f in pool if f.kind == "year"}
             if len(explicit) != 1 or (early and late):
                 return decision("missing_context", pool)
+            if difference:
+                # The first operand in the question defines the output unit.
+                names.sort(key=lambda name: re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", q).start())
             return self.compare(names, next(iter(explicit)), "difference" if difference else ("min" if early else "max"))
         if len(names) != 1:
             return decision("missing_context", pool)
@@ -451,28 +462,7 @@ class FactGraph:
                 if town and sep and country:
                     return decision("location_component", group, country)
             return decision("unknown_relation")
-        if re.match(r"^ist (?:die |der |das )?.+ von ", q) or (not event and re.match(r"^(ist|hat|is) ", q)):
-            for prop in explicit:
-                claim = re.fullmatch(r"ist (?:die |der |das )?" + re.escape(prop) + " von " + re.escape(name) + r" (.+)", q)
-                if claim:
-                    group = [f for f in pool if key(f.relation) == prop]
-                    choice = self.unique(group)
-                    if not choice["accepted"]:
-                        return choice
-                    value = group[0].value
-                    actual, proposed = number(value), number(clean(text)[-len(claim[1]):])
-                    if bool(actual) != bool(proposed):
-                        return decision("incompatible_units", group)
-                    if actual and proposed:
-                        if actual[1] != proposed[1]:
-                            return decision("incompatible_units", group)
-                        same = actual[0] == proposed[0]
-                        if same and actual[2]:
-                            return decision("approximate", group, f"Nur ungefähr belegt. {value}.")
-                    else:
-                        same = key(value) == claim[1]
-                    return decision("confirmation" if same else "contradiction", group,
-                                    ("Ja. " if same else "Abweichender Eintrag. ") + value)
+        if not event and re.match(r"^(ist|hat|is) ", q):
             return decision("unknown_relation")
         if any(has(q, w) for w in ("wie teuer", "wie viele", "wie viel", "how many", "how much")) and not explicit:
             return decision("unknown_relation")
@@ -499,6 +489,10 @@ class FactGraph:
             return decision("unknown_relation")
         if len(explicit) > 1:
             return decision("missing_context", pool)
+        # Do not accept arbitrary text merely containing both a name and a property.
+        if not parsed and not kind and not re.fullmatch(
+                r"wie (?:hoch|lang|schwer|breit) ist " + re.escape(name), q):
+            return decision("unknown_entity")
         chosen = [f for f in pool if key(f.relation) in explicit and (not kind or f.kind == kind)]
         return self.unique(chosen)
 

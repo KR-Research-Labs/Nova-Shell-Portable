@@ -4155,6 +4155,18 @@ class NovaAtheriaRuntime:
         if not retrieved:
             if reasons & {"ambiguous", "feedback_conflict"}:
                 clarification = "Mehrere Zuordnungen widersprechen sich. Welche Variante meinst du?"
+            elif "ambiguous_year" in reasons:
+                evidence = self.facts.resolve(query)["evidence"]
+                choices = ", ".join(f"{e['relation']} ({e['value']})" for e in evidence)
+                clarification = f"Welches Ereignis bei {evidence[0]['entity']} meinst du? {choices}"
+            elif "missing_class" in reasons:
+                clarification = 'Welche Objekte gehören zur Gruppe? Nutze atheria train fact "Name" "Typ" "Klasse".'
+            elif "incomplete_group" in reasons:
+                clarification = "Mindestens einem Gruppenmitglied fehlt der angefragte Wert."
+            elif "count_mismatch" in reasons:
+                clarification = "Die angegebene Anzahl passt nicht zur gespeicherten Gruppe."
+            elif "division_by_zero" in reasons:
+                clarification = "Ein Verhältnis zu null ist nicht definiert."
             elif "tie" in reasons:
                 clarification = "Die gespeicherten Werte sind gleich. Was möchtest du vergleichen?"
             elif "incompatible_units" in reasons:
@@ -6338,7 +6350,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R7",
+            "portable_revision": "R8",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6368,7 +6380,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R7 | Fakten und Kontext",
+            "Portable R8 | Fakten und Kontext",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",

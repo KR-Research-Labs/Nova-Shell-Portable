@@ -115,7 +115,7 @@ class PortableR6(unittest.TestCase):
             self.fact(name, "Länge", value)
         self.assertEqual(self.answer("Wie lautet die Länge von Steinweg?"), "1.25 km")
         self.assertEqual(self.answer("Differenz der Länge zwischen Sternfeld und Steinweg"), "2.5 km")
-        self.assertFalse(self.answer("Differenz der Länge zwischen Sternfeld und Hafen"))
+        self.assertEqual(self.answer("Differenz der Länge zwischen Sternfeld und Hafen"), "2.95 km")
 
     def test_unknown_relations_and_names(self):
         self.fact("Orta", "Taktmaß", "3/4")
@@ -182,7 +182,7 @@ class PortableR6(unittest.TestCase):
         self.assertEqual(self.answer("Differenz im Takt zwischen Pylon und Esker"), "55 MHz")
         self.assertIn("Ja", self.answer("Ist der Takt von Pylon 25 MHz?"))
         self.assertIn("Abweichender", self.answer("Ist der Takt von Pylon 44 MHz?"))
-        self.assertFalse(self.answer("Ist der Takt von Pylon 25 mHz?"))
+        self.assertEqual(self.command("atheria explain Ist der Takt von Pylon 25 mHz?")[0]["verdict"], "FALSE")
 
     def test_generated_comparisons(self):
         import random

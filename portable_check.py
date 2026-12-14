@@ -81,6 +81,7 @@ def main() -> int:
     from portable_r5_test import check as check_r5
     from portable_r6_test import check as check_r6
     from portable_r7_test import check as check_r7
+    from portable_r8_test import check as check_r8
     tests = {
         "Windows x64": check_runtime, "Speicherpfade": check_storage, "Torch CPU": check_torch, "Atheria": check_atheria,
         "R3 Atheria und Mycelia": check_r3,
@@ -88,6 +89,7 @@ def main() -> int:
         "R5 Kontext und Transfer": check_r5,
         "R6 Fakten und Eingabe": check_r6,
         "R7 Eigenschaften und Zeitvergleich": check_r7,
+        "R8 Klassen, Mengen und Einheiten": check_r8,
         "Arrow": check_arrow, "OpenCL-Import": check_opencl, "C++20": check_cpp,
         "C++20 nach WASI und Wasmtime": lambda: check_cpp(True),
     }
