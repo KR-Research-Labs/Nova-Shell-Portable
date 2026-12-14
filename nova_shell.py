@@ -3443,7 +3443,7 @@ class NovaAtheriaRuntime:
             rejected = any(self.feedback.get(context_memory.key(dict(row, answer=row["value"])), {}).get(query_key) == "reject"
                            for row in sources)
             if rejected:
-                answer.update(reason="feedback", accepted=False, answer="", score=0.0)
+                answer.update(reason="feedback", verdict="UNKNOWN", accepted=False, answer="", score=0.0)
             if not answer["accepted"] and _reasons is not None:
                 _reasons.add(answer["reason"])
             return [answer] if explain or answer["accepted"] else []
@@ -6338,7 +6338,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R6",
+            "portable_revision": "R7",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6368,7 +6368,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R6 | Fakten und Kontext",
+            "Portable R7 | Fakten und Kontext",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",

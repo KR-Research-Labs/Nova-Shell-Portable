@@ -30,9 +30,9 @@ EVENTS = {
     "birth": ("Geburtsjahr", "Geburtsort", "", r"geboren|geburt|born"),
     "discover": ("Entdeckungsjahr", "Entdeckungsort", "Entdecker", r"entdeckt|entdeckte|entdeckung|discovered"),
     "compose": ("Kompositionsjahr", "Kompositionsort", "Komponist", r"komponiert|komponierte|komposition|composed"),
-    "build": ("Baujahr", "Bauort", "Erbauer", r"baute|gebaut|errichtet|erbaut|built"),
-    "publish": ("Erscheinungsjahr", "Erscheinungsort", "Autor", r"erschien|veröffentlicht|veröffentlichte|published"),
-    "start": ("Startjahr", "Startort", "Leiter", r"startete|gestartet|begann|started|launched"),
+    "build": ("Baujahr", "Bauort", "Erbauer", r"bau|baute|gebaut|errichtet|erbaut|built"),
+    "publish": ("Erscheinungsjahr", "Erscheinungsort", "Autor", r"veröffentlichung|erscheinen|erschien|veröffentlicht|veröffentlichte|published"),
+    "start": ("Startjahr", "Startort", "Leiter", r"start|startete|gestartet|begann|started|launched"),
 }
 YEAR = {key(v[0]) for v in EVENTS.values()} | {"jahr", "year"}
 PLACE = {key(v[1]) for v in EVENTS.values()} | {"stadt", "ort", "standort", "hauptstadt", "city", "location"}
@@ -97,7 +97,13 @@ def fields(question: str):
     m = re.fullmatch(r"wer (?:war|ist) (?:der|die) ([\w-]+) (?:der|des|von) (.+)", q, re.I)
     if m and key(m[1]) in PERSON:
         return subject(m[2]), m[1]
+    m = re.fullmatch(r"(?:aus welchem (?:land|staat)|woher) (?:kommt|stammt|kam|stammte) (.+)", q, re.I)
+    if m:
+        return subject(m[1]), "Herkunftsland"
     for date, place, person, verbs in EVENTS.values():
+        m = re.fullmatch(rf"(wann|wo|when|where|in welchem jahr) (?:{verbs}) (.+)", q, re.I)
+        if m:
+            return subject(m[2]), place if m[1].casefold() in {"wo", "where"} else date
         m = re.fullmatch(rf"(wer|who) (?:{verbs}) (.+)", q, re.I)
         if m and person:
             return subject(m[2]), person
@@ -113,7 +119,10 @@ def show(n: Decimal) -> str:
 
 def decision(reason, facts=(), answer="", calculation=""):
     facts = list(facts)
-    return dict(reason=reason, accepted=bool(answer), answer=answer,
+    verdict = {"confirmation": "TRUE", "contradiction": "FALSE"}.get(reason)
+    if not answer or reason == "approximate":
+        verdict = "UNKNOWN"
+    return dict(verdict=verdict, reason=reason, accepted=bool(answer), answer=answer,
                 category=facts[0].category if facts else "", score=1.0 if answer else 0.0,
                 question=facts[0].question if facts else "", exact=reason == "exact",
                 evidence=[f.evidence() for f in facts], calculation=calculation,
@@ -161,7 +170,7 @@ class FactGraph:
             return decision("unknown_relation")
         if not all(map(valid, selected)):
             return decision("invalid_value", selected)
-        if len({(key(f.name), key(f.relation), f.value.casefold()) for f in selected}) != 1:
+        if len({(key(f.name), key(f.relation), f.value) for f in selected}) != 1:
             return decision("ambiguous", selected)
         return decision(reason, selected, selected[0].value)
 
@@ -175,6 +184,10 @@ class FactGraph:
             chosen.append(group[0])
         if len(chosen) < 2:
             return decision("missing_context", chosen)
+        return self.calculate(chosen, op)
+
+    @staticmethod
+    def calculate(chosen, op):
         values = [number(f.value) for f in chosen]
         if not all(values) or len({n[1] for n in values}) != 1:
             return decision("incompatible_units", chosen)
@@ -224,6 +237,114 @@ class FactGraph:
             evidence.append(group[0])
         return decision("combined", evidence, ", ".join(f.value for f in evidence))
 
+    def temporal(self, q, names):
+        """Bind each operand to its own relation. Never infer from storage order."""
+        if len(names) != 2:
+            return None
+        marked = q
+        for i, name in enumerate(names):
+            marked = re.sub(r"(?<!\w)" + re.escape(name) + r"(?!\w)", f"@{i}", marked)
+        if marked.count("@") != 2 or any(marked.count(f"@{i}") != 1 for i in range(2)):
+            return decision("unknown_entity")
+        article = r"(?:(?:der|die|das|dem|den|des|the) )?"
+        operand = article + r"(?:(\w+) (?:von |der |des )?)?@(\d)"
+        diff = re.fullmatch(r"(?:wie viele jahre (?:liegen |lagen |sind )?|jahresdifferenz |how many years )"
+                            r"(?:zwischen|between) " + operand + r" (?:und|and) " + operand, marked)
+        order = re.fullmatch(r"(?:(?:wurde|war|ist|lag|fand|\w+te) )" + operand +
+                             r" (vor|nach) " + operand + r"(?: (\w+))?", marked)
+        if not (diff or order):
+            return None
+
+        def relation(word):
+            if not word:
+                return None
+            if word.endswith("jahr"):
+                return word
+            for date, _, _, pattern in EVENTS.values():
+                if re.fullmatch(pattern, word):
+                    return key(date)
+            return False
+
+        if diff:
+            first, a, second, b = diff.groups()
+            op = "difference"
+        else:
+            first, a, op, second, b, suffix = order.groups()
+            verb = marked.split()[0]
+            if verb not in {"wurde", "war", "ist", "lag", "fand"}:
+                if suffix:
+                    return decision("unknown_relation")
+                suffix = verb
+            if suffix and first:
+                return decision("unknown_relation")
+            first = first or suffix
+        left, right = relation(first), relation(second)
+        if left is False or right is False:
+            return decision("unknown_relation")
+        # A shared noun in "zwischen der Gründung von X und Y" scopes both.
+        if diff and left and not right:
+            right = left
+        chosen = []
+        for index, prop in [(a, left), (b, right)]:
+            candidates = [f for f in self.by_entity[names[int(index)]]
+                          if f.kind == "year" and (not prop or key(f.relation) == prop)]
+            if not prop and len({key(f.relation) for f in candidates}) > 1:
+                return decision("missing_context", candidates)
+            check = self.unique(candidates)
+            if not check["accepted"]:
+                return check
+            chosen.append(candidates[0])
+        if diff:
+            return self.calculate(chosen, op)
+        x, y = chosen
+        xv, _, xa = number(x.value)
+        yv, _, ya = number(y.value)
+        detail = f"{x.name} ({x.relation} {x.value}), {y.name} ({y.relation} {y.value})"
+        if xv == yv or xa or ya:
+            # Approximate dates do not define reliable bounds.
+            if xv == yv:
+                return decision("tie", chosen)
+            return decision("approximate", chosen,
+                            ("Nach den ungefähren Jahresangaben ja. " if (xv < yv if op == "vor" else xv > yv)
+                             else "Nach den ungefähren Jahresangaben nein. ") + detail,
+                            f"{xv} {'<' if xv < yv else '>'} {yv}")
+        ok = xv < yv if op == "vor" else xv > yv
+        return decision("confirmation" if ok else "contradiction", chosen,
+                        ("Ja. " if ok else "Nein. ") + detail,
+                        f"{xv} {'<' if xv < yv else '>'} {yv}")
+
+    def single(self, q, name, pool):
+        """Map grammatical variants onto the same stored property."""
+        entity = r"(?:(?:der|die|das|den) )?" + re.escape(name)
+        origin = r"(?:stammt|kommt|stammte|kam)"
+        ask = re.fullmatch(r"(?:aus welchem (?:land|staat)|woher) " + origin + " " + entity, q)
+        claim = re.fullmatch(origin + " " + entity + r" aus (?:(?:der|den|dem) )?(.+)", q)
+        if ask or claim:
+            group = [f for f in pool if key(f.relation) in {"herkunftsland", "ursprungsland", "herkunftsstaat"}]
+            check = self.unique(group)
+            if not claim or not check["accepted"]:
+                return check
+            if re.search(r"\b(und|oder|auch|nur|aus)\b", claim[1]):
+                return decision("unknown_relation")
+            same = key(subject(group[0].value)) == claim[1]
+            return decision("confirmation" if same else "contradiction", group,
+                            ("Ja. " if same else "Nein. ") + group[0].value)
+        for date, _, _, pattern in EVENTS.values():
+            match = re.fullmatch(r"(?:" + pattern + ") " + entity +
+                                 r" (?:im jahr(?:e)? )?(\d{1,4})", q)
+            if match:
+                group = [f for f in pool if key(f.relation) == key(date)]
+                check = self.unique(group)
+                if not check["accepted"]:
+                    return check
+                year, _, approx = number(group[0].value)
+                if approx:
+                    return decision("approximate", group, "Nur ungefähr belegt. " + group[0].value)
+                same = year == int(match[1])
+                return decision("confirmation" if same else "contradiction", group,
+                                ("Ja. " if same else "Nein. ") + group[0].value)
+        return None
+
     def resolve(self, text):
         """Return None only if the question is outside the graph's scope."""
         if not self.rows:
@@ -254,8 +375,30 @@ class FactGraph:
         pool = [f for name in names for f in self.by_entity[name]]
         if re.search(r"\b(nicht|kein|nie|never|not)\b", q):
             return decision("unsupported_negation")
+        if len(names) == 1:
+            if not group_query:
+                masked = re.sub(r"(?<!\w)" + re.escape(names[0]) + r"(?!\w)", "@", q)
+                if event and not re.search(r" (?:und|and) ", masked) and re.match(r"^(wann|wo|wer|in welchem jahr|in welcher stadt|an welchem ort|where|when|who) ", q):
+                    if not re.fullmatch(r"(?:wann|wo|wer|in welchem jahr|in welcher stadt|an welchem ort|where|when|who) "
+                                        r"(?:(?:wurde|war|ist|was|hat|hatte) (?:der |die |das |den |the )?@ (?:" + event[3] +
+                                        r")|(?:" + event[3] + r") (?:der |die |das |den |the )?@)", masked):
+                        return decision("unknown_entity")
+            result = self.single(q, names[0], pool)
+        else:
+            result = self.temporal(q, names) if not group_query else None
+        if result is not None:
+            return result
         explicit = {key(f.relation) for f in pool if has(q, key(f.relation))}
         if early or late or difference:
+            if re.search(r"wie viele jahre|how many years", q) and not group_query:
+                return decision("unknown_entity")
+            if difference and not group_query:
+                # A qualifier must name the stored relation, without another unit.
+                qualifier = re.fullmatch(r"(?:(?:was ist|wie gross ist) (?:die |der )?)?"
+                                         r"(?:differenz|unterschied|abstand|difference) "
+                                         r"(?:(?:im|der|des|in|von) )?(.+?) (?:zwischen|between) .+", q)
+                if not qualifier or qualifier[1] not in explicit:
+                    return decision("unknown_relation")
             if not group_query:
                 # Compare only fully identified entities. A known prefix of
                 # an unknown name must not count as another operand.
@@ -276,6 +419,8 @@ class FactGraph:
             if event:
                 explicit.add(key(event[0]))
             if not explicit:
+                if difference or not re.search(r"\b(früher|später|älter|jünger|zuerst|zuletzt|earlier|later|first|last)\b", q):
+                    return decision("unknown_relation")
                 explicit = {key(f.relation) for f in pool if f.kind == "year"}
             if len(explicit) != 1 or (early and late):
                 return decision("missing_context", pool)
@@ -306,7 +451,7 @@ class FactGraph:
                 if town and sep and country:
                     return decision("location_component", group, country)
             return decision("unknown_relation")
-        if not event and re.match(r"^(ist|hat|is) ", q):
+        if re.match(r"^ist (?:die |der |das )?.+ von ", q) or (not event and re.match(r"^(ist|hat|is) ", q)):
             for prop in explicit:
                 claim = re.fullmatch(r"ist (?:die |der |das )?" + re.escape(prop) + " von " + re.escape(name) + r" (.+)", q)
                 if claim:
@@ -316,6 +461,8 @@ class FactGraph:
                         return choice
                     value = group[0].value
                     actual, proposed = number(value), number(clean(text)[-len(claim[1]):])
+                    if bool(actual) != bool(proposed):
+                        return decision("incompatible_units", group)
                     if actual and proposed:
                         if actual[1] != proposed[1]:
                             return decision("incompatible_units", group)
@@ -362,6 +509,12 @@ class FactGraph:
         actor = re.fullmatch(r"hat (.+?) (?:das |die |den )?" + re.escape(entity) + r" (?:.+)", q)
         if actor:
             tests.append((agent, actor[1]))
+        if not actor:
+            # Account for the whole subject before extracting any date.
+            prefix = r"(?:wurde|war|ist|was|did) (?:(?:der|die|das|the) )?" + re.escape(entity)
+            modifier = r"(?: (?:im jahr )?\d{3,4}| (?:vor|nach|before|after) \d{3,4}| in .+)"
+            if not re.fullmatch(prefix + modifier + r"{1,2} (?:" + event[3] + r")", q):
+                return decision("unknown_entity")
         remaining = q.replace(entity, " ")
         if len(re.findall(r"\b\d+\b", remaining)) > 1:
             return decision("missing_context")
@@ -386,6 +539,8 @@ class FactGraph:
         location = re.search(r"\bin (.+?)(?: (?:im jahr )?\d{3,4})? (?:" + event[3] + r")$", remaining)
         if location:
             tests.append((place, location[1]))
+        if " in " in remaining and not location:
+            return decision("unknown_relation")
         if not tests:
             return decision("unknown_relation")
         used, conflicts, uncertain = [], [], []

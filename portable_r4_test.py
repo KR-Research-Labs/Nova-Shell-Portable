@@ -78,7 +78,7 @@ class PortableR4(unittest.TestCase):
         rows = self.command("atheria explain " + BODY)
         self.assertTrue(any(r["reason"] == "conflict" for r in rows))
         self.assertFalse(any(r["accepted"] for r in rows))
-        self.assertEqual(self.command("doctor json")["portable_revision"], "R6")
+        self.assertEqual(self.command("doctor json")["portable_revision"], "R7")
 
     def test_temporal_noise(self):
         original = self.core.search_training(SERVER)

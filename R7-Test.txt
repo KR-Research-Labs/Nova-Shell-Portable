@@ -1,0 +1,42 @@
+﻿Nova Shell Portable R7 – Windows-Test
+In Windows CMD zuerst START.cmd --check, dann START.cmd.
+Nur die Befehlszeilen eines Blocks kopieren. In Nova Shell paste tippen.
+Vorschau prüfen. Enter für eine Zeile, alle für den Rest oder q zum Abbrechen.
+
+1. Version und Daten
+doctor json
+atheria init
+atheria facts
+
+2. Nur in einem leeren Testprofil. Bei vorhandenen R6-Daten direkt zu 3.
+atheria train fact "Sputnik 1" "Startjahr" "1957"
+atheria train fact "Sputnik 1" "Herkunftsland" "Sowjetunion"
+atheria train fact "Apollo 11" "Startjahr" "1969"
+atheria train fact "Hubble" "Startjahr" "1990"
+atheria train qa --question "Welches Druckjahr ist für Jikji überliefert?" --answer "1377" --category buchdruck
+atheria train qa --question "Welches Druckjahr ist für Gutenberg-Bibel überliefert?" --answer "Um 1455" --category buchdruck
+
+3. Frühere Fehlfälle. Erwartet werden Sowjetunion, drei Widerlegungen, ein ungefähres Ja und 580 Jahre.
+atheria chat Aus welchem Land stammt Sputnik 1?
+atheria chat Startete Apollo 11 im Jahr 1957?
+atheria chat Stammt Sputnik 1 aus den USA?
+atheria chat Wurde Hubble vor Sputnik 1 gestartet?
+atheria chat Wurde die Gutenberg-Bibel vor Apollo 11 gedruckt?
+atheria explain Wie viele Jahre liegen zwischen dem Druck des Jikji und dem Start von Sputnik 1?
+
+4. Fiktive Daten in einem Testprofil
+atheria train fact "Nordbogen" "Baujahr" "1874"
+atheria train fact "Nordbogen" "Eröffnungsjahr" "1890"
+atheria train fact "Archiv" "Gründungsjahr" "1919"
+atheria train fact "Rotsee" "Tiefe" "57 m"
+atheria train fact "Blausee" "Tiefe" "65 m"
+
+5. Erwartet werden Rückfrage, 29 Jahre, 45 Jahre, TRUE, 8 m. Die letzten drei Fragen dürfen keine Bestätigung oder erfundene Zahl liefern.
+atheria chat Wie viele Jahre liegen zwischen Nordbogen und Archiv?
+atheria chat Wie viele Jahre liegen zwischen der Eröffnung von Nordbogen und der Gründung von Archiv?
+atheria chat Wie viele Jahre liegen zwischen dem Bau von Nordbogen und der Gründung von Archiv?
+atheria explain Wurde Archiv nach der Eröffnung von Nordbogen gegründet?
+atheria chat Differenz der Tiefe zwischen Rotsee und Blausee
+atheria explain Differenz der Tiefe in kg zwischen Rotsee und Blausee
+atheria chat Wurde Nordbogen Süd 1874 gebaut?
+atheria chat Differenz im Preis zwischen Sputnik 1 und Hubble

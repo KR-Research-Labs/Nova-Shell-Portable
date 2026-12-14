@@ -1,6 +1,6 @@
-# Nova Shell Portable · Windows x64 · 0.8.32 R6
+# Nova Shell Portable · Windows x64 · 0.8.32 R7
 
-**Portable R6** · [Fakten, Vergleiche und Mehrzeileneingabe](./PortableR6.md). Ältere Downloadlinks führen zu R2.
+**Portable R7** · [Fakten, Vergleiche und Mehrzeileneingabe](./PortableR7.md). Ältere Downloadlinks führen zu R2.
 
 [Archivdownload R2](https://github.com/KR-Research-Labs/Nova-Shell-Portable/releases/download/v0.8.32-r2/Nova-shell-0.8.32-Windows-x64-Portable-R2.zip) · [Schnellstart](./QuickStart.md) · [Installation und Umzug](./Installation.md) · [Release und Prüfsummen](./BuildAndRelease.md)
 
