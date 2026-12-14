@@ -49,13 +49,13 @@ def clipboard_text() -> str:
 
 
 # Some console hosts discard line breaks before Python gets to see them.
-# Recover only adjacent read-only Atheria questions. Never split arbitrary
+# Recover only adjacent read-only Atheria requests. Never split arbitrary
 # commands, quoted text, Python code or shell pipelines on guessed boundaries.
-_JOINED = re.compile(r"(?<=[?？!])\s*(?=atheria\s+(?:chat|search|explain)\s+)", re.I)
+_JOINED = re.compile(r"(?<=[?？!])\s*(?=atheria\s+(?:chat|search|explain|derive|facts|history)\s+)", re.I)
 
 
 def separate(line: str) -> list[str]:
-    if not re.match(r"^\s*atheria\s+(chat|search|explain)\s+", line, re.I):
+    if not re.match(r"^\s*atheria\s+(chat|search|explain|derive|facts|history)\s+", line, re.I):
         return [line]
     if any(marker in line for marker in ('"', "'", "|", "`")):
         return [line]
