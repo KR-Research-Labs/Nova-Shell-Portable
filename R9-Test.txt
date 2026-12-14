@@ -1,0 +1,66 @@
+﻿Nova Shell Portable R9 – Weberei und Falsifikation
+In Windows CMD zuerst START.cmd --check, danach START.cmd.
+Je Block nur die Befehle kopieren. In Nova Shell paste tippen und die Vorschau prüfen.
+Die Trainingsbefehle ändern das lokale Profil. Für die Gegenprobe eine Testkopie verwenden.
+
+1. Zustand prüfen
+doctor json
+atheria init
+atheria facts
+
+2. Nur wenn die drei Webstühle fehlen
+atheria train fact "Atlas" "Typ" "Webstuhl"
+atheria train fact "Atlas" "Spulen" "24"
+atheria train fact "Atlas" "Garnverbrauch" "1200 m"
+atheria train fact "Atlas" "Leistung" "4 kW"
+atheria train fact "Atlas" "Baujahr" "1998"
+atheria train fact "Meridian" "Typ" "Webstuhl"
+atheria train fact "Meridian" "Spulen" "48"
+atheria train fact "Meridian" "Garnverbrauch" "2.4 km"
+atheria train fact "Meridian" "Leistung" "6500 W"
+atheria train fact "Meridian" "Baujahr" "2010"
+atheria train fact "Phoenix" "Typ" "Webstuhl"
+atheria train fact "Phoenix" "Spulen" "72"
+atheria train fact "Phoenix" "Garnverbrauch" "3600 m"
+atheria train fact "Phoenix" "Leistung" "9 kW"
+atheria train fact "Phoenix" "Baujahr" "2024"
+
+3. Frühere offene Fragen
+atheria chat Wie viel Garn verbraucht Atlas pro Spule?
+atheria chat Welcher Webstuhl verbraucht am wenigsten Garn pro Spule?
+atheria chat Welcher Webstuhl hat die geringste Leistung pro Spule?
+atheria chat Wie viel Energie benötigt Phoenix in acht Stunden?
+atheria chat Wie viel Energie benötigen alle Webstühle zusammen in acht Stunden?
+atheria chat Welche Gemeinsamkeit haben alle drei Webstühle hinsichtlich ihres Garnverbrauchs pro Spule?
+
+Erwartet werden 50 m/Spule, drei Gleichplatzierte, Phoenix mit 125 W/Spule,
+72 kWh, 156 kWh und der gemeinsame Wert 50 m/Spule. Die Energieangaben
+gelten bei konstanter Leistung.
+
+4. Ausgangslauf speichern, bevor Titan hinzukommt
+atheria explain Welcher Webstuhl hat die geringste Leistung pro Spule?
+atheria derive Phoenix Leistung / Spulen
+atheria discover Webstuhl
+atheria validate Webstuhl
+
+Erwartet werden die Hypothese Garnverbrauch / Spulen = 50 und no_new_data.
+Die Laufnummer des ersten discover steht unter id.
+
+5. Neue Beobachtung. Die Leistung ist absichtlich nicht angegeben.
+atheria train fact "Titan" "Typ" "Webstuhl"
+atheria train fact "Titan" "Spulen" "100"
+atheria train fact "Titan" "Garnverbrauch" "4200 m"
+mycelia validate Webstuhl
+atheria chat Welche Gemeinsamkeit haben alle Webstühle hinsichtlich ihres Garnverbrauchs pro Spule?
+atheria chat Wie viel Energie benötigen alle Webstühle zusammen in acht Stunden?
+
+Erwartet werden falsified mit Titan = 42 und eine offene Leistungsprüfung.
+Die Gesamtenergie aller vier Maschinen ist ohne Titans Leistung unbekannt.
+
+6. Neue Suche und Protokoll
+mycelia discover Webstuhl
+atheria history Webstuhl
+
+Der neue Lauf zeigt counterexamples und Titan als Ausnahme. Die ursprüngliche
+Hypothese bleibt im Verlauf stehen. Eine erneute Prüfung mit Ausgangslaufnummer
+ist über atheria validate Webstuhl NUMMER möglich. NUMMER ersetzen.

@@ -4165,6 +4165,10 @@ class NovaAtheriaRuntime:
                 clarification = "Mindestens einem Gruppenmitglied fehlt der angefragte Wert."
             elif "count_mismatch" in reasons:
                 clarification = "Die angegebene Anzahl passt nicht zur gespeicherten Gruppe."
+            elif "invalid_duration" in reasons:
+                clarification = "Bitte nenne eine nichtnegative Dauer in Sekunden, Minuten, Stunden oder Tagen."
+            elif "uncertain_quantity" in reasons:
+                clarification = "Für diese Berechnung fehlt ein eindeutiger, exakter Zahlenwert."
             elif "division_by_zero" in reasons:
                 clarification = "Ein Verhältnis zu null ist nicht definiert."
             elif "tie" in reasons:
@@ -6350,7 +6354,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R8",
+            "portable_revision": "R9",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6380,7 +6384,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R8 | Fakten und Kontext",
+            "Portable R9 | Fakten und Kontext",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",
@@ -9430,12 +9434,29 @@ class NovaShell:
 
         return CommandResult(output="", error="usage: memory embed|search|list|namespace|project|status ...")
 
+    def _investigate(self, parts: list[str]) -> CommandResult:
+        try:
+            if len(parts) != 2 and not (parts[0] == "validate" and len(parts) == 3):
+                raise ValueError("discover <Klasse> | validate <Klasse> [Laufnummer] | history <Klasse>")
+            if self.atheria._training_error:
+                raise ValueError(self.atheria._training_error)
+            baseline = int(parts[2]) if len(parts) == 3 else None
+            if baseline is not None and not 0 < baseline < 2**63:
+                raise ValueError("Ungültige Laufnummer")
+            report = self.mycelia.investigate(self.atheria.facts, parts[0], parts[1], baseline)
+            return CommandResult(output=json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                                 data=report, data_type=PipelineType.OBJECT)
+        except (ValueError, sqlite3.Error, OSError) as exc:
+            return CommandResult(output="", error=str(exc))
+
     def _run_atheria(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
         if not parts:
-            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|search|explain|feedback|chat|evolve ...")
+            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|derive|discover|validate|history|search|explain|feedback|chat|evolve ...")
 
         action = parts[0]
+        if action in {"discover", "validate", "history"}:
+            return self._investigate(parts)
 
         if action == "status":
             payload = self.atheria.status_payload()
@@ -9837,6 +9858,16 @@ class NovaShell:
                 return CommandResult(output="", error="usage: atheria guardian policy list|show <category>|set <category> <json>")
             return CommandResult(output="", error="usage: atheria guardian status|recommend|spawn-recommended|prune|policy ...")
 
+        if action == "derive":
+            if len(parts) != 5:
+                return CommandResult(output="", error='usage: atheria derive "Name" "Merkmal" / "Merkmal"')
+            from nova.derived import calculate
+            try:
+                payload = calculate(self.atheria.facts, *parts[1:])
+            except ValueError as exc:
+                return CommandResult(output="", error=str(exc))
+            return CommandResult(output=json.dumps(payload, ensure_ascii=False) + "\n",
+                                 data=payload, data_type=PipelineType.OBJECT)
         if action == "facts":
             data = [f.evidence() for f in self.atheria.facts.rows
                     if len(parts) == 1 or facts.key(f.name) == facts.key(" ".join(parts[1:]))]
@@ -10038,7 +10069,7 @@ class NovaShell:
                 system_prompt=system_prompt,
             )
 
-        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|search|explain|feedback|chat|evolve ...")
+        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|facts|derive|discover|validate|history|search|explain|feedback|chat|evolve ...")
 
     def _run_tool(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
@@ -10622,8 +10653,10 @@ class NovaShell:
     def _run_mycelia(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
         if not parts:
-            return CommandResult(output="", error="usage: mycelia population|breed|fitness|select|lineage|species|ecology|coevolve ...")
+            return CommandResult(output="", error="usage: mycelia discover|validate|history|population|breed|fitness|select|lineage|species|ecology|coevolve ...")
         action = parts[0]
+        if action in {"discover", "validate", "history"}:
+            return self._investigate(parts)
         if action == "list":
             payload = self.mycelia.list_populations()
             return CommandResult(output=json.dumps(payload, ensure_ascii=False) + "\n", data=payload, data_type=PipelineType.OBJECT)
@@ -10977,7 +11010,7 @@ class NovaShell:
                 coevolve=coevolve,
                 report_file_text=report_file_text,
             )
-        return CommandResult(output="", error="usage: mycelia population|breed|fitness|select|lineage|species|ecology|coevolve ...")
+        return CommandResult(output="", error="usage: mycelia discover|validate|history|population|breed|fitness|select|lineage|species|ecology|coevolve ...")
 
     def _run_ai(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)

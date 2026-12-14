@@ -356,6 +356,10 @@ class FactGraph:
         if direct:
             return self.unique(direct, "exact")
         from .structured import group_query, individual
+        from .derived import derive
+        derived = derive(self, q)
+        if derived is not None:
+            return derived
         group = group_query(self, q)
         if group is not None:
             return group
