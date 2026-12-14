@@ -15,6 +15,7 @@ import io
 import html
 import http.server
 import threading
+from functools import wraps
 import time
 import json
 import math
@@ -47,6 +48,7 @@ from pathlib import Path
 from portable_data import DATA, MEMORY, LENS
 from contextvars import ContextVar
 from nova.relevance import evidence
+from nova import context_memory
 
 # Keep member instructions and recalled context out of the retrieval query.
 _MYCL_TASK: ContextVar[str | None] = ContextVar("mycelia_task", default=None)
@@ -1476,10 +1478,20 @@ class LWWMapCRDT:
                 self.values[key] = candidate
 
 
+def _serialized_store(method):
+    """Serialize a store's complete transactions across shell and watcher threads."""
+    @wraps(method)
+    def locked(self, *args, **kwargs):
+        with self._store_lock:
+            return method(self, *args, **kwargs)
+    return locked
+
+
 class NovaLensStore:
     """Persistent lineage store with content-addressable payload snapshots."""
 
     def __init__(self, base_dir: str | Path = ".nova_lens") -> None:
+        self._store_lock = threading.RLock()
         self.base = Path(base_dir).resolve()
         self.base.mkdir(parents=True, exist_ok=True)
         self.cas_dir = self.base / "cas"
@@ -1538,6 +1550,7 @@ class NovaLensStore:
             return ""
         return path.read_text(encoding="utf-8", errors="replace")
 
+    @_serialized_store
     def record(self, stage: str, result: CommandResult, trace_id: str, data_preview: str) -> str:
         snap_id = uuid.uuid4().hex[:12]
         output_hash = self._store_blob(result.output or "")
@@ -1558,6 +1571,7 @@ class NovaLensStore:
         self.conn.commit()
         return snap_id
 
+    @_serialized_store
     def list(self, limit: int = 10) -> list[dict[str, Any]]:
         cur = self.conn.execute(
             "SELECT id, ts, trace_id, stage, error, data_type, output_hash, data_hash FROM snapshots ORDER BY ts DESC LIMIT ?",
@@ -1578,6 +1592,7 @@ class NovaLensStore:
             for r in rows
         ]
 
+    @_serialized_store
     def get(self, snap_id: str) -> dict[str, Any] | None:
         cur = self.conn.execute(
             "SELECT id, ts, trace_id, stage, error, data_type, output_hash, data_hash FROM snapshots WHERE id = ?",
@@ -1605,6 +1620,7 @@ class NovaLensStore:
             return CommandResult(output="", error="snapshot not found")
         return CommandResult(output=data.get("output", ""), data=data, data_type=PipelineType.OBJECT)
 
+    @_serialized_store
     def record_fork(
         self,
         *,
@@ -1652,6 +1668,7 @@ class NovaLensStore:
         self.conn.commit()
         return payload
 
+    @_serialized_store
     def list_forks(self, limit: int = 10) -> list[dict[str, Any]]:
         cur = self.conn.execute(
             """
@@ -1675,6 +1692,7 @@ class NovaLensStore:
             for row in rows
         ]
 
+    @_serialized_store
     def get_fork(self, fork_id: str) -> dict[str, Any] | None:
         cur = self.conn.execute(
             """
@@ -1702,6 +1720,7 @@ class NovaLensStore:
             "fork_data_preview": self._load_blob(row[9]),
         }
 
+    @_serialized_store
     def close(self) -> None:
         self.conn.close()
 
@@ -2975,6 +2994,7 @@ class NovaVectorMemory:
     DEFAULT_PATH = MEMORY / "vector_memory.db"
 
     def __init__(self, dimensions: int = 64, db_path: str | Path | None = None) -> None:
+        self._store_lock = threading.RLock()
         self.dimensions = dimensions
         self.db_path = Path(db_path or self.DEFAULT_PATH).resolve()
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -3033,6 +3053,7 @@ class NovaVectorMemory:
             return vector
         return [value / norm for value in vector]
 
+    @_serialized_store
     def embed(
         self,
         text: str,
@@ -3051,7 +3072,6 @@ class NovaVectorMemory:
             vector=self._embed(text),
             metadata=dict(metadata or {}),
         )
-        self.entries[chosen_id] = entry
         self.conn.execute(
             "INSERT OR REPLACE INTO vector_memory(id, namespace, project, text, vector_json, metadata_json, created_at) VALUES(?, ?, ?, ?, ?, ?, ?)",
             (
@@ -3065,8 +3085,10 @@ class NovaVectorMemory:
             ),
         )
         self.conn.commit()
+        self.entries[chosen_id] = entry
         return entry
 
+    @_serialized_store
     def search(self, query: str, *, limit: int = 5, namespace: str | None = None, project: str | None = None) -> list[dict[str, Any]]:
         query_vector = self._embed(query)
         scored: list[dict[str, Any]] = []
@@ -3090,6 +3112,7 @@ class NovaVectorMemory:
         scored.sort(key=lambda item: float(item["score"]), reverse=True)
         return scored[: max(1, limit)]
 
+    @_serialized_store
     def list_entries(self, *, namespace: str | None = None, project: str | None = None) -> list[dict[str, Any]]:
         rows = []
         for entry in self.entries.values():
@@ -3112,9 +3135,11 @@ class NovaVectorMemory:
     def count(self, *, namespace: str | None = None, project: str | None = None) -> int:
         return len(self.list_entries(namespace=namespace, project=project))
 
+    @_serialized_store
     def get_entry(self, entry_id: str) -> VectorMemoryEntry | None:
         return self.entries.get(entry_id)
 
+    @_serialized_store
     def close(self) -> None:
         self.conn.close()
 
@@ -3123,17 +3148,22 @@ class NovaAtheriaRuntime:
     """Optional local Atheria integration with persistent training records."""
 
     def __init__(self, runtime_config: dict[str, Any], cwd: Path) -> None:
+        self._store_lock = threading.RLock()
         self.runtime_config = runtime_config
         self.cwd = cwd
         self.storage_root = MEMORY
         self.storage_root.mkdir(parents=True, exist_ok=True)
         self.training_store_path = self.storage_root / "atheria_training.json"
         self.evolution_state_path = self.storage_root / "atheria_evolution_state.json"
+        self.feedback_path = self.storage_root / "atheria_feedback.json"
+        self.feedback = context_memory.load_feedback(self.feedback_path)
         self._module: Any = None
         self._core: Any = None
         self._core_init_error = ""
         self._embedding_model = "atheria-poincare-memory-v1"
+        self._training_error = ""
         self._loaded_training: list[dict[str, Any]] = self._load_training_rows()
+        self._context_graph = context_memory.neighbors(self._loaded_training)
         self._evolution_state = self._load_evolution_state()
 
     def _discover_source_dir(self) -> Path | None:
@@ -3181,6 +3211,8 @@ class NovaAtheriaRuntime:
         try:
             vector = [float(item) for item in embedding]
         except (TypeError, ValueError):
+            return None
+        if not all(math.isfinite(x) for x in vector):
             return None
         return self._project_to_poincare_ball(vector)
 
@@ -3298,10 +3330,11 @@ class NovaAtheriaRuntime:
         if not self.training_store_path.exists():
             return []
         try:
-            payload = json.loads(self.training_store_path.read_text(encoding="utf-8"))
-        except Exception:
-            return []
-        if not isinstance(payload, list):
+            payload = json.loads(self.training_store_path.read_text(encoding="utf-8-sig"))
+            if not isinstance(payload, list) or not all(isinstance(item, dict) for item in payload):
+                raise ValueError("Invalid training format")
+        except (ValueError, OSError) as exc:
+            self._training_error = f"Trainingsdatei unlesbar. Vor dem Training sichern und reparieren: {self.training_store_path} ({exc})"
             return []
         rows: list[dict[str, Any]] = []
         changed = False
@@ -3326,10 +3359,30 @@ class NovaAtheriaRuntime:
         return rows
 
     def _save_training_rows(self) -> None:
-        self.training_store_path.write_text(
-            json.dumps(self._loaded_training, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+        if self._training_error:
+            raise ValueError(self._training_error)
+        context_memory.write_json(self.training_store_path, self._loaded_training)
+
+    @_serialized_store
+    def label_context(self, query: str, target: str, label: str) -> dict[str, Any]:
+        matches = [r for r in self._loaded_training if r["question"].casefold() == target.strip().casefold()]
+        matches = list({context_memory.key(r): r for r in matches}.values())
+        if len(matches) != 1 or not context_memory.canonical(query):
+            raise ValueError("Eine eindeutige gespeicherte Frage und eine Anfrage angeben.")
+        record_id = context_memory.key(matches[0])
+        updated = dict(self.feedback)
+        labels = dict(updated.get(record_id, {}))
+        query_key = context_memory.canonical(query)
+        if label == "clear":
+            labels.pop(query_key, None)
+        elif label in {"accept", "reject"}:
+            labels[query_key] = label
+        else:
+            raise ValueError("Erwartet: accept, reject oder clear")
+        updated[record_id] = labels
+        context_memory.write_json(self.feedback_path, updated)
+        self.feedback = updated
+        return {"feedback": label, "examples": len(labels), "question": target}
 
     def _load_atheria_module(self) -> Any:
         if self._module is not None:
@@ -3375,15 +3428,26 @@ class NovaAtheriaRuntime:
     def _tokenize(self, text: str) -> list[str]:
         return [token for token in re.findall(r"[A-Za-z0-9_\-\u00C0-\u024F]+", text.lower()) if token]
 
-    def search_training(self, query: str, *, limit: int = 4) -> list[dict[str, Any]]:
+    @_serialized_store
+    def search_training(self, query: str, *, limit: int = 4, explain: bool = False) -> list[dict[str, Any]]:
         query_text = str(query).strip()
-        if not query_text:
+        if not query_text or limit <= 0:
             return []
-        query_vector = self._embed_text_hyperbolic(query_text)
+        query_key = context_memory.canonical(query_text)
+        query_vector = self._embed_text_hyperbolic(" ".join(sorted(context_memory.concepts(query_text))))
         scored: list[dict[str, Any]] = []
         for row in self._loaded_training:
             match = evidence(query_text, row["question"], row["category"], row["answer"])
-            if not match.exact and match.matches < match.required:
+            labels = self.feedback.get(context_memory.key(row), {}) if self.feedback else {}
+            explicit = labels.get(query_key)
+            learned = any(label == "accept" and context_memory.similar_example(query_text, sample)
+                          for sample, label in labels.items())
+            if not match.exact and not explicit and not learned and match.matches < match.required:
+                if explain:
+                    scored.append({"question": row["question"], "accepted": False, "reason": "insufficient_terms", "score": 0.0})
+                continue
+            accepted, context_score, reason = context_memory.contrast(query_text, row, labels, self._context_graph)
+            if not accepted and not explain:
                 continue
             dims = int(row.get("embedding_dims") or self._poincare_dims())
             vector = self._normalize_embedding(row.get("embedding"), dims=dims)
@@ -3401,10 +3465,15 @@ class NovaAtheriaRuntime:
             hyper_distance = self._poincare_distance(query_vector, vector)
             hyper_similarity = 1.0 / (1.0 + hyper_distance)
             lexical_support = match.support
-            score = 1.0 if match.exact else 0.82 * hyper_similarity + 0.18 * lexical_support
+            score = 0.20 * hyper_similarity + 0.45 * lexical_support + 0.35 * context_score
+            if match.exact or explicit == "accept":
+                score = 1.0
             scored.append(
                 {
                     "exact": match.exact,
+                    "accepted": accepted,
+                    "reason": reason,
+                    "context_similarity": round(context_score, 6),
                     "matched_terms": match.matches,
                     "required_terms": match.required,
                     "question": str(row["question"]),
@@ -3420,14 +3489,37 @@ class NovaAtheriaRuntime:
             )
         scored.sort(
             key=lambda item: (
+                item["accepted"],
                 float(item["score"]),
-                float(item["hyperbolic_similarity"]),
-                float(item["lexical_support"]),
+                float(item.get("hyperbolic_similarity", 0)),
+                float(item.get("lexical_support", 0)),
             ),
             reverse=True,
         )
-        return scored[: max(1, limit)]
+        # Do not silently resolve competing answers to a short or ambiguous
+        # question by the random projection's tie breaker.
+        accepted = [item for item in scored if item["accepted"]]
+        decisive = [item for item in accepted if item["exact"] or item["reason"] == "feedback"]
+        if decisive:
+            for item in accepted:
+                if item not in decisive:
+                    item.update(accepted=False, reason="stronger_match")
+            accepted = decisive
+        if accepted:
+            top = accepted[0]
+            tied = [item for item in accepted[1:]
+                    if top["score"] - item["score"] < 0.04 and item["answer"] != top["answer"]]
+            if tied and (decisive or any(top["reason"] == item["reason"] == "covered" for item in tied)):
+                for item in accepted:
+                    item.update(accepted=False, reason="ambiguous")
+                accepted = []
+        unique = {}
+        for item in accepted:
+            unique.setdefault(item["answer"], item)
+        accepted = list(unique.values())
+        return (scored if explain else accepted)[:limit]
 
+    @_serialized_store
     def train_rows(self, rows: Iterable[tuple[str, str, str]]) -> int:
         normalized: list[dict[str, Any]] = []
         for question, category, answer in rows:
@@ -3441,8 +3533,14 @@ class NovaAtheriaRuntime:
                 normalized.append(row)
         if not normalized:
             return 0
-        self._loaded_training.extend(normalized)
-        self._save_training_rows()
+        previous = self._loaded_training
+        self._loaded_training = previous + normalized
+        try:
+            self._save_training_rows()
+        except Exception:
+            self._loaded_training = previous
+            raise
+        self._context_graph = context_memory.neighbors(self._loaded_training)
         if self._core is not None:
             self._core.aether.ingest_qa((row["question"], row["category"], row["answer"]) for row in normalized)
         return len(normalized)
@@ -3964,6 +4062,7 @@ class NovaAtheriaRuntime:
             "source_dir": str(self._discover_source_dir() or ""),
             "core_loaded": self._core is not None,
             "trained_records": len(self._loaded_training),
+            "training_error": self._training_error,
             "categories": sorted({row["category"] for row in self._loaded_training}),
             "memory_embedding_space": "poincare",
             "memory_embedding_dims": self._poincare_dims(),
@@ -6168,7 +6267,7 @@ class NovaShell:
 
         payload = {
             "version": __version__,
-            "portable_revision": "R3",
+            "portable_revision": "R4",
             "platform": safe_platform_string(),
             "userdata": str(DATA),
             "training_file": str(self.atheria.training_store_path),
@@ -6198,7 +6297,7 @@ class NovaShell:
 
         lines = [
             f"Nova-shell {payload['version']}",
-            "Portable R3 | Retrieval und Fitness v3",
+            "Portable R4 | Kontextpruefung und Feedback",
             f"userdata: {DATA}",
             f"training_file: {self.atheria.training_store_path}",
             f"platform: {payload['platform']}",
@@ -9251,7 +9350,7 @@ class NovaShell:
     def _run_atheria(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)
         if not parts:
-            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|search|chat|evolve ...")
+            return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|search|explain|feedback|chat|evolve ...")
 
         action = parts[0]
 
@@ -9655,7 +9754,16 @@ class NovaShell:
                 return CommandResult(output="", error="usage: atheria guardian policy list|show <category>|set <category> <json>")
             return CommandResult(output="", error="usage: atheria guardian status|recommend|spawn-recommended|prune|policy ...")
 
-        if action == "search":
+        if action == "feedback":
+            if len(parts) != 4:
+                return CommandResult(output="", error='usage: atheria feedback accept|reject|clear "query" "stored question"')
+            try:
+                payload = self.atheria.label_context(parts[2], parts[3], parts[1])
+            except (ValueError, OSError) as exc:
+                return CommandResult(output="", error=str(exc))
+            return CommandResult(output=json.dumps(payload, ensure_ascii=False) + "\n", data=payload, data_type=PipelineType.OBJECT)
+
+        if action in {"search", "explain"}:
             query = " ".join(parts[1:]).strip()
             if not query and pipeline_data is not None:
                 query = self._serialize_ai_context_value(pipeline_data)
@@ -9663,7 +9771,7 @@ class NovaShell:
                 query = pipeline_input.strip()
             if not query:
                 return CommandResult(output="", error="usage: atheria search <query>")
-            payload = self.atheria.search_training(query)
+            payload = self.atheria.search_training(query, explain=action == "explain")
             return CommandResult(output=json.dumps(payload, ensure_ascii=False) + "\n", data=payload, data_type=PipelineType.OBJECT)
 
         if action == "train":
@@ -9693,7 +9801,10 @@ class NovaShell:
                     i += 1
                 if not question or not answer:
                     return CommandResult(output="", error="usage: atheria train qa --question text --answer text [--category name]")
-                inserted = self.atheria.train_qa(question=question, answer=answer, category=category)
+                try:
+                    inserted = self.atheria.train_qa(question=question, answer=answer, category=category)
+                except (ValueError, OSError) as exc:
+                    return CommandResult(output="", error=str(exc))
                 payload = {"mode": "qa", "inserted": inserted, "category": category}
                 return CommandResult(output=json.dumps(payload, ensure_ascii=False) + "\n", data=payload, data_type=PipelineType.OBJECT)
 
@@ -9826,7 +9937,7 @@ class NovaShell:
                 system_prompt=system_prompt,
             )
 
-        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|search|chat|evolve ...")
+        return CommandResult(output="", error="usage: atheria status|init|als|sensor|guardian|train|search|explain|feedback|chat|evolve ...")
 
     def _run_tool(self, args: str, pipeline_input: str, pipeline_data: Any) -> CommandResult:
         parts = split_command(args)

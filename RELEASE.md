@@ -1,35 +1,45 @@
-# Nova Shell 0.8.32 Portable R3 · Windows x64
-
-Die Revisionsnummer bezieht sich auf die portable Ausgabe. Die Basisversion bleibt 0.8.32. START.cmd und doctor zeigen R3 an. In doctor json heißt das Feld portable_revision.
+# Nova Shell Portable 0.8.32 R4 für Windows x64
 
 ## Start und Update
 
-Die vollständige ZIP in einen kurzen, beschreibbaren Pfad entpacken und START.cmd doppelklicken. Python 3.12.10, Torch 2.7.1 CPU, GCC und Zig/WASI stammen aus dem R2-Paket. Kein Download beim lokalen Start. SELBSTTEST.cmd führt die lokalen Prüfungen aus und protokolliert sie in userdata/logs/Selbsttest.log.
+Entpacke R4 vollständig in einen neuen, beschreibbaren Ordner. Schließe für ein Update alle Nova-Prozesse und kopiere vor dem ersten Start nur den kompletten Ordner `userdata` aus R2 oder R3 neben die neue `START.cmd`. Behalte den alten Ordner als Sicherung. Übertrage eigene Skripte und Projektdateien separat. Für einen unabhängigen Vergleich der Fitness verwende eine neue Mycelia-Population.
 
-Für ein Update alle Nova-Prozesse schließen und den R2-Ordner sichern. Wahlweise den Inhalt des Patch-Ordners Nova-shell in eine Kopie der unveränderten R2-Installation übertragen und gleichnamige Dateien ersetzen. Der Patch enthält kein userdata. Alternativ die vollständige R3-ZIP separat entpacken und vor dem ersten Start das bisherige userdata hineinkopieren. IMPORT.cmd dient ausschließlich dem älteren Windows-Profil. Eigene Quellcodeänderungen vorher abgleichen.
+Starte `SELBSTTEST.cmd` oder führe in der Windows-Eingabeaufforderung `START.cmd --check` aus. Die R3- und R4-Prüfungen arbeiten mit temporären Testprofilen. Starte die Shell mit `START.cmd`. Der Befehl `doctor json` zeigt `portable_revision` mit dem Wert `R4`. Ältere Wiki-Seiten verweisen auf historische Downloads.
 
-Für Vergleichsläufe eine neue Population verwenden. Gespeicherte R2-Fitnesshistorien werden nicht umgerechnet und können sonst in den Durchschnitt einfließen. Die frühere R2-Sandbox-Prüfsumme gilt ausschließlich für R2.
+## Was hat sich geändert?
 
-## Atheria
+Atheria prüft zusätzlich, ob die übrigen Begriffe einer Anfrage zum Fachgebiet der Erinnerung passen. Dazu nutzt es lokal gespeicherte englische GloVe-Wortvektoren, deutsch-englische Begriffsgruppen und verwandte Trainingseinträge. Quellen und Prüfsummen stehen in THIRD_PARTY_NOTICES.md. Es gibt keinen Modell-Download beim Start.
 
-Exakte Fragen erhalten Vorrang. Die Suche prüft zuerst inhaltliche Begriffe, entfernt häufige Funktionswörter und berücksichtigt eine kleine Liste deutscher und englischer Begriffsgruppen in nova/relevance.py. Je nach Anzahl der Suchbegriffe sind eine, zwei oder drei Übereinstimmungen erforderlich. Treffer nur im Antworttext brauchen mindestens zwei Begriffe. Anschließend ordnen Poincaré-Ähnlichkeit (82 %) und Begriffsübereinstimmung (18 %) die Kandidaten. Antwortlänge gibt keine Punkte. Vorhandene R2-Vektoren bleiben verwendbar.
+Bei regulären Kandidaten gewichtet R4 Wortübereinstimmung mit 45 %, Kontext mit 35 % und hyperbolische Ähnlichkeit mit 20 %. Eine Kontextprüfung kann auch einen hoch bewerteten Kandidaten ausschließen. Der Score ist keine Wahrscheinlichkeit. Bei widersprüchlichen Antworten kann Atheria auf eine Auswahl verzichten. Mycelia wertet abgelehnte Atheria-Treffer nicht als passende Erinnerung.
 
-Die Regeln wurden an den dokumentierten Prüfbeispielen und zusätzlichen Kontrollfragen geprüft. Es handelt sich um Heuristiken. Freie Paraphrasen können abgewiesen werden und ähnliche Begriffe können Fehlzuordnungen verursachen. Scores sind keine Wahrscheinlichkeiten. Bei fehlender Evidenz liefert die Suche eine leere Liste und der Chat kennzeichnet fehlendes Wissen. Die Testfragen sind keine eingebauten Ausnahmen.
+Die lokale ALS-Suche verwendet die Frage als Suchtext. Zugriffe auf den Speicher innerhalb eines Prozesses sind synchronisiert. Beschädigte Trainingsdaten werden beim Laden gemeldet und vor versehentlichem Überschreiben geschützt. Verwende pro Profil nur eine laufende Shell.
 
-## Mycelia
+## Vergleich mit R3
 
-Im lokalen Atheria-Pfad steuert die Aufgabe die QA-Suche. Expliziter Aufgabentext hat Vorrang vor ergänzendem Kontext. Mycelia vergleicht die Hauptantwort mit der Aufgabe und passenden gespeicherten Antworten. Zusatzerinnerungen und Statuszeilen fließen dort nicht in die Textbewertung ein. Die interne Systemanweisung wird nicht mehr als Antwort ausgegeben.
+Für den folgenden Versuch eine frische Kopie ohne altes Profil verwenden. Die Befehle einzeln in Nova Shell ausführen. Das manuelle Training bleibt im Profil erhalten.
 
-success protokolliert die Ausführung. abstained kennzeichnet kontrolliertes Nichtwissen. eligible zeigt die Zulassung zur fachlichen Wertung. Bei Fehlern, Enthaltung oder fehlender Übereinstimmung beträgt die Fitness null. Wiederholungen fließen in die Diversität ein. Der Atheria-Trefferwert erhöht keine Invariantenmetrik mehr. Technische Zuverlässigkeit wird separat gemeldet. Die Punktzahl misst Textübereinstimmung und liefert keinen Beweis für Verständnis oder Richtigkeit. Spezies-Champions können die Zielgröße überschreiten.
-
-## Offline-Test
-
-SELBSTTEST.cmd enthält fünf R3-Testfälle mit temporären Profilen. Darin werden ein leerer Speicher, Neustart des Speichers, drei Trainingspaare, alternative Formulierungen, die Eichenfrage, Zufallszeichen, Diversität und eine Population über 25 Zyklen geprüft. Die Anzahl der Bewertungen kann je nach Nachkommen variieren. Die eigenen Trainingsdaten werden nicht als Testdaten benutzt.
-
-Für einen separaten R3-Test in der Windows-Eingabeaufforderung aus dem Paketordner ausführen.
-
-```cmd
-runtime\python.exe -s -B -X utf8 portable_r3_test.py
+```text
+atheria init
+atheria train qa --question "edge inference pressure rises" --answer "Reduce inference latency through local caching and adaptive workload distribution." --category edge
+atheria train qa --question "How to maintain stability under computational pressure?" --answer "Preserve stable invariants and dynamically redistribute computational resources." --category stability
+atheria train qa --question "How to improve distributed inference?" --answer "Balance workloads across available nodes and minimize communication overhead." --category inference
+atheria search How can we maintain stability during server overload?
+atheria search Wie kann ich die Stabilität bei einer Überlastung erhalten?
+atheria search How do oak trees maintain stability during strong winds?
+atheria search How does the human body maintain stability under blood pressure changes?
+atheria explain How does the human body maintain stability under blood pressure changes?
 ```
 
-Der integrierte Test ist lokal unter Python 3.12 mit Torch 2.7.1 CPU geprüft. Der native Start der R3-Ausgabe unter Windows steht aus. Die mitgelieferten WIKI- und HTML-Seiten beschreiben den R2-Stand. Für die geänderten Funktionen gilt dieses Dokument.
+Die ersten beiden Suchanfragen sollten je einen Treffer der Kategorie `stability` ergeben. Für die beiden anderen wird jeweils `[]` erwartet. `explain` zeigt auch abgelehnte Kandidaten mit `accepted` und `reason`.
+
+## Zuordnungen korrigieren
+
+Bei unbekannten Formulierungen kann R4 auch passende Antworten zurückhalten. Besonders deutsche Zusammensetzungen sind nur teilweise abgedeckt. Im obigen Beispiel lässt sich eine solche Formulierung gezielt bestätigen und wieder zurücknehmen.
+
+```text
+atheria feedback accept "Wie können wir bei Überlastung die Stabilität im Rechenzentrum erhalten?" "How to maintain stability under computational pressure?"
+atheria search Wie können wir bei Überlastung die Stabilität im Rechenzentrum erhalten?
+atheria feedback clear "Wie können wir bei Überlastung die Stabilität im Rechenzentrum erhalten?" "How to maintain stability under computational pressure?"
+```
+
+Mit `reject` statt `accept` sperrst du eine Zuordnung. Beide Argumente in Anführungszeichen setzen. Das zweite muss die gespeicherte Frage bezeichnen. Die Korrektur kann auch gleich normalisierte Varianten betreffen. Sie bleibt unter `userdata\.nova_shell_memory\atheria_feedback.json` erhalten. `clear` entfernt die Korrektur, die ursprüngliche Antwort bleibt gespeichert. Die Wortvektoren ändern sich dabei nicht.

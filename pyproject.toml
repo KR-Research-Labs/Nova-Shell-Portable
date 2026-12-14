@@ -59,8 +59,11 @@ nova-shell = "nova_shell:main"
 
 [tool.setuptools]
 packages = ["Atheria", "nova", "nova.parser", "nova.runtime", "nova.graph", "nova.agents", "nova.events", "nova.mesh", "nova.toolchain", "nova.wiki"]
-py-modules = ["mycelia_runtime", "nova_shell", "novascript", "release_packaging", "release_notes", "release_signing", "release_sbom", "worker"]
+py-modules = ["mycelia_runtime", "portable_data", "portable_wasi", "nova_shell", "novascript", "release_packaging", "release_notes", "release_signing", "release_sbom", "worker"]
 include-package-data = true
 
 [tool.setuptools.dynamic]
 version = {attr = "nova_shell.__version__"}
+
+[tool.setuptools.package-data]
+nova = ["context.nsv"]

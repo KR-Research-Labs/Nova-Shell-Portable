@@ -37,3 +37,6 @@ recursive-include WIKI *.md
 recursive-include examples *.ns *.py *.csv *.json
 recursive-include agent-skills-main *.md LICENSE
 include THIRD_PARTY_NOTICES.md
+
+include nova/context.nsv
+include scripts/build_r4_vectors.py

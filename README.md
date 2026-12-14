@@ -1,10 +1,10 @@
 # Nova Shell Portable
 
-**Windows x64 · 0.8.32 R3 · Python 3.12.10 · PyTorch 2.7.1 CPU**
+**Windows x64 · 0.8.32 R4 · Python 3.12.10 · PyTorch 2.7.1 CPU**
 
 Nova Shell führt Python, C++20 und WebAssembly in einer lokalen Shell aus. Atheria speichert Fragen und Antworten im Programmordner und kann sie nach einem Neustart wieder abrufen.
 
-[R3-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2](START.md)
+[R4-Änderungen und Prüffälle](RELEASE.md) · [Umzug von R2 oder R3](START.md)
 
 ## Schnellstart
 
@@ -36,8 +36,8 @@ Alle Nova-Prozesse beenden und den vollständigen Ordner einschließlich `userda
 
 ## Offline-Test
 
-`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R3-Test prüft Atheria und Mycelia in temporären Testprofilen.
+`SELBSTTEST.cmd` prüft unter anderem die Speicherpfade, Torch, Arrow, C++ und WASI. Der integrierte R4-Test prüft Atheria und Mycelia in temporären Testprofilen.
 
-Die Windows-Sandbox-Tests beziehen sich auf R2. Für R3 steht dieser Durchlauf noch aus. OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
+R3 wurde in Windows Sandbox geprüft. Für R4 steht dieser Durchlauf noch aus. OpenCL erfordert einen kompatiblen Treiber. GPU-Berechnungen und ein physischer USB-Umzug wurden dort nicht geprüft. Externe Dienste erfordern eine Verbindung. Ein lokales Sprachmodell ist nicht enthalten.
 
 [Startanleitung](START.md) · [Projektbeschreibung](UPSTREAM.md) · [Ursprungsprojekt](https://github.com/kruemmel-python/Nova-shell) · [Apache 2.0](LICENSE) · [Drittsoftware](OFFLINE-LICENSES.txt)

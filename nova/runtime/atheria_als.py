@@ -1830,7 +1830,9 @@ class AtheriaALSRuntime:
                 "Systemprompt-Wiederholung aus."
             )
             result = self.ai_runtime.complete_prompt(
-                json.dumps(evidence_bundle, ensure_ascii=False, indent=2),
+                # Local QA must retrieve against the question, not its own answers
+                # or historical event metadata. Other providers need the bundle.
+                prompt if provider == "atheria" else json.dumps(evidence_bundle, ensure_ascii=False, indent=2),
                 provider=provider,
                 model=model or None,
                 system_prompt=system_prompt,
